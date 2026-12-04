@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionner le monde : Se situer dans l'espace - CE2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
+            min-height: 100vh;
+        }
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .locked {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: scale(0.98);
+        }
+        .btn-option {
+            transition: all 0.2s;
+        }
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <!-- Retour au portail -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center gap-2 text-sky-700 hover:text-sky-900 font-bold bg-white/80 px-4 py-2 rounded-full shadow-sm transition-colors">
+                <span>🏠</span> Retour au portail
+            </a>
+        </div>
+
+        <!-- En-tête -->
+        <header class="text-center mb-8">
+            <span class="bg-sky-100 text-sky-800 px-4 py-1 rounded-full text-sm font-bold tracking-wide uppercase shadow-sm">Objectif Évaluation • Fiches 21 & 22</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-sky-950 mt-4 mb-2 flex items-center justify-center gap-3">
+                <span>🌍</span> Se situer dans l'espace <span>🧭</span>
+            </h1>
+            <p class="text-sky-800 font-medium text-lg">Les cartes, la Terre, le globe, le planisphère et où j'habite !</p>
+        </header>
+
+        <!-- Navigation principale -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-10">
+            <button onclick="showTab('lecon')" id="btn-lecon" class="px-8 py-3 rounded-full font-bold transition-all shadow-md bg-sky-600 text-white hover:bg-sky-700 transform hover:-translate-y-1">
+                📖 Fiches de révision
+            </button>
+            <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-8 py-3 rounded-full font-bold transition-all shadow-md bg-white text-sky-700 border-2 border-sky-200 hover:bg-sky-50 transform hover:-translate-y-1">
+                🎯 S'entraîner au test
+            </button>
+        </nav>
+
+        <!-- ==================== SECTION LEÇONS ==================== -->
+        <div id="lecon" class="fade-in space-y-8">
+
+            <!-- FICHE 21 : Comment me repérer sur une carte ? -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-sky-500">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-sky-100 text-sky-800 font-extrabold px-3 py-1 rounded-xl text-sm">Fiche 21</span>
+                    <h2 class="text-2xl font-extrabold text-sky-900">Comment me repérer sur une carte ?</h2>
+                </div>
+
+                <!-- Les 4 éléments d'une carte -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+                        <h3 class="font-extrabold text-sky-900 text-lg mb-1">🏷️ Le titre</h3>
+                        <p class="text-gray-700">Il annonce le <strong>thème</strong> de la carte (ce qu'elle représente).</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                        <h3 class="font-extrabold text-emerald-900 text-lg mb-1">🗺️ La légende</h3>
+                        <p class="text-gray-700">Elle permet de comprendre les <strong>symboles</strong> et les couleurs représentés sur la carte.</p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                        <h3 class="font-extrabold text-amber-900 text-lg mb-1">📏 L'échelle</h3>
+                        <p class="text-gray-700">Elle représente la <strong>taille réelle</strong> de l'espace représenté (ex : 2 cm = 50 km).</p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-200">
+                        <h3 class="font-extrabold text-indigo-900 text-lg mb-1">🧭 La rose des vents</h3>
+                        <p class="text-gray-700">Elle permet de se repérer grâce aux <strong>points cardinaux</strong> (Nord, Sud, Est, Ouest).</p>
+                    </div>
+                </div>
+
+                <!-- Schéma Rose des vents -->
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 flex flex-col sm:flex-row items-center justify-center gap-8">
+                    <svg width="150" height="150" viewBox="0 0 160 160" class="flex-none" aria-label="Rose des vents">
+                        <circle cx="80" cy="80" r="52" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+                        <!-- Branche Nord -->
+                        <polygon points="80,22 90,80 80,72 70,80" fill="#ef4444"/>
+                        <!-- Branche Sud -->
+                        <polygon points="80,138 90,80 80,88 70,80" fill="#0284c7"/>
+                        <!-- Branche Est -->
+                        <polygon points="138,80 80,70 88,80 80,90" fill="#0ea5e9"/>
+                        <!-- Branche Ouest -->
+                        <polygon points="22,80 80,70 72,80 80,90" fill="#0ea5e9"/>
+                        <circle cx="80" cy="80" r="6" fill="#0f172a"/>
+                        <text x="80" y="16" text-anchor="middle" font-weight="800" font-size="16" fill="#dc2626">N</text>
+                        <text x="80" y="156" text-anchor="middle" font-weight="800" font-size="16" fill="#0369a1">S</text>
+                        <text x="150" y="85" text-anchor="middle" font-weight="800" font-size="16" fill="#0369a1">E</text>
+                        <text x="10" y="85" text-anchor="middle" font-weight="800" font-size="16" fill="#0369a1">O</text>
+                    </svg>
+                    <div class="space-y-2 text-center sm:text-left text-base sm:text-lg">
+                        <p class="font-extrabold text-gray-800">Sur une carte, les directions sont toujours les mêmes :</p>
+                        <p>⬆️ Le <strong class="text-red-600">Nord (N)</strong> est en <strong>haut</strong>.</p>
+                        <p>⬇️ Le <strong class="text-sky-700">Sud (S)</strong> est en <strong>bas</strong>.</p>
+                        <p>⬅️ L'<strong class="text-sky-700">Ouest (O)</strong> est à <strong>gauche</strong>.</p>
+                        <p>➡️ L'<strong class="text-sky-700">Est (E)</strong> est à <strong>droite</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FICHE 22 (Partie 1) : La Terre, le globe et le planisphère -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-emerald-500">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-emerald-100 text-emerald-800 font-extrabold px-3 py-1 rounded-xl text-sm">Fiche 22</span>
+                    <h2 class="text-2xl font-extrabold text-emerald-900">La Terre, le globe et le planisphère</h2>
+                </div>
+
+                <p class="text-lg text-gray-700 mb-6 bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                    Vue de l'espace, la Terre a la forme d'une <strong>sphère</strong> (une boule). On peut la représenter de deux façons :
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-blue-50 p-5 rounded-2xl border-2 border-blue-200">
+                        <div class="text-4xl mb-2">🌐</div>
+                        <h3 class="text-xl font-extrabold text-blue-900 mb-2">Le globe terrestre</h3>
+                        <ul class="space-y-1 text-gray-700 font-medium">
+                            <li>✅ Il a la <strong>même forme</strong> que la Terre (une sphère).</li>
+                            <li>❌ Il <strong>ne permet pas</strong> de voir toute la Terre d'un seul coup d'œil (il faut le faire tourner).</li>
+                        </ul>
+                    </div>
+                    <div class="bg-teal-50 p-5 rounded-2xl border-2 border-teal-200">
+                        <div class="text-4xl mb-2">🗺️</div>
+                        <h3 class="text-xl font-extrabold text-teal-900 mb-2">Le planisphère</h3>
+                        <ul class="space-y-1 text-gray-700 font-medium">
+                            <li>✅ C'est une représentation <strong>à plat</strong> de la Terre.</li>
+                            <li>✅ Il permet de voir <strong>toute la Terre d'un seul coup d'œil</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Schéma Globe : Pôles, Équateur, Hémisphères -->
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 flex flex-col md:flex-row items-center gap-8">
+                    <svg width="220" height="200" viewBox="0 0 240 210" class="flex-none" aria-label="Schéma des pôles, de l'équateur et des hémisphères">
+                        <!-- Hémisphère Nord (vert) -->
+                        <path d="M 40,105 A 80,80 0 0,1 200,105 Z" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+                        <!-- Hémisphère Sud (bleu) -->
+                        <path d="M 40,105 A 80,80 0 0,0 200,105 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+                        <!-- Axe des pôles -->
+                        <line x1="120" y1="15" x2="120" y2="195" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+                        <!-- Équateur en rouge -->
+                        <line x1="30" y1="105" x2="210" y2="105" stroke="#dc2626" stroke-width="4"/>
+                        <!-- Points pôles -->
+                        <circle cx="120" cy="25" r="5" fill="#0f172a"/>
+                        <circle cx="120" cy="185" r="5" fill="#0f172a"/>
+                        <!-- Textes -->
+                        <text x="120" y="13" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">Pôle Nord</text>
+                        <text x="120" y="205" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">Pôle Sud</text>
+                        <text x="120" y="75" text-anchor="middle" font-weight="800" font-size="13" fill="#14532d">Hémisphère Nord</text>
+                        <text x="120" y="145" text-anchor="middle" font-weight="800" font-size="13" fill="#1e3a8a">Hémisphère Sud</text>
+                        <rect x="78" y="94" width="84" height="20" rx="6" fill="#dc2626"/>
+                        <text x="120" y="108" text-anchor="middle" font-weight="800" font-size="12" fill="#ffffff">ÉQUATEUR</text>
+                    </svg>
+                    <div class="space-y-3 text-base sm:text-lg">
+                        <h3 class="text-xl font-extrabold text-gray-800">Les grands repères sur la Terre :</h3>
+                        <p>🔴 L'<strong class="text-red-600">équateur</strong> est une ligne imaginaire qui coupe la Terre en deux moitiés égales.</p>
+                        <p>🟢 Au-dessus de l'équateur, c'est l'<strong class="text-green-700">hémisphère Nord</strong> (jusqu'au <strong>pôle Nord</strong>).</p>
+                        <p>🔵 En dessous de l'équateur, c'est l'<strong class="text-blue-700">hémisphère Sud</strong> (jusqu'au <strong>pôle Sud</strong>).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FICHE 22 (Partie 2) : Où est-ce que j'habite ? & Quelle carte choisir ? -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-amber-500">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-amber-100 text-amber-800 font-extrabold px-3 py-1 rounded-xl text-sm">Fiche 22</span>
+                    <h2 class="text-2xl font-extrabold text-amber-900">Où est-ce que j'habite ? & Choisir la bonne carte</h2>
+                </div>
+
+                <!-- Emboîtement du plus général au plus précis -->
+                <div class="mb-6">
+                    <p class="font-bold text-gray-700 mb-3 text-lg">De la carte la plus générale (n°1) à la plus précise (n°4) :</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-extrabold text-amber-700 uppercase">1. La plus générale</div>
+                            <div class="text-3xl my-2">🌍</div>
+                            <div class="font-extrabold text-gray-800">Planisphère</div>
+                            <div class="text-sm text-gray-600 mt-1">Planète : <strong>la Terre</strong><br>(pour voir un continent)</div>
+                        </div>
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-extrabold text-sky-700 uppercase">2. Le continent</div>
+                            <div class="text-3xl my-2">🇪🇺</div>
+                            <div class="font-extrabold text-gray-800">Carte de l'Europe</div>
+                            <div class="text-sm text-gray-600 mt-1">Continent : <strong>l'Europe</strong><br>(pour voir un pays européen)</div>
+                        </div>
+                        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-extrabold text-indigo-700 uppercase">3. Le pays</div>
+                            <div class="text-3xl my-2">🇫🇷</div>
+                            <div class="font-extrabold text-gray-800">Carte de France</div>
+                            <div class="text-sm text-gray-600 mt-1">Pays : <strong>la France</strong><br>(pour voir une région)</div>
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-extrabold text-emerald-700 uppercase">4. La plus précise</div>
+                            <div class="text-3xl my-2">🏘️</div>
+                            <div class="font-extrabold text-gray-800">Région / Plan de ville</div>
+                            <div class="text-sm text-gray-600 mt-1">Région : <strong>Île-de-France</strong><br>(pour se repérer en ville)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phrase modèle -->
+                <div class="bg-indigo-50 border-l-8 border-indigo-500 p-5 rounded-2xl text-indigo-950 font-bold text-lg">
+                    💬 À savoir dire par cœur : <br>
+                    <span class="font-normal">« Je vis sur la <strong>Terre</strong>. Mon continent, c'est l'<strong>Europe</strong>. J'habite en <strong>France</strong>, dans la région <strong>Île-de-France</strong>. »</span>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== SECTION ENTRAÎNEMENT ==================== -->
+        <div id="entrainement" class="hidden fade-in">
+
+            <!-- Menu des niveaux -->
+            <div id="levels-menu" class="space-y-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-center text-sky-950 mb-6">Choisis ta mission d'entraînement :</h2>
+
+                <!-- Niveau 1 -->
+                <button onclick="startLevel(1)" class="w-full flex items-center justify-between p-6 bg-white rounded-3xl shadow-md border-b-4 border-sky-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">🧭</div>
+                        <div class="text-left">
+                            <h3 class="text-xl font-bold text-gray-800">Niveau 1 : Lire une carte (Fiche 21)</h3>
+                            <p class="text-gray-500">Titre, légende, échelle, rose des vents et points cardinaux.</p>
+                        </div>
+                    </div>
+                    <div class="text-sky-600 font-bold">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 2 -->
+                <button id="btn-level-2" onclick="startLevel(2)" class="locked w-full flex items-center justify-between p-6 bg-white rounded-3xl shadow-md border-b-4 border-emerald-500 hover:-translate-y-1 transition-transform relative">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">🌍</div>
+                        <div class="text-left">
+                            <h3 class="text-xl font-bold text-gray-800">Niveau 2 : La Terre et ses repères (Fiche 22)</h3>
+                            <p class="text-gray-500">Globe, planisphère, équateur, pôles et hémisphères.</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-400 font-bold text-2xl">🔒</div>
+                </button>
+
+                <!-- Niveau 3 -->
+                <button id="btn-level-3" onclick="startLevel(3)" class="locked w-full flex items-center justify-between p-6 bg-white rounded-3xl shadow-md border-b-4 border-amber-500 hover:-translate-y-1 transition-transform relative">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">🏆</div>
+                        <div class="text-left">
+                            <h3 class="text-xl font-bold text-gray-800">Niveau 3 : Le Grand Test !</h3>
+                            <p class="text-gray-500">Où j'habite, choisir la bonne carte et questions d'évaluation.</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-400 font-bold text-2xl">🔒</div>
+                </button>
+            </div>
+
+            <!-- Zone de jeu -->
+            <div id="game-area" class="hidden bg-white p-6 sm:p-10 rounded-3xl shadow-lg border-2 border-sky-100 max-w-3xl mx-auto relative overflow-hidden">
+
+                <div class="flex justify-between items-center mb-6 border-b pb-4">
+                    <button onclick="backToLevels()" class="text-sky-700 hover:text-sky-900 font-bold flex items-center gap-2">
+                        <span>⬅️</span> Retour
+                    </button>
+                    <span id="game-title" class="text-lg sm:text-xl font-bold text-gray-700">Niveau</span>
+                    <span id="score-display" class="bg-sky-100 text-sky-800 px-4 py-1 rounded-full font-bold">Score: 0/6</span>
+                </div>
+
+                <!-- Zone visuelle optionnelle (mini-carte ou schéma SVG selon la question) -->
+                <div id="visual-container" class="hidden mb-6 flex justify-center"></div>
+
+                <!-- Question et réponses -->
+                <div id="question-container" class="text-center space-y-6">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <!-- Feedback -->
+                <div id="feedback-zone" class="hidden mt-8 p-5 rounded-2xl text-center font-bold text-lg">
+                </div>
+
+                <!-- Bouton suivant -->
+                <div class="text-center mt-8">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-8 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-full font-bold shadow-lg transition-transform transform hover:scale-105">
+                        Continuer ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Écran de fin -->
+            <div id="end-screen" class="hidden bg-white p-10 rounded-3xl shadow-lg border-2 border-sky-100 max-w-2xl mx-auto text-center space-y-6">
+                <div id="end-icon" class="text-6xl mb-4">⭐</div>
+                <h2 id="end-title" class="text-3xl font-extrabold text-gray-800">Terminé !</h2>
+                <p id="end-score" class="text-xl text-gray-600"></p>
+                <div id="end-message" class="text-lg font-bold text-sky-800 bg-sky-50 p-4 rounded-xl"></div>
+
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button onclick="backToLevels()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-bold transition-colors">
+                        Menu des niveaux
+                    </button>
+                    <button id="btn-next-level" onclick="startLevel(currentLevelPlaying + 1)" class="hidden px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full font-bold shadow-md transition-transform transform hover:scale-105">
+                        Niveau Suivant 🔓
+                    </button>
+                    <button id="btn-retry" onclick="startLevel(currentLevelPlaying)" class="hidden px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-full font-bold shadow-md">
+                        Réessayer 🔄
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- VISUELS SVG POUR LES QUESTIONS ---
+        const svgBretagne = `
+            <svg width="300" height="190" viewBox="0 0 320 200" class="rounded-2xl border-2 border-sky-200 bg-sky-50 shadow-inner">
+                <!-- Mer -->
+                <text x="165" y="20" text-anchor="middle" font-size="11" font-style="italic" fill="#0369a1" font-weight="700">Manche</text>
+                <text x="65" y="170" text-anchor="middle" font-size="11" font-style="italic" fill="#0369a1" font-weight="700">Océan Atlantique</text>
+                <!-- Silhouette simplifiée de la Bretagne -->
+                <path d="M 30,85 Q 60,55 115,50 L 185,40 L 255,55 L 270,130 L 205,155 L 130,145 L 60,125 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                <!-- Villes -->
+                <circle cx="155" cy="58" r="4" fill="#dc2626"/>
+                <text x="155" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937">Saint-Brieuc</text>
+                <circle cx="235" cy="95" r="5" fill="#dc2626"/>
+                <text x="235" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937">Rennes</text>
+                <circle cx="75" cy="108" r="4" fill="#dc2626"/>
+                <text x="75" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937">Quimper</text>
+                <circle cx="165" cy="135" r="4" fill="#dc2626"/>
+                <text x="165" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937">Vannes</text>
+                <!-- Belle-Ile -->
+                <ellipse cx="145" cy="172" rx="10" ry="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+                <text x="145" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#1f2937">Belle-Île</text>
+                <!-- Mini Rose des vents -->
+                <g transform="translate(32, 32)">
+                    <line x1="0" y1="-14" x2="0" y2="14" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="-14" y1="0" x2="14" y2="0" stroke="#0f172a" stroke-width="1.5"/>
+                    <text x="0" y="-17" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">N</text>
+                    <text x="0" y="24" text-anchor="middle" font-size="9" font-weight="800">S</text>
+                    <text x="19" y="3" text-anchor="middle" font-size="9" font-weight="800">E</text>
+                    <text x="-19" y="3" text-anchor="middle" font-size="9" font-weight="800">O</text>
+                </g>
+                <!-- Échelle -->
+                <line x1="210" y1="182" x2="290" y2="182" stroke="#1f2937" stroke-width="2"/>
+                <line x1="210" y1="177" x2="210" y2="182" stroke="#1f2937" stroke-width="2"/>
+                <line x1="290" y1="177" x2="290" y2="182" stroke="#1f2937" stroke-width="2"/>
+                <text x="210" y="173" text-anchor="middle" font-size="9" font-weight="700">0</text>
+                <text x="290" y="173" text-anchor="middle" font-size="9" font-weight="700">50 km</text>
+            </svg>
+        `;
+
+        const svgGlobeQuiz = `
+            <svg width="200" height="180" viewBox="0 0 240 210" class="rounded-2xl border-2 border-emerald-200 bg-white p-2 shadow-inner">
+                <path d="M 40,105 A 80,80 0 0,1 200,105 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+                <path d="M 40,105 A 80,80 0 0,0 200,105 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+                <line x1="30" y1="105" x2="210" y2="105" stroke="#dc2626" stroke-width="4"/>
+                <circle cx="120" cy="25" r="5" fill="#0f172a"/>
+                <circle cx="120" cy="185" r="5" fill="#0f172a"/>
+                <text x="120" y="15" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">⬆️</text>
+                <text x="120" y="204" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">⬇️</text>
+                <text x="120" y="75" text-anchor="middle" font-weight="800" font-size="13" fill="#14532d">Zone verte</text>
+                <text x="120" y="145" text-anchor="middle" font-weight="800" font-size="13" fill="#1e3a8a">Zone bleue</text>
+            </svg>
+        `;
+
+        // --- BANQUE DE QUESTIONS ---
+        const level1Data = [
+            {
+                q: "À quoi sert <strong>la légende</strong> sur une carte ?",
+                a: "À comprendre les symboles représentés sur la carte",
+                options: [
+                    "À comprendre les symboles représentés sur la carte",
+                    "À annoncer le thème de la carte",
+                    "À connaître la taille réelle de l'espace"
+                ],
+                explain: "La légende explique ce que signifient les couleurs, les traits et les dessins sur la carte."
+            },
+            {
+                q: "À quoi sert <strong>le titre</strong> d'une carte ?",
+                a: "Il annonce le thème de la carte",
+                options: [
+                    "Il annonce le thème de la carte",
+                    "Il indique où se trouve le Nord",
+                    "Il mesure les kilomètres"
+                ],
+                explain: "Le titre dit tout de suite ce que la carte représente (ex : La région Bretagne)."
+            },
+            {
+                q: "À quoi sert <strong>l'échelle</strong> sur une carte ?",
+                a: "Elle représente la taille réelle de l'espace représenté",
+                options: [
+                    "Elle représente la taille réelle de l'espace représenté",
+                    "Elle permet de comprendre les symboles",
+                    "Elle indique les points cardinaux"
+                ],
+                explain: "L'échelle permet de savoir combien de mètres ou de kilomètres représente 1 ou 2 cm sur la carte."
+            },
+            {
+                q: "À quoi sert <strong>la rose des vents</strong> sur une carte ?",
+                a: "À se repérer grâce aux points cardinaux",
+                options: [
+                    "À se repérer grâce aux points cardinaux",
+                    "À savoir s'il va pleuvoir",
+                    "À annoncer le thème de la carte"
+                ],
+                explain: "La rose des vents indique le Nord (N), le Sud (S), l'Est (E) et l'Ouest (O)."
+            },
+            {
+                q: "Observe la carte : quelle ville se trouve à l'<strong>Ouest</strong> de la Bretagne ?",
+                visual: svgBretagne,
+                a: "Quimper",
+                options: ["Quimper", "Rennes", "Saint-Brieuc", "Vannes"],
+                explain: "L'Ouest est à gauche sur la carte : c'est Quimper !"
+            },
+            {
+                q: "Observe la carte : quelle ville se trouve à l'<strong>Est</strong> de la Bretagne ?",
+                visual: svgBretagne,
+                a: "Rennes",
+                options: ["Rennes", "Quimper", "Saint-Brieuc", "Vannes"],
+                explain: "L'Est est à droite sur la carte : c'est Rennes !"
+            },
+            {
+                q: "Observe la carte : où se situe <strong>Belle-Île</strong> par rapport à la Bretagne ?",
+                visual: svgBretagne,
+                a: "Au Sud",
+                options: ["Au Nord", "Au Sud", "À l'Est", "À l'Ouest"],
+                explain: "Belle-Île est en bas de la carte, donc au Sud de la Bretagne."
+            },
+            {
+                q: "Observe la carte : quelle ville est située au <strong>Nord</strong> ?",
+                visual: svgBretagne,
+                a: "Saint-Brieuc",
+                options: ["Saint-Brieuc", "Vannes", "Quimper", "Rennes"],
+                explain: "Le Nord est en haut de la carte : c'est Saint-Brieuc."
+            },
+            {
+                q: "Sur une carte, où se trouve toujours l'<strong>Ouest</strong> ?",
+                a: "À gauche",
+                options: ["En haut", "En bas", "À gauche", "À droite"],
+                explain: "Nord = haut, Sud = bas, Ouest = gauche, Est = droite."
+            }
+        ];
+
+        const level2Data = [
+            {
+                q: "Quelle est la forme de la Terre vue de l'espace ?",
+                a: "Une sphère (une boule)",
+                options: ["Un carré", "Une sphère (une boule)", "Un rectangle plat"],
+                explain: "La Terre est ronde comme une boule : on dit qu'elle a la forme d'une sphère."
+            },
+            {
+                q: "Vrai ou Faux ?<br><em>« La Terre et le globe terrestre n'ont pas la même forme. »</em>",
+                a: "Faux",
+                options: ["Vrai", "Faux"],
+                explain: "C'est FAUX ! La Terre et le globe terrestre ont tous les deux la forme d'une sphère."
+            },
+            {
+                q: "Vrai ou Faux ?<br><em>« Le globe terrestre permet d'observer toute la Terre d'un seul coup d'œil. »</em>",
+                a: "Faux",
+                options: ["Vrai", "Faux"],
+                explain: "C'est FAUX ! Comme le globe est rond, on ne voit qu'un côté à la fois. Il faut le faire tourner."
+            },
+            {
+                q: "Vrai ou Faux ?<br><em>« Le planisphère est une représentation à plat de la Terre. »</em>",
+                a: "Vrai",
+                options: ["Vrai", "Faux"],
+                explain: "C'est VRAI ! Et grâce à cela, on peut voir toute la Terre d'un seul coup d'œil."
+            },
+            {
+                q: "Comment appelle-t-on la <strong>ligne rouge</strong> qui coupe la Terre en deux parties égales ?",
+                visual: svgGlobeQuiz,
+                a: "L'équateur",
+                options: ["L'équateur", "Le pôle Nord", "La légende", "L'échelle"],
+                explain: "C'est l'équateur ! Il sépare l'hémisphère Nord et l'hémisphère Sud."
+            },
+            {
+                q: "Comment s'appelle la <strong>zone verte</strong> située au-dessus de l'équateur ?",
+                visual: svgGlobeQuiz,
+                a: "L'hémisphère Nord",
+                options: ["L'hémisphère Nord", "L'hémisphère Sud", "Le pôle Sud"],
+                explain: "Au-dessus de l'équateur, c'est l'hémisphère Nord."
+            },
+            {
+                q: "Comment s'appelle la <strong>zone bleue</strong> située en dessous de l'équateur ?",
+                visual: svgGlobeQuiz,
+                a: "L'hémisphère Sud",
+                options: ["L'hémisphère Sud", "L'hémisphère Nord", "L'équateur"],
+                explain: "En dessous de l'équateur, c'est l'hémisphère Sud."
+            },
+            {
+                q: "Comment s'appelle le point tout en haut du globe terrestre ?",
+                visual: svgGlobeQuiz,
+                a: "Le pôle Nord",
+                options: ["Le pôle Nord", "Le pôle Sud", "L'équateur"],
+                explain: "Tout en haut du globe se trouve le pôle Nord, et tout en bas le pôle Sud."
+            },
+            {
+                q: "Quelle représentation permet de voir <strong>toute la Terre d'un seul coup d'œil</strong> ?",
+                a: "Le planisphère",
+                options: ["Le planisphère", "Le globe terrestre", "Le plan de la ville"],
+                explain: "Le planisphère est à plat : on voit tous les continents en même temps !"
+            }
+        ];
+
+        const level3Data = [
+            {
+                q: "Pour repérer un <strong>continent</strong>, j'utilise...",
+                a: "un planisphère",
+                options: ["un planisphère", "une carte de France", "un plan de la ville", "une carte de l'Europe"],
+                explain: "Le planisphère montre toute la Terre et tous les continents."
+            },
+            {
+                q: "Pour repérer une <strong>région française</strong>, j'utilise...",
+                a: "une carte de France",
+                options: ["une carte de France", "un planisphère", "un plan de la ville", "une carte de l'Europe"],
+                explain: "La carte de France permet de voir toutes les régions françaises (Bretagne, Île-de-France...)."
+            },
+            {
+                q: "Pour repérer un <strong>pays européen</strong>, j'utilise...",
+                a: "une carte de l'Europe",
+                options: ["une carte de l'Europe", "un plan de la ville", "une carte de France", "un globe"],
+                explain: "La carte de l'Europe montre tous les pays du continent européen."
+            },
+            {
+                q: "Pour me repérer dans <strong>la ville où je vis</strong>, j'utilise...",
+                a: "un plan de la ville",
+                options: ["un plan de la ville", "un planisphère", "une carte de l'Europe", "une carte de France"],
+                explain: "Le plan de la ville est très précis : il montre les rues et les bâtiments."
+            },
+            {
+                q: "Parmi ces 4 cartes, laquelle est <strong>la plus générale</strong> (montre le plus grand espace) ?",
+                a: "Le planisphère",
+                options: ["Le planisphère", "La carte de l'Europe", "La carte de France", "La carte de la Bretagne"],
+                explain: "Le planisphère est la carte n°1 (la plus générale) car il montre toute la Terre."
+            },
+            {
+                q: "Parmi ces 4 cartes, laquelle est <strong>la plus précise</strong> (la plus zoomée) ?",
+                a: "La carte de la région Bretagne",
+                options: ["La carte de la région Bretagne", "Le planisphère", "La carte de l'Europe", "La carte de France"],
+                explain: "La carte d'une région est la plus précise (n°4) parmi ces quatre cartes."
+            },
+            {
+                q: "Sur une carte de la région Bretagne, peut-on colorier <strong>toute la France</strong> ?",
+                a: "Non, car elle ne représente pas toute la France",
+                options: [
+                    "Non, car elle ne représente pas toute la France",
+                    "Oui, car la Bretagne est plus grande que la France",
+                    "Oui, en utilisant la légende"
+                ],
+                explain: "La carte de la Bretagne ne montre qu'une seule région, pas la France entière !"
+            },
+            {
+                q: "Quel est <strong>notre continent</strong> ?",
+                a: "L'Europe",
+                options: ["L'Europe", "La France", "L'Île-de-France", "L'Afrique"],
+                explain: "Nous vivons sur la Terre, sur le continent de l'Europe, dans le pays de la France."
+            },
+            {
+                q: "Complète : « Je vis sur la Terre. Mon continent est l'Europe. Mon pays est la France. Ma région est... »",
+                a: "l'Île-de-France",
+                options: ["l'Île-de-France", "l'Europe", "la Terre", "Paris-ville"],
+                explain: "Bravo ! Planète : Terre ➔ Continent : Europe ➔ Pays : France ➔ Région : Île-de-France."
+            }
+        ];
+
+        // --- ÉTAT DU JEU ---
+        let unlockedLevels = 1;
+        let currentLevelPlaying = 0;
+        let score = 0;
+        const maxQuestions = 6;
+        let currentQuestionIndex = 0;
+        let sessionData = [];
+
+        // --- NAVIGATION ---
+        function showTab(tabId) {
+            document.getElementById('lecon').classList.add('hidden');
+            document.getElementById('entrainement').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.getElementById('btn-lecon').className = tabId === 'lecon'
+                ? "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-sky-600 text-white transform hover:-translate-y-1"
+                : "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-white text-sky-700 border-2 border-sky-200 hover:bg-sky-50 transform hover:-translate-y-1";
+
+            document.getElementById('btn-entrainement').className = tabId === 'entrainement'
+                ? "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-sky-600 text-white transform hover:-translate-y-1"
+                : "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-white text-sky-700 border-2 border-sky-200 hover:bg-sky-50 transform hover:-translate-y-1";
+
+            if (tabId === 'entrainement') backToLevels();
+        }
+
+        function backToLevels() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('levels-menu').classList.remove('hidden');
+            updateLocks();
+        }
+
+        function updateLocks() {
+            const btn2 = document.getElementById('btn-level-2');
+            const btn3 = document.getElementById('btn-level-3');
+
+            if (unlockedLevels >= 2) {
+                btn2.classList.remove('locked');
+                btn2.querySelector('.text-2xl').innerText = '🔓';
+            }
+            if (unlockedLevels >= 3) {
+                btn3.classList.remove('locked');
+                btn3.querySelector('.text-2xl').innerText = '🔓';
+            }
+        }
+
+        // --- MOTEUR DE JEU ---
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startLevel(level) {
+            if (level > unlockedLevels) return;
+
+            currentLevelPlaying = level;
+            score = 0;
+            currentQuestionIndex = 0;
+
+            let dataPool = [];
+            if (level === 1) dataPool = [...level1Data];
+            if (level === 2) dataPool = [...level2Data];
+            if (level === 3) dataPool = [...level3Data];
+
+            shuffleArray(dataPool);
+            sessionData = dataPool.slice(0, maxQuestions);
+
+            document.getElementById('levels-menu').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const titles = ["", "Niveau 1 : Lire une carte", "Niveau 2 : La Terre et ses repères", "Niveau 3 : Le Grand Test"];
+            document.getElementById('game-title').innerText = titles[level];
+            updateScoreDisplay();
+
+            renderQuestion();
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('score-display').innerText = `Score: ${score}/${maxQuestions}`;
+        }
+
+        function renderQuestion() {
+            const data = sessionData[currentQuestionIndex];
+            const container = document.getElementById('question-container');
+            const visualContainer = document.getElementById('visual-container');
+            container.innerHTML = '';
+
+            // Afficher ou cacher le visuel SVG
+            if (data.visual) {
+                visualContainer.innerHTML = data.visual;
+                visualContainer.classList.remove('hidden');
+            } else {
+                visualContainer.innerHTML = '';
+                visualContainer.classList.add('hidden');
+            }
+
+            // Numéro de la question
+            const qNum = document.createElement('div');
+            qNum.className = "text-sm font-bold text-gray-400 uppercase tracking-wider";
+            qNum.innerText = `Question ${currentQuestionIndex + 1} sur ${maxQuestions}`;
+            container.appendChild(qNum);
+
+            // Intitulé
+            const qTitle = document.createElement('h3');
+            qTitle.className = "text-xl sm:text-2xl font-bold text-gray-800 leading-relaxed";
+            qTitle.innerHTML = data.q;
+            container.appendChild(qTitle);
+
+            // Options
+            const optsContainer = document.createElement('div');
+            const isTrueFalse = data.options.length === 2 && data.options.includes("Vrai");
+
+            if (isTrueFalse) {
+                optsContainer.className = "flex justify-center gap-6 pt-2";
+            } else if (data.options.some(o => o.length > 22)) {
+                optsContainer.className = "grid grid-cols-1 gap-3 max-w-xl mx-auto pt-2";
+            } else {
+                optsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto pt-2";
+            }
+
+            let opts = [...data.options];
+            if (!isTrueFalse) shuffleArray(opts);
+
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.className = "btn-option px-6 py-4 bg-white border-2 border-sky-200 rounded-2xl text-lg font-bold text-sky-950 shadow-sm hover:bg-sky-50";
+                if (isTrueFalse) btn.classList.add("min-w-[130px]", "text-xl");
+                btn.onclick = () => handleAnswer(opt, data.a, btn);
+                optsContainer.appendChild(btn);
+            });
+
+            container.appendChild(optsContainer);
+        }
+
+        function handleAnswer(selected, correct, btnNode) {
+            const buttons = document.getElementById('question-container').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const data = sessionData[currentQuestionIndex];
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (selected === correct) {
+                score++;
+                btnNode.classList.replace('border-sky-200', 'border-green-500');
+                btnNode.classList.add('bg-green-100', 'text-green-800', 'ring-4', 'ring-green-200');
+                fz.classList.add('bg-green-100', 'text-green-800');
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">✅ Bravo ! Bonne réponse.</div>
+                    <div class="font-medium text-base text-green-900">💡 ${data.explain}</div>
+                `;
+            } else {
+                btnNode.classList.replace('border-sky-200', 'border-red-500');
+                btnNode.classList.add('bg-red-100', 'text-red-800');
+                fz.classList.add('bg-red-100', 'text-red-800');
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">❌ Oups ! La bonne réponse était : « ${correct} »</div>
+                    <div class="font-medium text-base text-red-900">💡 ${data.explain}</div>
+                `;
+
+                buttons.forEach(b => {
+                    if (b.innerText === correct) {
+                        b.classList.replace('border-sky-200', 'border-green-500');
+                        b.classList.add('border-4', 'bg-green-50');
+                    }
+                });
+            }
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            if (currentQuestionIndex < maxQuestions) {
+                renderQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        function showEndScreen() {
+            document.getElementById('game-area').classList.add('hidden');
+            const endScreen = document.getElementById('end-screen');
+            endScreen.classList.remove('hidden');
+
+            const isPassed = (score >= maxQuestions - 1); // 5/6 ou 6/6 pour débloquer
+            const isPerfect = (score === maxQuestions);
+
+            document.getElementById('end-score').innerHTML = `Tu as un score de <strong>${score} sur ${maxQuestions}</strong>`;
+
+            const btnNext = document.getElementById('btn-next-level');
+            const btnRetry = document.getElementById('btn-retry');
+            btnNext.classList.add('hidden');
+            btnRetry.classList.add('hidden');
+
+            if (isPassed) {
+                document.getElementById('end-icon').innerText = isPerfect ? "🏆" : "🌟";
+                document.getElementById('end-title').innerText = isPerfect ? "Sans faute !" : "Très bien joué !";
+
+                if (currentLevelPlaying < 3) {
+                    document.getElementById('end-message').innerText = `Super ! Tu as débloqué le niveau ${currentLevelPlaying + 1} !`;
+                    if (unlockedLevels < currentLevelPlaying + 1) {
+                        unlockedLevels = currentLevelPlaying + 1;
+                    }
+                    btnNext.classList.remove('hidden');
+                } else {
+                    document.getElementById('end-message').innerText = "Bravo ! Tu es fin prête pour ton évaluation de la semaine prochaine ! 🌍🥇";
+                }
+                triggerConfetti();
+            } else {
+                document.getElementById('end-icon').innerText = "💪";
+                document.getElementById('end-title').innerText = "Encore un petit effort !";
+                document.getElementById('end-message').innerText = `Il faut au moins ${maxQuestions - 1} bonnes réponses sur ${maxQuestions} pour débloquer la suite. Relis la fiche et réessaie !`;
+                btnRetry.classList.remove('hidden');
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '12px';
+                conf.style.height = '12px';
+                conf.style.backgroundColor = ['#0284c7', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'][Math.floor(Math.random() * 5)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
