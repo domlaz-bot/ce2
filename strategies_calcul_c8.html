@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratégies de calcul réfléchi (C8) - CE2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pop-in { animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .num-btn {
+            transition: all 0.1s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .num-btn:active {
+            transform: scale(0.94);
+        }
+
+        .jump-arc {
+            border-top: 3px dashed #4f46e5;
+            border-radius: 50% 50% 0 0;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <!-- Retour au portail -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center gap-2 text-indigo-700 hover:text-indigo-900 font-bold bg-white/85 px-4 py-2 rounded-full shadow-sm transition-colors">
+                <span>🏠</span> Retour au portail
+            </a>
+        </div>
+
+        <!-- En-tête -->
+        <header class="text-center mb-8">
+            <span class="bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full text-sm font-bold tracking-wide uppercase shadow-sm">Calcul C8 • Mémo S3.4</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-indigo-950 mt-4 mb-2 flex items-center justify-center gap-3">
+                <span>🐭</span> Stratégies de calcul (2) <span>⚡</span>
+            </h1>
+            <p class="text-indigo-800 font-medium text-lg">Automatise les compléments à la dizaine et à 100 !</p>
+        </header>
+
+        <!-- Navigation principale -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-10">
+            <button onclick="showTab('lecon')" id="btn-lecon" class="px-8 py-3 rounded-full font-bold transition-all shadow-md bg-indigo-600 text-white hover:bg-indigo-700 transform hover:-translate-y-1">
+                📖 Mémo C8
+            </button>
+            <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-8 py-3 rounded-full font-bold transition-all shadow-md bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50 transform hover:-translate-y-1">
+                🎯 S'entraîner
+            </button>
+        </nav>
+
+        <!-- ==================== SECTION MÉMO / LEÇON ==================== -->
+        <div id="lecon" class="fade-in space-y-6">
+
+            <!-- Stratégie 1 : Compléments à la dizaine supérieure -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-sky-500">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <h2 class="text-2xl font-extrabold text-sky-900 flex items-center gap-2">
+                        <span>1️⃣</span> Les compléments à la dizaine supérieure
+                    </h2>
+                    <span class="bg-sky-100 text-sky-800 font-mono font-extrabold px-4 py-1.5 rounded-xl text-xl border border-sky-200">54 + ... = 60</span>
+                </div>
+                <p class="text-lg text-gray-700 mb-4">On prend appui sur les <strong>compléments à 10</strong> :</p>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-xl sm:text-2xl font-extrabold text-sky-950">
+                    <div>4 + <span class="text-sky-600 underline decoration-4">6</span> = 10</div>
+                    <div class="text-sky-400">➡️</div>
+                    <div>54 + <span class="text-sky-600 underline decoration-4">6</span> = 60</div>
+                </div>
+            </section>
+
+            <!-- Stratégie 2 : Compléments à 100 -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-indigo-500">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <h2 class="text-2xl font-extrabold text-indigo-900 flex items-center gap-2">
+                        <span>2️⃣</span> Les compléments à 100
+                    </h2>
+                    <span class="bg-indigo-100 text-indigo-800 font-mono font-extrabold px-4 py-1.5 rounded-xl text-xl border border-indigo-200">54 + ... = 100</span>
+                </div>
+                <p class="text-lg text-gray-700 mb-4">On cherche d'abord le complément à la dizaine (à 10), puis le complément à 100 :</p>
+
+                <!-- Schéma des 2 sauts -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-lg sm:text-xl font-bold">
+                        <span class="bg-white px-4 py-2 rounded-xl border-2 border-indigo-200 shadow-sm">54</span>
+                        <span class="text-sky-600 font-extrabold bg-sky-100 px-3 py-1 rounded-full text-base">+ 6 ➔</span>
+                        <span class="bg-white px-4 py-2 rounded-xl border-2 border-indigo-300 shadow-sm text-indigo-700">60</span>
+                        <span class="text-indigo-600 font-extrabold bg-indigo-200 px-3 py-1 rounded-full text-base">+ 40 ➔</span>
+                        <span class="bg-indigo-600 text-white px-4 py-2 rounded-xl shadow-sm">100</span>
+                    </div>
+                    <div class="text-center text-xl sm:text-2xl font-extrabold text-indigo-950 pt-2 border-t border-indigo-200">
+                        6 + 40 = 46 &nbsp;➡️&nbsp; 54 + <span class="text-indigo-600 underline decoration-4">46</span> = 100
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stratégie 3 : Prendre appui sur les compléments à 100 -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-emerald-500 space-y-6">
+                <h2 class="text-2xl font-extrabold text-emerald-900 flex items-center gap-2">
+                    <span>3️⃣</span> Prendre appui sur les compléments à 100
+                </h2>
+
+                <!-- Cas A -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <p class="font-bold text-emerald-900 text-lg">A. Compléter au-delà de 100 :</p>
+                        <span class="bg-white text-emerald-800 font-mono font-extrabold px-3 py-1 rounded-xl border border-emerald-300">60 + ... = 130</span>
+                    </div>
+                    <p class="text-gray-700">On cherche le complément à 100, puis les dizaines supplémentaires :</p>
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-lg sm:text-xl font-bold pt-1">
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-emerald-200">60</span>
+                        <span class="text-emerald-700 font-extrabold bg-emerald-200 px-3 py-1 rounded-full text-base">+ 40 ➔</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border-2 border-emerald-400 text-emerald-800">100</span>
+                        <span class="text-teal-700 font-extrabold bg-teal-100 px-3 py-1 rounded-full text-base">+ 30 ➔</span>
+                        <span class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl">130</span>
+                    </div>
+                    <div class="text-center text-xl font-extrabold text-emerald-950 pt-2">
+                        60 + <span class="text-emerald-600 underline decoration-4">70</span> = 130
+                    </div>
+                </div>
+
+                <!-- Cas B -->
+                <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <p class="font-bold text-teal-900 text-lg">B. Regrouper ce qui fait 100 :</p>
+                        <span class="bg-white text-teal-800 font-mono font-extrabold px-3 py-1 rounded-xl border border-teal-300">60 + 30 + 40 = ...</span>
+                    </div>
+                    <p class="text-gray-700">On repère d'abord les deux nombres qui font <strong>100</strong> ensemble :</p>
+                    <div class="text-center text-xl sm:text-2xl font-extrabold text-teal-950">
+                        <span class="underline decoration-teal-500 decoration-4">60</span> + 30 + <span class="underline decoration-teal-500 decoration-4">40</span> = <span class="bg-teal-200 px-2 py-0.5 rounded-lg">100</span> + 30 = <span class="text-teal-700">130</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== SECTION ENTRAÎNEMENT ==================== -->
+        <div id="entrainement" class="hidden fade-in">
+
+            <!-- Menu des niveaux (tous accessibles pour choisir la stratégie à automatiser) -->
+            <div id="levels-menu" class="space-y-4 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-center text-indigo-950 mb-4">Choisis ta stratégie à automatiser :</h2>
+
+                <!-- Niveau 1 -->
+                <button onclick="startLevel(1)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-sky-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">🎯</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">1. Dizaine supérieure</h3>
+                                <span id="badge-1" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Exemple : <span class="font-mono font-bold text-sky-700">54 + ? = 60</span> (8 calculs)</p>
+                        </div>
+                    </div>
+                    <div class="text-sky-600 font-extrabold">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 2 -->
+                <button onclick="startLevel(2)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-indigo-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">💯</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">2. Compléments à 100</h3>
+                                <span id="badge-2" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Exemple : <span class="font-mono font-bold text-indigo-700">54 + ? = 100</span> (8 calculs)</p>
+                        </div>
+                    </div>
+                    <div class="text-indigo-600 font-extrabold">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 3 -->
+                <button onclick="startLevel(3)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-emerald-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">🚀</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">3. Appui sur 100</h3>
+                                <span id="badge-3" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base"><span class="font-mono font-bold text-emerald-700">60 + ? = 130</span> et <span class="font-mono font-bold text-emerald-700">60 + 30 + 40</span> (8 calculs)</p>
+                        </div>
+                    </div>
+                    <div class="text-emerald-600 font-extrabold">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 4 : Défi Chrono -->
+                <button onclick="startLevel(4)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-gradient-to-r from-amber-50 to-orange-50 rounded-3xl shadow-md border-2 border-amber-300 border-b-4 border-b-amber-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl">⚡</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-amber-950">4. Défi Éclair (Mélange)</h3>
+                                <span id="badge-4" class="hidden text-xs bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full font-bold">🏆 Champion</span>
+                            </div>
+                            <p class="text-amber-800 text-sm sm:text-base">10 calculs mélangés avec chronomètre pour devenir super rapide !</p>
+                        </div>
+                    </div>
+                    <div class="text-amber-600 font-extrabold">Go ! ▶</div>
+                </button>
+            </div>
+
+            <!-- Zone de Jeu -->
+            <div id="game-area" class="hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border-2 border-indigo-100 max-w-2xl mx-auto">
+
+                <!-- Barre supérieure -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-4 border-b border-gray-100">
+                    <button onclick="backToLevels()" class="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 bg-indigo-50 px-3 py-1.5 rounded-xl">
+                        <span>⬅️</span> Retour
+                    </button>
+                    <span id="game-title" class="text-base sm:text-lg font-extrabold text-gray-700">Niveau</span>
+                    <div class="flex items-center gap-2">
+                        <span id="timer-display" class="hidden bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-mono font-bold text-sm">⏱️ 0s</span>
+                        <span id="score-display" class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full font-bold text-sm">0 / 8</span>
+                    </div>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="w-full bg-gray-100 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="progress-bar" class="bg-indigo-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Affichage du calcul -->
+                <div class="text-center mb-6">
+                    <div id="question-label" class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">Complète le calcul</div>
+                    <div id="equation-display" class="text-3xl sm:text-5xl font-black text-gray-800 bg-slate-50 py-6 px-4 rounded-2xl border-2 border-slate-200 flex items-center justify-center flex-wrap gap-2 sm:gap-3 font-mono">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+
+                <!-- Bouton Indice de la souris (sauf en Défi Éclair) -->
+                <div id="hint-wrapper" class="text-center mb-4">
+                    <button id="btn-hint" onclick="showHint()" class="text-sm font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-full transition-colors">
+                        🐭 Voir l'astuce de la souris
+                    </button>
+                    <div id="hint-box" class="hidden mt-3 p-3.5 bg-amber-50 border-2 border-amber-200 rounded-2xl text-amber-950 font-bold text-sm sm:text-base pop-in">
+                    </div>
+                </div>
+
+                <!-- Zone de feedback (après validation) -->
+                <div id="feedback-zone" class="hidden mb-6 p-4 rounded-2xl text-center font-bold pop-in">
+                </div>
+
+                <!-- Pavé numérique tactile + clavier -->
+                <div id="numpad-zone" class="max-w-xs mx-auto">
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button onclick="pressKey('1')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">1</button>
+                        <button onclick="pressKey('2')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">2</button>
+                        <button onclick="pressKey('3')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">3</button>
+                        <button onclick="pressKey('4')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">4</button>
+                        <button onclick="pressKey('5')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">5</button>
+                        <button onclick="pressKey('6')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">6</button>
+                        <button onclick="pressKey('7')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">7</button>
+                        <button onclick="pressKey('8')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">8</button>
+                        <button onclick="pressKey('9')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">9</button>
+                        <button onclick="backspaceKey()" class="num-btn bg-red-50 hover:bg-red-100 border-2 border-red-200 text-red-700 text-xl font-extrabold py-3.5 rounded-2xl shadow-sm" aria-label="Effacer">⌫</button>
+                        <button onclick="pressKey('0')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3.5 rounded-2xl shadow-sm">0</button>
+                        <button onclick="validateAnswer()" class="num-btn bg-indigo-600 hover:bg-indigo-700 border-2 border-indigo-700 text-white text-xl font-extrabold py-3.5 rounded-2xl shadow-md">OK</button>
+                    </div>
+                    <p class="text-center text-xs text-gray-400 mt-3 hidden sm:block">Tu peux aussi taper les chiffres sur ton clavier et appuyer sur Entrée.</p>
+                </div>
+
+                <!-- Bouton Suivant -->
+                <div class="text-center mt-4">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-10 py-3.5 bg-gray-900 hover:bg-black text-white rounded-full font-extrabold text-lg shadow-lg transition-transform transform hover:scale-105">
+                        Calcul suivant ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Écran de fin -->
+            <div id="end-screen" class="hidden bg-white p-8 sm:p-10 rounded-3xl shadow-xl border-2 border-indigo-100 max-w-2xl mx-auto text-center space-y-6">
+                <div id="end-icon" class="text-6xl mb-2">🏆</div>
+                <h2 id="end-title" class="text-3xl font-extrabold text-gray-800">Bravo !</h2>
+                <div id="end-score" class="text-2xl font-bold text-indigo-700"></div>
+                <div id="end-time" class="hidden text-lg font-bold text-amber-700 bg-amber-50 inline-block px-5 py-2 rounded-full border border-amber-200"></div>
+                <div id="end-message" class="text-lg font-medium text-gray-700 bg-indigo-50 p-4 rounded-2xl"></div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-4">
+                    <button onclick="backToLevels()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-bold transition-colors">
+                        Choisir une stratégie
+                    </button>
+                    <button onclick="startLevel(currentLevelPlaying)" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-bold shadow-md transition-transform transform hover:scale-105">
+                        Nouvelle série 🔄
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           ÉTAT GLOBAL DE L'APPLICATION
+           ========================================================= */
+        let currentLevelPlaying = 0;
+        let maxQuestions = 8;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let currentQuestion = null;
+        let userInput = "";
+        let isWaitingNext = false;
+        let usedKeys = new Set(); // Évite les doublons dans une même série
+
+        // Chronomètre (pour le niveau 4)
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+
+        /* =========================================================
+           NAVIGATION
+           ========================================================= */
+        function showTab(tabId) {
+            stopTimer();
+            document.getElementById('lecon').classList.add('hidden');
+            document.getElementById('entrainement').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.getElementById('btn-lecon').className = tabId === 'lecon'
+                ? "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-indigo-600 text-white transform hover:-translate-y-1"
+                : "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50 transform hover:-translate-y-1";
+
+            document.getElementById('btn-entrainement').className = tabId === 'entrainement'
+                ? "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-indigo-600 text-white transform hover:-translate-y-1"
+                : "px-8 py-3 rounded-full font-bold transition-all shadow-md bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50 transform hover:-translate-y-1";
+
+            if (tabId === 'entrainement') backToLevels();
+        }
+
+        function backToLevels() {
+            stopTimer();
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('levels-menu').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           GÉNÉRATEURS DE QUESTIONS (Mémo C8)
+           ========================================================= */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // Stratégie 1 : Complément à la dizaine supérieure (ex : 54 + ? = 60)
+        function genDizaineSup() {
+            let tens = randInt(1, 8); // 10 à 80
+            let units = randInt(1, 9); // 1 à 9
+            let n = tens * 10 + units;
+            let nextTen = (tens + 1) * 10;
+            let ans = 10 - units;
+            return {
+                key: `d-${n}`,
+                type: 'missing',
+                left: `${n} + `,
+                right: ` = ${nextTen}`,
+                answer: ans,
+                label: "Complément à la dizaine supérieure",
+                hint: `Regarde le chiffre des unités : <strong>${units} + ? = 10</strong>`,
+                explain: `Car <strong>${units} + ${ans} = 10</strong>, donc <strong>${n} + ${ans} = ${nextTen}</strong> !`
+            };
+        }
+
+        // Stratégie 2 : Complément à 100 (ex : 54 + ? = 100)
+        function genComplement100() {
+            let tens = randInt(1, 8);
+            let units = randInt(1, 9);
+            let n = tens * 10 + units;
+            let nextTen = (tens + 1) * 10;
+            let step1 = 10 - units;
+            let step2 = 100 - nextTen;
+            let ans = 100 - n;
+            return {
+                key: `c100-${n}`,
+                type: 'missing',
+                left: `${n} + `,
+                right: ` = 100`,
+                answer: ans,
+                label: "Complément à 100",
+                hint: `1) Va jusqu'à ${nextTen} : <strong>${n} + ${step1} = ${nextTen}</strong>.<br>2) Puis va de ${nextTen} jusqu'à 100 !`,
+                explain: `
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 mt-1 text-sm sm:text-base">
+                        <span class="bg-white px-2 py-0.5 rounded border">${n}</span>
+                        <span class="text-sky-700 font-extrabold">+${step1} ➔</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">${nextTen}</span>
+                        <span class="text-indigo-700 font-extrabold">+${step2} ➔</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">100</span>
+                    </div>
+                    <div class="mt-1 text-sm">${step1} + ${step2} = <strong>${ans}</strong></div>
+                `
+            };
+        }
+
+        // Stratégie 3A : Appui sur 100 à trou (ex : 60 + ? = 130)
+        function genAppui100Trou() {
+            let start = randInt(2, 8) * 10; // 20 à 80
+            let extra = randInt(1, 8) * 10; // 10 à 80 au-delà de 100
+            let target = 100 + extra;
+            let to100 = 100 - start;
+            let ans = to100 + extra;
+            return {
+                key: `a100t-${start}-${target}`,
+                type: 'missing',
+                left: `${start} + `,
+                right: ` = ${target}`,
+                answer: ans,
+                label: "Passe par 100 pour trouver le manque",
+                hint: `1) De ${start} à 100, il faut <strong>+${to100}</strong>.<br>2) De 100 à ${target}, il faut encore <strong>+${extra}</strong> !`,
+                explain: `
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 mt-1 text-sm sm:text-base">
+                        <span class="bg-white px-2 py-0.5 rounded border">${start}</span>
+                        <span class="text-emerald-700 font-extrabold">+${to100} ➔</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">100</span>
+                        <span class="text-teal-700 font-extrabold">+${extra} ➔</span>
+                        <span class="bg-white px-2 py-0.5 rounded border">${target}</span>
+                    </div>
+                    <div class="mt-1 text-sm">${to100} + ${extra} = <strong>${ans}</strong></div>
+                `
+            };
+        }
+
+        // Stratégie 3B : Regrouper ce qui fait 100 (ex : 60 + 30 + 40 = ?)
+        function genAppui100Somme() {
+            let a = randInt(1, 9) * 10;
+            let b = 100 - a;
+            let c = randInt(1, 9) * 10;
+            // Éviter c identique à a ou b si possible pour que le regroupement soit clair
+            if (c === a || c === b) c = (c === 50) ? 20 : 50;
+
+            let parts = [a, b, c].sort(() => Math.random() - 0.5);
+            let ans = 100 + c;
+            return {
+                key: `a100s-${parts.join('-')}`,
+                type: 'result',
+                left: `${parts[0]} + ${parts[1]} + ${parts[2]} = `,
+                right: ``,
+                answer: ans,
+                label: "Regroupe les deux nombres qui font 100",
+                hint: `Cherche les deux nombres qui font 100 ensemble : <strong>${a} + ${b} = 100</strong> !`,
+                explain: `On regroupe <strong>${a} + ${b} = 100</strong>, puis <strong>100 + ${c} = ${ans}</strong> !`
+            };
+        }
+
+        function generateNextQuestion(level) {
+            let q = null;
+            let tries = 0;
+            do {
+                if (level === 1) {
+                    q = genDizaineSup();
+                } else if (level === 2) {
+                    q = genComplement100();
+                } else if (level === 3) {
+                    q = (Math.random() < 0.5) ? genAppui100Trou() : genAppui100Somme();
+                } else {
+                    // Niveau 4 : Mélange des 4 types
+                    const r = Math.random();
+                    if (r < 0.25) q = genDizaineSup();
+                    else if (r < 0.55) q = genComplement100();
+                    else if (r < 0.80) q = genAppui100Trou();
+                    else q = genAppui100Somme();
+                }
+                tries++;
+            } while (usedKeys.has(q.key) && tries < 25);
+
+            usedKeys.add(q.key);
+            return q;
+        }
+
+        /* =========================================================
+           MOTEUR DE JEU
+           ========================================================= */
+        function startLevel(level) {
+            currentLevelPlaying = level;
+            maxQuestions = (level === 4) ? 10 : 8;
+            currentQuestionIndex = 0;
+            score = 0;
+            usedKeys.clear();
+            isWaitingNext = false;
+
+            document.getElementById('levels-menu').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+
+            const titles = {
+                1: "1. Dizaine supérieure",
+                2: "2. Compléments à 100",
+                3: "3. Appui sur 100",
+                4: "⚡ Défi Éclair"
+            };
+            document.getElementById('game-title').innerText = titles[level];
+
+            // Gestion du chronomètre
+            const timerEl = document.getElementById('timer-display');
+            if (level === 4) {
+                timerEl.classList.remove('hidden');
+                startTimer();
+            } else {
+                timerEl.classList.add('hidden');
+                stopTimer();
+            }
+
+            updateHUD();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            stopTimer();
+            elapsedSeconds = 0;
+            document.getElementById('timer-display').innerText = `⏱️ 0s`;
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('timer-display').innerText = `⏱️ ${elapsedSeconds}s`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').innerText = `⭐ ${score} / ${maxQuestions}`;
+            const pct = (currentQuestionIndex / maxQuestions) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function loadQuestion() {
+            currentQuestion = generateNextQuestion(currentLevelPlaying);
+            userInput = "";
+            isWaitingNext = false;
+
+            document.getElementById('question-label').innerText = currentQuestion.label;
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('numpad-zone').classList.remove('hidden');
+
+            // Indice visible sauf au défi éclair
+            const hintWrapper = document.getElementById('hint-wrapper');
+            const hintBox = document.getElementById('hint-box');
+            const btnHint = document.getElementById('btn-hint');
+            hintBox.classList.add('hidden');
+            if (currentLevelPlaying === 4) {
+                hintWrapper.classList.add('hidden');
+            } else {
+                hintWrapper.classList.remove('hidden');
+                btnHint.classList.remove('hidden');
+            }
+
+            renderEquation();
+        }
+
+        function renderEquation(state = 'typing') {
+            const eq = document.getElementById('equation-display');
+            let boxClasses = "inline-flex items-center justify-center min-w-[78px] sm:min-w-[96px] h-14 sm:h-16 px-3 rounded-2xl border-4 transition-all";
+            let displayVal = userInput === "" ? "?" : userInput;
+
+            if (state === 'typing') {
+                boxClasses += userInput === ""
+                    ? " bg-indigo-50 border-indigo-300 text-indigo-300"
+                    : " bg-white border-indigo-500 text-indigo-700 shadow-inner";
+            } else if (state === 'correct') {
+                boxClasses += " bg-green-100 border-green-500 text-green-700";
+                displayVal = currentQuestion.answer;
+            } else if (state === 'wrong') {
+                boxClasses += " bg-red-100 border-red-500 text-red-700 line-through";
+            }
+
+            eq.innerHTML = `
+                <span>${currentQuestion.left}</span>
+                <span class="${boxClasses}">${displayVal}</span>
+                <span>${currentQuestion.right}</span>
+            `;
+        }
+
+        function showHint() {
+            const hintBox = document.getElementById('hint-box');
+            hintBox.innerHTML = `🐭 ${currentQuestion.hint}`;
+            hintBox.classList.remove('hidden');
+            document.getElementById('btn-hint').classList.add('hidden');
+        }
+
+        /* =========================================================
+           SAISIE PAVÉ NUMÉRIQUE & CLAVIER
+           ========================================================= */
+        function pressKey(digit) {
+            if (isWaitingNext) return;
+            if (userInput.length >= 3) return;
+            if (userInput === "0") userInput = digit;
+            else userInput += digit;
+            renderEquation('typing');
+        }
+
+        function backspaceKey() {
+            if (isWaitingNext) return;
+            userInput = userInput.slice(0, -1);
+            renderEquation('typing');
+        }
+
+        function validateAnswer() {
+            if (isWaitingNext || userInput === "") return;
+
+            isWaitingNext = true;
+            const userVal = parseInt(userInput, 10);
+            const isCorrect = (userVal === currentQuestion.answer);
+
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-green-100', 'text-green-900', 'border-2', 'border-green-300', 'bg-red-100', 'text-red-900', 'border-red-300');
+
+            document.getElementById('hint-wrapper').classList.add('hidden');
+            document.getElementById('numpad-zone').classList.add('hidden');
+
+            if (isCorrect) {
+                score++;
+                renderEquation('correct');
+                fz.classList.add('bg-green-100', 'text-green-900', 'border-2', 'border-green-300');
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">✅ Bravo !</div>
+                    <div class="font-medium text-sm sm:text-base">${currentQuestion.explain}</div>
+                `;
+            } else {
+                renderEquation('wrong');
+                fz.classList.add('bg-red-100', 'text-red-900', 'border-2', 'border-red-300');
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">❌ La bonne réponse était <span class="underline font-black">${currentQuestion.answer}</span></div>
+                    <div class="font-medium text-sm sm:text-base">${currentQuestion.explain}</div>
+                `;
+            }
+
+            currentQuestionIndex++;
+            updateHUD();
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = (currentQuestionIndex < maxQuestions) ? "Calcul suivant ➡️" : "Voir mon résultat 🏆";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < maxQuestions) {
+                loadQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        // Support du clavier physique
+        document.addEventListener('keydown', (e) => {
+            const gameVisible = !document.getElementById('game-area').classList.contains('hidden');
+            if (!gameVisible) return;
+
+            if (e.key >= '0' && e.key <= '9') {
+                pressKey(e.key);
+            } else if (e.key === 'Backspace') {
+                backspaceKey();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (isWaitingNext) nextQuestion();
+                else validateAnswer();
+            }
+        });
+
+        /* =========================================================
+           ÉCRAN DE FIN & RÉCOMPENSES
+           ========================================================= */
+        function showEndScreen() {
+            stopTimer();
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            const isPerfect = (score === maxQuestions);
+            const isGood = (score >= maxQuestions - 1);
+
+            document.getElementById('end-score').innerHTML = `Score : ${score} / ${maxQuestions}`;
+
+            const timeEl = document.getElementById('end-time');
+            if (currentLevelPlaying === 4) {
+                timeEl.innerText = `⏱️ Temps total : ${elapsedSeconds} secondes`;
+                timeEl.classList.remove('hidden');
+            } else {
+                timeEl.classList.add('hidden');
+            }
+
+            if (isGood) {
+                // Afficher le badge de maîtrise sur le menu
+                const badge = document.getElementById(`badge-${currentLevelPlaying}`);
+                if (badge) badge.classList.remove('hidden');
+            }
+
+            if (isPerfect) {
+                document.getElementById('end-icon').innerText = "🏆";
+                document.getElementById('end-title').innerText = "Sans faute !";
+                document.getElementById('end-message').innerText = "Incroyable ! Tu maîtrises cette stratégie de calcul à la perfection !";
+                triggerConfetti();
+            } else if (isGood) {
+                document.getElementById('end-icon').innerText = "🌟";
+                document.getElementById('end-title').innerText = "Très bien joué !";
+                document.getElementById('end-message').innerText = "Tu y es presque ! Refais une petite série pour tenter le sans-faute.";
+                triggerConfetti();
+            } else {
+                document.getElementById('end-icon').innerText = "💪";
+                document.getElementById('end-title').innerText = "Continue de t'entraîner !";
+                document.getElementById('end-message').innerText = "Pense à utiliser l'astuce de la souris pour passer par la dizaine ou par 100. Tu vas vite progresser !";
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '12px';
+                conf.style.height = '12px';
+                conf.style.backgroundColor = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
