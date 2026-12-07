@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anglais : School Supplies - CE2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pop-in { animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .vocab-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .vocab-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 20px -5px rgba(79, 70, 229, 0.15);
+        }
+        .vocab-card.speaking {
+            border-color: #ec4899;
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.25);
+            transform: scale(1.03);
+        }
+
+        .btn-option {
+            transition: all 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .pulse-ring {
+            animation: pulseRing 1.4s infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+            70% { box-shadow: 0 0 0 14px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <!-- Retour au portail & Réglage vitesse vocale -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <a href="index.html" class="inline-flex items-center gap-2 text-indigo-700 hover:text-indigo-900 font-bold bg-white/90 px-4 py-2 rounded-full shadow-sm transition-colors text-sm sm:text-base">
+                <span>🏠</span> Retour au portail
+            </a>
+
+            <!-- Contrôle de la vitesse de la voix -->
+            <div class="inline-flex items-center gap-1.5 bg-white/90 p-1.5 rounded-full shadow-sm border border-indigo-100 text-xs sm:text-sm font-bold">
+                <span class="pl-2 text-gray-500 hidden sm:inline">Voix :</span>
+                <button id="speed-normal" onclick="setSpeechRate(0.95)" class="px-3 py-1 rounded-full bg-indigo-600 text-white transition-all">
+                    🔊 Normale
+                </button>
+                <button id="speed-slow" onclick="setSpeechRate(0.65)" class="px-3 py-1 rounded-full text-indigo-700 hover:bg-indigo-50 transition-all">
+                    🐢 Lente
+                </button>
+            </div>
+        </div>
+
+        <!-- En-tête -->
+        <header class="text-center mb-8">
+            <span class="bg-white/90 text-rose-600 px-4 py-1 rounded-full text-sm font-extrabold tracking-wide uppercase shadow-sm border border-rose-100">🇬🇧 Anglais • CE2</span>
+            <h1 class="text-3xl sm:text-5xl font-black text-indigo-950 mt-4 mb-2 tracking-tight">
+                School Supplies 🎒
+            </h1>
+            <p class="text-indigo-800 font-medium text-base sm:text-lg">Écoute, répète et retiens les 12 fournitures scolaires en anglais !</p>
+        </header>
+
+        <!-- Alerte douce si la synthèse vocale n'est pas supportée -->
+        <div id="speech-warning" class="hidden max-w-2xl mx-auto mb-6 p-4 rounded-2xl bg-amber-100 border-2 border-amber-300 text-amber-900 font-bold text-center text-sm">
+            ⚠️ La synthèse vocale n'est pas disponible sur ce navigateur. Tu peux tout de même réviser avec les cartes et les jeux !
+        </div>
+
+        <!-- Navigation principale -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="showTab('imagier')" id="btn-imagier" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-indigo-600 text-white hover:bg-indigo-700 transform hover:-translate-y-0.5">
+                🎧 Imagier sonore
+            </button>
+            <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50 transform hover:-translate-y-0.5">
+                🎯 S'entraîner
+            </button>
+        </nav>
+
+        <!-- ==================== SECTION 1 : IMAGIER SONORE ==================== -->
+        <section id="imagier" class="fade-in space-y-6">
+            <!-- Barre d'outils de l'imagier -->
+            <div class="bg-white/90 p-4 rounded-3xl shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm sm:text-base font-bold text-indigo-900 flex items-center gap-2">
+                    <span>👆</span> Touche une carte pour écouter la prononciation !
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-toggle-fr" onclick="toggleFrenchLabels()" class="px-4 py-2 rounded-full text-sm font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors">
+                        🙈 Cacher le français
+                    </button>
+                    <button id="btn-play-all" onclick="playAllWords()" class="px-4 py-2 rounded-full text-sm font-bold bg-rose-500 hover:bg-rose-600 text-white shadow-sm transition-colors">
+                        ▶️ Tout écouter
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille des 12 fournitures -->
+            <div id="vocab-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2 : ENTRAÎNEMENT ==================== -->
+        <section id="entrainement" class="hidden fade-in">
+
+            <!-- Menu des 3 jeux -->
+            <div id="levels-menu" class="space-y-4 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-extrabold text-center text-indigo-950 mb-5">Choisis ton défi d'anglais :</h2>
+
+                <!-- Niveau 1 : Écoute et trouve -->
+                <button onclick="startLevel(1)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-sky-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-sky-50 p-3 rounded-2xl">👂</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 1 : Listen &amp; Find</h3>
+                                <span id="badge-1" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Réussi</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Écoute le mot en anglais et clique sur la bonne image.</p>
+                        </div>
+                    </div>
+                    <div class="text-sky-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 2 : Image vers Mot -->
+                <button onclick="startLevel(2)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-indigo-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-indigo-50 p-3 rounded-2xl">👀</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 2 : Look &amp; Match</h3>
+                                <span id="badge-2" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Réussi</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Regarde l'objet et retrouve son nom écrit en anglais.</p>
+                        </div>
+                    </div>
+                    <div class="text-indigo-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 3 : Dictée vocale -->
+                <button onclick="startLevel(3)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-rose-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-rose-50 p-3 rounded-2xl">✍️</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 3 : Spelling Bee</h3>
+                                <span id="badge-3" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">🏆 Champion</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Écoute le mot, observe l'image et écris-le en anglais !</p>
+                        </div>
+                    </div>
+                    <div class="text-rose-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+            </div>
+
+            <!-- Zone de jeu -->
+            <div id="game-area" class="hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border-2 border-indigo-100 max-w-3xl mx-auto">
+
+                <!-- En-tête du jeu -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-4 border-b border-gray-100">
+                    <button onclick="backToLevels()" class="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 bg-indigo-50 px-3 py-1.5 rounded-xl">
+                        <span>⬅️</span> Retour
+                    </button>
+                    <span id="game-title" class="text-base sm:text-xl font-extrabold text-gray-800">Niveau</span>
+                    <span id="score-display" class="bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full font-extrabold text-sm sm:text-base">Score : 0 / 8</span>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="w-full bg-gray-100 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="progress-bar" class="bg-indigo-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Contenu dynamique de la question -->
+                <div id="question-container" class="text-center space-y-6">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <!-- Feedback -->
+                <div id="feedback-zone" class="hidden mt-6 p-4 rounded-2xl text-center font-bold text-base sm:text-lg pop-in">
+                </div>
+
+                <!-- Bouton Continuer -->
+                <div class="text-center mt-6">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-9 py-3.5 bg-gray-900 hover:bg-black text-white rounded-full font-extrabold text-lg shadow-lg transition-transform transform hover:scale-105">
+                        Suivant ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Écran de fin -->
+            <div id="end-screen" class="hidden bg-white p-8 sm:p-10 rounded-3xl shadow-xl border-2 border-indigo-100 max-w-2xl mx-auto text-center space-y-6">
+                <div id="end-icon" class="text-6xl">🏆</div>
+                <h2 id="end-title" class="text-3xl font-black text-indigo-950">Well done!</h2>
+                <p id="end-score" class="text-2xl font-extrabold text-indigo-700"></p>
+                <div id="end-message" class="text-lg font-medium text-gray-700 bg-indigo-50 p-4 rounded-2xl"></div>
+
+                <!-- Récapitulatif des mots à revoir -->
+                <div id="mistakes-box" class="hidden text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                    <h3 class="font-extrabold text-rose-800 mb-3 flex items-center gap-2">
+                        <span>🎧</span> Clique pour réécouter les mots à revoir :
+                    </h3>
+                    <div id="mistakes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <button onclick="backToLevels()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-bold transition-colors">
+                        Menu des défis
+                    </button>
+                    <button onclick="startLevel(currentLevelPlaying)" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-extrabold shadow-md transition-transform transform hover:scale-105">
+                        Rejouer 🔄
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        /* =========================================================
+           ILLUSTRATIONS SVG DES 12 FOURNITURES SCOLAIRES
+           ========================================================= */
+        const VOCAB_DATA = [
+            {
+                id: "schoolbag",
+                en: "Schoolbag",
+                fr: "un cartable",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <path d="M44 28 C44 16, 76 16, 76 28" fill="none" stroke="#1e40af" stroke-width="6" stroke-linecap="round"/>
+                    <rect x="24" y="28" width="72" height="76" rx="18" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3.5"/>
+                    <path d="M24 54 Q60 66 96 54 L96 42 Q96 28 82 28 L38 28 Q24 28 24 42 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3.5"/>
+                    <rect x="38" y="68" width="44" height="26" rx="8" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/>
+                    <rect x="54" y="50" width="12" height="14" rx="4" fill="#fbbf24" stroke="#92400e" stroke-width="2.5"/>
+                </svg>`
+            },
+            {
+                id: "pencil-case",
+                en: "Pencil case",
+                fr: "une trousse",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <g transform="rotate(-18 60 60)">
+                        <rect x="16" y="42" width="88" height="38" rx="18" fill="#f43f5e" stroke="#881337" stroke-width="3.5"/>
+                        <line x1="26" y1="54" x2="94" y2="54" stroke="#ffe4e6" stroke-width="3" stroke-dasharray="4 3"/>
+                        <circle cx="92" cy="54" r="6" fill="#fbbf24" stroke="#881337" stroke-width="2.5"/>
+                        <rect x="26" y="64" width="68" height="8" rx="4" fill="#fda4af"/>
+                    </g>
+                </svg>`
+            },
+            {
+                id: "book",
+                en: "Book",
+                fr: "un livre",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <!-- Pile de livres -->
+                    <rect x="22" y="76" width="76" height="20" rx="5" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+                    <rect x="30" y="81" width="64" height="10" rx="2" fill="#f8fafc"/>
+                    <rect x="18" y="54" width="76" height="20" rx="5" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+                    <rect x="26" y="59" width="64" height="10" rx="2" fill="#f8fafc"/>
+                    <rect x="26" y="32" width="76" height="20" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+                    <rect x="34" y="37" width="64" height="10" rx="2" fill="#f8fafc"/>
+                </svg>`
+            },
+            {
+                id: "copybook",
+                en: "Copybook",
+                fr: "un cahier",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <rect x="28" y="18" width="66" height="84" rx="6" fill="#8b5cf6" stroke="#4c1d95" stroke-width="3.5"/>
+                    <rect x="28" y="18" width="14" height="84" rx="3" fill="#6d28d9" stroke="#4c1d95" stroke-width="3"/>
+                    <rect x="52" y="36" width="32" height="22" rx="4" fill="#ffffff" stroke="#4c1d95" stroke-width="2.5"/>
+                    <line x1="57" y1="44" x2="79" y2="44" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="57" y1="51" x2="74" y2="51" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: "ruler",
+                en: "Ruler",
+                fr: "une règle",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <g transform="rotate(-28 60 60)">
+                        <rect x="10" y="45" width="100" height="30" rx="5" fill="#fde047" stroke="#a16207" stroke-width="3.5"/>
+                        <line x1="22" y1="45" x2="22" y2="59" stroke="#854d0e" stroke-width="3"/>
+                        <line x1="34" y1="45" x2="34" y2="54" stroke="#854d0e" stroke-width="2.5"/>
+                        <line x1="46" y1="45" x2="46" y2="59" stroke="#854d0e" stroke-width="3"/>
+                        <line x1="58" y1="45" x2="58" y2="54" stroke="#854d0e" stroke-width="2.5"/>
+                        <line x1="70" y1="45" x2="70" y2="59" stroke="#854d0e" stroke-width="3"/>
+                        <line x1="82" y1="45" x2="82" y2="54" stroke="#854d0e" stroke-width="2.5"/>
+                        <line x1="94" y1="45" x2="94" y2="59" stroke="#854d0e" stroke-width="3"/>
+                    </g>
+                </svg>`
+            },
+            {
+                id: "pen",
+                en: "Pen",
+                fr: "un stylo",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <path d="M40 94 Q55 82 70 92 T100 88" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+                    <g transform="rotate(28 55 55)">
+                        <rect x="46" y="18" width="16" height="62" rx="7" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+                        <rect x="59" y="24" width="6" height="24" rx="3" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+                        <polygon points="46,80 62,80 54,98" fill="#cbd5e1" stroke="#1e3a8a" stroke-width="3"/>
+                        <circle cx="54" cy="98" r="2.5" fill="#1e3a8a"/>
+                    </g>
+                </svg>`
+            },
+            {
+                id: "pencil",
+                en: "Pencil",
+                fr: "un crayon à papier",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <g transform="rotate(35 60 60)">
+                        <rect x="51" y="16" width="18" height="14" rx="4" fill="#f472b6" stroke="#831843" stroke-width="3"/>
+                        <rect x="51" y="28" width="18" height="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+                        <rect x="51" y="36" width="18" height="50" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+                        <line x1="57" y1="36" x2="57" y2="86" stroke="#eab308" stroke-width="2"/>
+                        <line x1="63" y1="36" x2="63" y2="86" stroke="#eab308" stroke-width="2"/>
+                        <polygon points="51,86 69,86 60,104" fill="#fed7aa" stroke="#854d0e" stroke-width="3"/>
+                        <polygon points="57,98 63,98 60,104" fill="#1f2937"/>
+                    </g>
+                </svg>`
+            },
+            {
+                id: "glue-stick",
+                en: "Glue stick",
+                fr: "un bâton de colle",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <!-- Tube de colle -->
+                    <g transform="rotate(-15 50 64)">
+                        <rect x="30" y="36" width="32" height="62" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="3.5"/>
+                        <rect x="30" y="48" width="32" height="34" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+                        <rect x="34" y="24" width="24" height="12" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+                        <rect x="30" y="88" width="32" height="10" rx="3" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+                    </g>
+                    <!-- Bouchon posé à côté -->
+                    <g transform="rotate(20 88 44)">
+                        <rect x="74" y="30" width="26" height="24" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+                    </g>
+                </svg>`
+            },
+            {
+                id: "rubber",
+                en: "Rubber",
+                fr: "une gomme",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <g transform="rotate(-25 60 62)">
+                        <rect x="22" y="40" width="76" height="40" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="3.5"/>
+                        <path d="M52 40 L90 40 Q98 40 98 48 L98 72 Q98 80 90 80 L52 80 Z" fill="#f472b6" stroke="#334155" stroke-width="3.5"/>
+                        <rect x="44" y="40" width="16" height="40" fill="#60a5fa" stroke="#334155" stroke-width="3"/>
+                    </g>
+                </svg>`
+            },
+            {
+                id: "scissors",
+                en: "Scissors",
+                fr: "des ciseaux",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <!-- Lames -->
+                    <polygon points="56,62 34,20 44,18 64,58" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+                    <polygon points="64,62 86,20 76,18 56,58" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+                    <circle cx="60" cy="56" r="4.5" fill="#475569"/>
+                    <!-- Anneaux -->
+                    <circle cx="43" cy="86" r="14" fill="none" stroke="#ef4444" stroke-width="7"/>
+                    <circle cx="77" cy="86" r="14" fill="none" stroke="#ef4444" stroke-width="7"/>
+                    <line x1="56" y1="62" x2="48" y2="74" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="64" y1="62" x2="72" y2="74" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: "pencil-sharpener",
+                en: "Pencil sharpener",
+                fr: "un taille-crayon",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <path d="M24 34 L96 34 Q90 60 96 86 L24 86 Q30 60 24 34 Z" fill="#10b981" stroke="#065f46" stroke-width="3.5"/>
+                    <rect x="38" y="44" width="44" height="32" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+                    <line x1="42" y1="44" x2="78" y2="76" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="60" cy="60" r="6" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: "highlighter",
+                en: "Highlighter",
+                fr: "un surligneur",
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                    <!-- Trait fluo -->
+                    <path d="M22 96 L96 96" stroke="#bef264" stroke-width="10" stroke-linecap="round"/>
+                    <g transform="rotate(32 62 54)">
+                        <rect x="44" y="20" width="32" height="54" rx="6" fill="#a3e635" stroke="#3f6212" stroke-width="3.5"/>
+                        <rect x="48" y="28" width="24" height="34" rx="3" fill="#ecfccb"/>
+                        <polygon points="48,74 72,74 68,88 52,88" fill="#1f2937" stroke="#111827" stroke-width="2.5"/>
+                        <polygon points="54,88 66,88 64,98 52,94" fill="#a3e635" stroke="#3f6212" stroke-width="2.5"/>
+                    </g>
+                </svg>`
+            }
+        ];
+
+        /* =========================================================
+           SYNTHÈSE VOCALE (Web Speech API)
+           ========================================================= */
+        let speechRate = 0.95;
+        let preferredVoice = null;
+        let isPlayingAll = false;
+        let playAllTimer = null;
+
+        function initSpeechSynthesis() {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('speech-warning').classList.remove('hidden');
+                return;
+            }
+            const pickVoice = () => {
+                const voices = window.speechSynthesis.getVoices();
+                if (!voices || voices.length === 0) return;
+                // Priorité à l'anglais britannique (en-GB) qui correspond à Rubber / Copybook, puis en-US, puis tout anglais
+                preferredVoice =
+                    voices.find(v => v.lang === 'en-GB' && /Google|Daniel|Serena|Martha|Arthur/i.test(v.name)) ||
+                    voices.find(v => v.lang === 'en-GB') ||
+                    voices.find(v => v.lang === 'en-US') ||
+                    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+                    null;
+            };
+            pickVoice();
+            window.speechSynthesis.onvoiceschanged = pickVoice;
+        }
+
+        function speakWord(text, customRate = null, onEndCallback = null) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    if (onEndCallback) onEndCallback();
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = preferredVoice ? preferredVoice.lang : 'en-GB';
+                if (preferredVoice) utter.voice = preferredVoice;
+                utter.rate = customRate !== null ? customRate : speechRate;
+                utter.pitch = 1.02;
+                if (onEndCallback) {
+                    utter.onend = onEndCallback;
+                    utter.onerror = onEndCallback;
+                }
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                if (onEndCallback) onEndCallback();
+            }
+        }
+
+        function setSpeechRate(rate) {
+            speechRate = rate;
+            const btnNorm = document.getElementById('speed-normal');
+            const btnSlow = document.getElementById('speed-slow');
+            if (rate >= 0.9) {
+                btnNorm.className = "px-3 py-1 rounded-full bg-indigo-600 text-white transition-all";
+                btnSlow.className = "px-3 py-1 rounded-full text-indigo-700 hover:bg-indigo-50 transition-all";
+            } else {
+                btnSlow.className = "px-3 py-1 rounded-full bg-indigo-600 text-white transition-all";
+                btnNorm.className = "px-3 py-1 rounded-full text-indigo-700 hover:bg-indigo-50 transition-all";
+            }
+        }
+
+        /* =========================================================
+           SECTION 1 : IMAGIER SONORE
+           ========================================================= */
+        let showFrench = true;
+
+        function renderImagier() {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = '';
+
+            VOCAB_DATA.forEach(item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.id = `card-${item.id}`;
+                card.className = "vocab-card bg-white rounded-3xl p-4 shadow-md border-2 border-indigo-100 flex flex-col items-center text-center relative group cursor-pointer";
+                card.onclick = () => {
+                    stopPlayAll();
+                    highlightCard(item.id);
+                    speakWord(item.en);
+                };
+
+                card.innerHTML = `
+                    <span class="absolute top-3 right-3 bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white w-9 h-9 rounded-full flex items-center justify-center text-lg transition-colors shadow-sm" aria-hidden="true">🔊</span>
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 my-1">${item.svg}</div>
+                    <div class="text-lg sm:text-xl font-black text-indigo-950 mt-2 leading-tight">${item.en}</div>
+                    <div class="fr-label text-sm font-bold text-gray-500 mt-1 ${showFrench ? '' : 'invisible'}">${item.fr}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function highlightCard(id) {
+            document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('speaking'));
+            const target = document.getElementById(`card-${id}`);
+            if (target) {
+                target.classList.add('speaking');
+                setTimeout(() => target.classList.remove('speaking'), 1100);
+            }
+        }
+
+        function toggleFrenchLabels() {
+            showFrench = !showFrench;
+            document.querySelectorAll('.fr-label').forEach(el => {
+                el.classList.toggle('invisible', !showFrench);
+            });
+            document.getElementById('btn-toggle-fr').innerText = showFrench ? "🙈 Cacher le français" : "👁️ Voir le français";
+        }
+
+        function stopPlayAll() {
+            isPlayingAll = false;
+            if (playAllTimer) {
+                clearTimeout(playAllTimer);
+                playAllTimer = null;
+            }
+            const btn = document.getElementById('btn-play-all');
+            if (btn) btn.innerText = "▶️ Tout écouter";
+        }
+
+        function playAllWords() {
+            if (isPlayingAll) {
+                stopPlayAll();
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                return;
+            }
+            isPlayingAll = true;
+            document.getElementById('btn-play-all').innerText = "⏹️ Arrêter";
+
+            let idx = 0;
+            const playNext = () => {
+                if (!isPlayingAll || idx >= VOCAB_DATA.length) {
+                    stopPlayAll();
+                    return;
+                }
+                const item = VOCAB_DATA[idx];
+                highlightCard(item.id);
+                idx++;
+                speakWord(item.en, null, () => {
+                    if (isPlayingAll) {
+                        playAllTimer = setTimeout(playNext, 650);
+                    }
+                });
+            };
+            playNext();
+        }
+
+        /* =========================================================
+           NAVIGATION ENTRE ONGLETS
+           ========================================================= */
+        function showTab(tabId) {
+            stopPlayAll();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            document.getElementById('imagier').classList.add('hidden');
+            document.getElementById('entrainement').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.getElementById('btn-imagier').className = tabId === 'imagier'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-indigo-600 text-white hover:bg-indigo-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50 transform hover:-translate-y-0.5";
+
+            document.getElementById('btn-entrainement').className = tabId === 'entrainement'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-indigo-600 text-white hover:bg-indigo-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50 transform hover:-translate-y-0.5";
+
+            if (tabId === 'entrainement') backToLevels();
+        }
+
+        function backToLevels() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('levels-menu').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           MOTEUR DES 3 JEUX D'ENTRAÎNEMENT
+           ========================================================= */
+        let currentLevelPlaying = 0;
+        let sessionWords = [];
+        let currentIdx = 0;
+        let score = 0;
+        let mistakes = [];
+        const QUESTIONS_PER_SESSION = 8;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startLevel(level) {
+            currentLevelPlaying = level;
+            currentIdx = 0;
+            score = 0;
+            mistakes = [];
+            sessionWords = shuffleArray(VOCAB_DATA).slice(0, QUESTIONS_PER_SESSION);
+
+            document.getElementById('levels-menu').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+
+            const titles = {
+                1: "Niveau 1 : Listen & Find 👂",
+                2: "Niveau 2 : Look & Match 👀",
+                3: "Niveau 3 : Spelling Bee ✍️"
+            };
+            document.getElementById('game-title').innerText = titles[level];
+            updateHUD();
+            renderQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').innerText = `Score : ${score} / ${QUESTIONS_PER_SESSION}`;
+            const pct = (currentIdx / QUESTIONS_PER_SESSION) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function getDistractors(targetItem, count = 3) {
+            const others = VOCAB_DATA.filter(w => w.id !== targetItem.id);
+            return shuffleArray(others).slice(0, count);
+        }
+
+        function renderQuestion() {
+            const item = sessionWords[currentIdx];
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const qStep = document.createElement('div');
+            qStep.className = "text-xs font-extrabold uppercase tracking-wider text-gray-400";
+            qStep.innerText = `Question ${currentIdx + 1} sur ${QUESTIONS_PER_SESSION}`;
+            container.appendChild(qStep);
+
+            if (currentLevelPlaying === 1) {
+                renderLevel1(item, container);
+            } else if (currentLevelPlaying === 2) {
+                renderLevel2(item, container);
+            } else {
+                renderLevel3(item, container);
+            }
+        }
+
+        /* --- NIVEAU 1 : Écoute et clique sur la bonne image --- */
+        function renderLevel1(item, container) {
+            const prompt = document.createElement('div');
+            prompt.className = "space-y-4";
+            prompt.innerHTML = `
+                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800">Écoute bien et clique sur la bonne fourniture :</h3>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" onclick="speakWord('${item.en}')" class="pulse-ring inline-flex items-center gap-2 px-7 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-extrabold text-lg shadow-md">
+                        <span>🔊</span> Écouter le mot
+                    </button>
+                    <button type="button" onclick="speakWord('${item.en}', 0.6)" class="inline-flex items-center gap-2 px-5 py-3.5 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-full font-bold text-base">
+                        <span>🐢</span> Plus lentement
+                    </button>
+                </div>
+            `;
+            container.appendChild(prompt);
+
+            const choices = shuffleArray([item, ...getDistractors(item, 3)]);
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2";
+
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.id = choice.id;
+                btn.className = "btn-option bg-white border-2 border-indigo-200 rounded-3xl p-4 flex flex-col items-center justify-center shadow-sm hover:bg-indigo-50";
+                btn.innerHTML = `<div class="w-24 h-24 sm:w-28 sm:h-28">${choice.svg}</div>`;
+                btn.onclick = () => checkChoiceAnswer(choice.id === item.id, item, btn, grid);
+                grid.appendChild(btn);
+            });
+
+            container.appendChild(grid);
+
+            // Lecture automatique du mot au chargement de la question
+            setTimeout(() => speakWord(item.en), 250);
+        }
+
+        /* --- NIVEAU 2 : Regarde l'image et choisis le mot anglais --- */
+        function renderLevel2(item, container) {
+            const prompt = document.createElement('div');
+            prompt.className = "flex flex-col items-center space-y-3";
+            prompt.innerHTML = `
+                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800">Comment dit-on cet objet en anglais ?</h3>
+                <div class="w-36 h-36 sm:w-40 sm:h-40 bg-indigo-50/70 p-4 rounded-3xl border-2 border-indigo-200 shadow-inner">
+                    ${item.svg}
+                </div>
+            `;
+            container.appendChild(prompt);
+
+            const choices = shuffleArray([item, ...getDistractors(item, 3)]);
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto pt-2";
+
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.id = choice.id;
+                btn.className = "btn-option px-6 py-4 bg-white border-2 border-indigo-200 rounded-2xl text-xl font-extrabold text-indigo-950 shadow-sm hover:bg-indigo-50";
+                btn.innerText = choice.en;
+                btn.onclick = () => checkChoiceAnswer(choice.id === item.id, item, btn, grid);
+                grid.appendChild(btn);
+            });
+
+            container.appendChild(grid);
+        }
+
+        function checkChoiceAnswer(isCorrect, item, clickedBtn, grid) {
+            const allBtns = grid.querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+            // On prononce toujours le bon mot pour ancrer la mémorisation audio
+            speakWord(item.en);
+
+            if (isCorrect) {
+                score++;
+                clickedBtn.classList.replace('border-indigo-200', 'border-emerald-500');
+                clickedBtn.classList.add('bg-emerald-100', 'ring-4', 'ring-emerald-200');
+                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                fz.innerHTML = `✅ Great! <strong>${item.en}</strong> = ${item.fr}`;
+            } else {
+                mistakes.push(item);
+                clickedBtn.classList.replace('border-indigo-200', 'border-rose-500');
+                clickedBtn.classList.add('bg-rose-100');
+
+                allBtns.forEach(b => {
+                    if (b.dataset.id === item.id) {
+                        b.classList.replace('border-indigo-200', 'border-emerald-500');
+                        b.classList.add('border-4', 'bg-emerald-50');
+                    }
+                });
+
+                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                fz.innerHTML = `❌ Oups ! C'était <strong>${item.en}</strong> (${item.fr}).`;
+            }
+
+            currentIdx++;
+            updateHUD();
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = currentIdx < QUESTIONS_PER_SESSION ? "Suivant ➡️" : "Voir mon résultat 🏆";
+            nextBtn.classList.remove('hidden');
+        }
+
+        /* --- NIVEAU 3 : Dictée vocale (Spelling Bee) --- */
+        function renderLevel3(item, container) {
+            const firstLetter = item.en.charAt(0);
+            const wordLengthHint = item.en.split(' ').map(w => `${w.length} lettres`).join(' + ');
+
+            const wrapper = document.createElement('div');
+            wrapper.className = "flex flex-col items-center space-y-5";
+            wrapper.innerHTML = `
+                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800">Écoute et écris le mot en anglais :</h3>
+                <div class="flex flex-col sm:flex-row items-center gap-5">
+                    <div class="w-32 h-32 bg-rose-50/70 p-3 rounded-3xl border-2 border-rose-200 shadow-inner">
+                        ${item.svg}
+                    </div>
+                    <div class="flex flex-col gap-2.5">
+                        <button type="button" onclick="speakWord('${item.en}')" class="pulse-ring inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-extrabold shadow-md">
+                            <span>🔊</span> Écouter le mot
+                        </button>
+                        <button type="button" onclick="speakWord('${item.en}', 0.6)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-full font-bold text-sm">
+                            <span>🐢</span> Écouter lentement
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-md space-y-3 pt-2">
+                    <input id="spelling-input" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
+                        placeholder="Écris le mot ici..."
+                        class="w-full text-center text-2xl font-extrabold text-indigo-950 bg-gray-50 border-3 border-2 border-indigo-300 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-3.5 outline-none shadow-inner">
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button id="btn-spell-hint" type="button" class="px-4 py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-full font-bold text-sm">
+                            💡 Indice
+                        </button>
+                        <button id="btn-spell-check" type="button" class="px-8 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-full font-extrabold text-lg shadow-md transition-transform hover:scale-105">
+                            Valider ✔️
+                        </button>
+                    </div>
+                    <div id="spell-hint-text" class="hidden text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                        Commence par <strong>« ${firstLetter} »</strong> (${wordLengthHint})
+                    </div>
+                </div>
+            `;
+            container.appendChild(wrapper);
+
+            const inputEl = document.getElementById('spelling-input');
+            const hintBtn = document.getElementById('btn-spell-hint');
+            const checkBtn = document.getElementById('btn-spell-check');
+
+            hintBtn.onclick = () => {
+                document.getElementById('spell-hint-text').classList.remove('hidden');
+                hintBtn.classList.add('hidden');
+                inputEl.focus();
+            };
+
+            const validateSpelling = () => {
+                const raw = inputEl.value.trim();
+                if (!raw) return;
+
+                inputEl.disabled = true;
+                checkBtn.classList.add('hidden');
+                hintBtn.classList.add('hidden');
+
+                // Comparaison souple sur la casse et les espaces multiples
+                const normalizedUser = raw.toLowerCase().replace(/\s+/g, ' ');
+                const normalizedTarget = item.en.toLowerCase();
+                const isCorrect = normalizedUser === normalizedTarget;
+
+                const fz = document.getElementById('feedback-zone');
+                fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+                speakWord(item.en);
+
+                if (isCorrect) {
+                    score++;
+                    inputEl.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
+                    fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                    fz.innerHTML = `✅ Perfect! <strong>${item.en}</strong> (${item.fr})`;
+                } else {
+                    mistakes.push(item);
+                    inputEl.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-800');
+                    fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                    fz.innerHTML = `❌ Presque ! La bonne orthographe est : <strong class="underline text-xl">${item.en}</strong> (${item.fr})`;
+                }
+
+                currentIdx++;
+                updateHUD();
+                const nextBtn = document.getElementById('next-btn');
+                nextBtn.innerText = currentIdx < QUESTIONS_PER_SESSION ? "Suivant ➡️" : "Voir mon résultat 🏆";
+                nextBtn.classList.remove('hidden');
+            };
+
+            checkBtn.onclick = validateSpelling;
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    validateSpelling();
+                }
+            });
+
+            setTimeout(() => {
+                speakWord(item.en);
+                inputEl.focus();
+            }, 250);
+        }
+
+        function nextQuestion() {
+            if (currentIdx < QUESTIONS_PER_SESSION) {
+                renderQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        /* =========================================================
+           ÉCRAN DE FIN & CONFETTIS
+           ========================================================= */
+        function showEndScreen() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            const isPerfect = score === QUESTIONS_PER_SESSION;
+            const isGood = score >= QUESTIONS_PER_SESSION - 1;
+
+            document.getElementById('end-score').innerText = `${score} / ${QUESTIONS_PER_SESSION}`;
+
+            if (isGood) {
+                const badge = document.getElementById(`badge-${currentLevelPlaying}`);
+                if (badge) badge.classList.remove('hidden');
+            }
+
+            if (isPerfect) {
+                document.getElementById('end-icon').innerText = "🏆";
+                document.getElementById('end-title').innerText = "Awesome! Sans faute !";
+                document.getElementById('end-message').innerText = "Bravo ! Tu connais parfaitement ton vocabulaire d'anglais !";
+                triggerConfetti();
+            } else if (isGood) {
+                document.getElementById('end-icon').innerText = "🌟";
+                document.getElementById('end-title').innerText = "Well done!";
+                document.getElementById('end-message').innerText = "Très bon score ! Encore un petit essai pour le sans-faute.";
+                triggerConfetti();
+            } else {
+                document.getElementById('end-icon').innerText = "💪";
+                document.getElementById('end-title').innerText = "Good try!";
+                document.getElementById('end-message').innerText = "Réécoute bien les mots ci-dessous puis recommence, tu vas vite tout retenir !";
+            }
+
+            // Affichage des mots à revoir avec bouton audio
+            const mBox = document.getElementById('mistakes-box');
+            const mList = document.getElementById('mistakes-list');
+            if (mistakes.length > 0) {
+                mBox.classList.remove('hidden');
+                mList.innerHTML = '';
+                mistakes.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = "flex items-center justify-between bg-white hover:bg-rose-100 border border-rose-200 rounded-xl px-3.5 py-2.5 text-left transition-colors";
+                    btn.onclick = () => speakWord(item.en);
+                    btn.innerHTML = `
+                        <div>
+                            <div class="font-extrabold text-indigo-950">${item.en}</div>
+                            <div class="text-xs font-bold text-gray-500">${item.fr}</div>
+                        </div>
+                        <span class="text-xl">🔊</span>
+                    `;
+                    mList.appendChild(btn);
+                });
+            } else {
+                mBox.classList.add('hidden');
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '12px';
+                conf.style.height = '12px';
+                conf.style.backgroundColor = ['#4f46e5', '#ec4899', '#0ea5e9', '#10b981', '#f59e0b'][Math.floor(Math.random() * 5)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Initialisation au chargement
+        window.onload = () => {
+            initSpeechSynthesis();
+            renderImagier();
+        };
+    </script>
+</body>
+</html>
