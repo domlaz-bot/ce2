@@ -49,6 +49,16 @@
             70% { box-shadow: 0 0 0 14px rgba(79, 70, 229, 0); }
             100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
         }
+
+        .mic-listening {
+            animation: micPulse 1.1s infinite;
+        }
+        @keyframes micPulse {
+            0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); transform: scale(1); }
+            50% { transform: scale(1.04); }
+            70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); transform: scale(1); }
+        }
     </style>
 </head>
 <body class="text-gray-800 pb-12">
@@ -156,16 +166,16 @@
                     <div class="text-indigo-600 font-extrabold text-lg">Jouer ▶</div>
                 </button>
 
-                <!-- Niveau 3 : Dictée vocale -->
+                <!-- Niveau 3 : Expression orale (Reconnaissance vocale) -->
                 <button onclick="startLevel(3)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-rose-500 hover:-translate-y-1 transition-transform">
                     <div class="flex items-center gap-4">
-                        <div class="text-4xl bg-rose-50 p-3 rounded-2xl">✍️</div>
+                        <div class="text-4xl bg-rose-50 p-3 rounded-2xl">🎤</div>
                         <div class="text-left">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 3 : Spelling Bee</h3>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 3 : Look &amp; Say</h3>
                                 <span id="badge-3" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">🏆 Champion</span>
                             </div>
-                            <p class="text-gray-500 text-sm sm:text-base">Écoute le mot, observe l'image et écris-le en anglais !</p>
+                            <p class="text-gray-500 text-sm sm:text-base">Regarde l'objet et prononce son nom en anglais dans le micro !</p>
                         </div>
                     </div>
                     <div class="text-rose-600 font-extrabold text-lg">Jouer ▶</div>
@@ -475,6 +485,61 @@
         }
 
         /* =========================================================
+           RECONNAISSANCE VOCALE (Web Speech API)
+           ========================================================= */
+        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        let activeRecognition = null;
+
+        // Variantes acceptées pour rester bienveillant avec la prononciation CE2
+        const ACCEPTED_VARIANTS = {
+            "schoolbag": ["schoolbag", "school bag", "school bags", "schoolbags"],
+            "pencil-case": ["pencil case", "pencilcase", "pencil cases"],
+            "book": ["book", "books"],
+            "copybook": ["copybook", "copy book", "copybooks", "copy books"],
+            "ruler": ["ruler", "rulers"],
+            "pen": ["pen", "pens"],
+            "pencil": ["pencil", "pencils"],
+            "glue-stick": ["glue stick", "gluestick", "glue sticks", "glue"],
+            "rubber": ["rubber", "rubbers"],
+            "scissors": ["scissors", "scissor", "caesar", "caesars"],
+            "pencil-sharpener": ["pencil sharpener", "sharpener", "pencil sharpeners"],
+            "highlighter": ["highlighter", "highlighters", "high lighter"]
+        };
+
+        function stopRecognition() {
+            if (activeRecognition) {
+                try {
+                    activeRecognition.onresult = null;
+                    activeRecognition.onerror = null;
+                    activeRecognition.onend = null;
+                    activeRecognition.abort();
+                } catch (e) {
+                    // Ignore les erreurs d'arrêt déjà effectué
+                }
+                activeRecognition = null;
+            }
+        }
+
+        function normalizeSpokenText(str) {
+            return (str || "")
+                .toLowerCase()
+                .replace(/[^\w\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function isSpokenMatch(transcripts, item) {
+            const accepted = ACCEPTED_VARIANTS[item.id] || [item.en.toLowerCase()];
+            return transcripts.some(raw => {
+                const clean = normalizeSpokenText(raw);
+                return accepted.some(target =>
+                    clean === target ||
+                    clean.includes(target)
+                );
+            });
+        }
+
+        /* =========================================================
            SECTION 1 : IMAGIER SONORE
            ========================================================= */
         let showFrench = true;
@@ -563,6 +628,7 @@
            ========================================================= */
         function showTab(tabId) {
             stopPlayAll();
+            stopRecognition();
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
             document.getElementById('imagier').classList.add('hidden');
@@ -581,6 +647,7 @@
         }
 
         function backToLevels() {
+            stopRecognition();
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             document.getElementById('game-area').classList.add('hidden');
             document.getElementById('end-screen').classList.add('hidden');
@@ -620,7 +687,7 @@
             const titles = {
                 1: "Niveau 1 : Listen & Find 👂",
                 2: "Niveau 2 : Look & Match 👀",
-                3: "Niveau 3 : Spelling Bee ✍️"
+                3: "Niveau 3 : Look & Say 🎤"
             };
             document.getElementById('game-title').innerText = titles[level];
             updateHUD();
@@ -660,215 +727,215 @@
         }
 
         /* --- NIVEAU 1 : Écoute et clique sur la bonne image --- */
-        function renderLevel1(item, container) {
-            const prompt = document.createElement('div');
-            prompt.className = "space-y-4";
-            prompt.innerHTML = `
-                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800">Écoute bien et clique sur la bonne fourniture :</h3>
-                <div class="flex flex-wrap justify-center gap-3">
-                    <button type="button" onclick="speakWord('${item.en}')" class="pulse-ring inline-flex items-center gap-2 px-7 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-extrabold text-lg shadow-md">
-                        <span>🔊</span> Écouter le mot
-                    </button>
-                    <button type="button" onclick="speakWord('${item.en}', 0.6)" class="inline-flex items-center gap-2 px-5 py-3.5 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-full font-bold text-base">
-                        <span>🐢</span> Plus lentement
-                    </button>
-                </div>
-            `;
-            container.appendChild(prompt);
-
-            const choices = shuffleArray([item, ...getDistractors(item, 3)]);
-            const grid = document.createElement('div');
-            grid.className = "grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2";
-
-            choices.forEach(choice => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.dataset.id = choice.id;
-                btn.className = "btn-option bg-white border-2 border-indigo-200 rounded-3xl p-4 flex flex-col items-center justify-center shadow-sm hover:bg-indigo-50";
-                btn.innerHTML = `<div class="w-24 h-24 sm:w-28 sm:h-28">${choice.svg}</div>`;
-                btn.onclick = () => checkChoiceAnswer(choice.id === item.id, item, btn, grid);
-                grid.appendChild(btn);
-            });
-
-            container.appendChild(grid);
-
-            // Lecture automatique du mot au chargement de la question
-            setTimeout(() => speakWord(item.en), 250);
-        }
-
-        /* --- NIVEAU 2 : Regarde l'image et choisis le mot anglais --- */
-        function renderLevel2(item, container) {
-            const prompt = document.createElement('div');
-            prompt.className = "flex flex-col items-center space-y-3";
-            prompt.innerHTML = `
-                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800">Comment dit-on cet objet en anglais ?</h3>
-                <div class="w-36 h-36 sm:w-40 sm:h-40 bg-indigo-50/70 p-4 rounded-3xl border-2 border-indigo-200 shadow-inner">
-                    ${item.svg}
-                </div>
-            `;
-            container.appendChild(prompt);
-
-            const choices = shuffleArray([item, ...getDistractors(item, 3)]);
-            const grid = document.createElement('div');
-            grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto pt-2";
-
-            choices.forEach(choice => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.dataset.id = choice.id;
-                btn.className = "btn-option px-6 py-4 bg-white border-2 border-indigo-200 rounded-2xl text-xl font-extrabold text-indigo-950 shadow-sm hover:bg-indigo-50";
-                btn.innerText = choice.en;
-                btn.onclick = () => checkChoiceAnswer(choice.id === item.id, item, btn, grid);
-                grid.appendChild(btn);
-            });
-
-            container.appendChild(grid);
-        }
-
-        function checkChoiceAnswer(isCorrect, item, clickedBtn, grid) {
-            const allBtns = grid.querySelectorAll('button');
-            allBtns.forEach(b => b.disabled = true);
-
-            const fz = document.getElementById('feedback-zone');
-            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
-
-            // On prononce toujours le bon mot pour ancrer la mémorisation audio
-            speakWord(item.en);
-
-            if (isCorrect) {
-                score++;
-                clickedBtn.classList.replace('border-indigo-200', 'border-emerald-500');
-                clickedBtn.classList.add('bg-emerald-100', 'ring-4', 'ring-emerald-200');
-                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
-                fz.innerHTML = `✅ Great! <strong>${item.en}</strong> = ${item.fr}`;
-            } else {
-                mistakes.push(item);
-                clickedBtn.classList.replace('border-indigo-200', 'border-rose-500');
-                clickedBtn.classList.add('bg-rose-100');
-
-                allBtns.forEach(b => {
-                    if (b.dataset.id === item.id) {
-                        b.classList.replace('border-indigo-200', 'border-emerald-500');
-                        b.classList.add('border-4', 'bg-emerald-50');
-                    }
-                });
-
-                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
-                fz.innerHTML = `❌ Oups ! C'était <strong>${item.en}</strong> (${item.fr}).`;
-            }
-
-            currentIdx++;
-            updateHUD();
-            const nextBtn = document.getElementById('next-btn');
-            nextBtn.innerText = currentIdx < QUESTIONS_PER_SESSION ? "Suivant ➡️" : "Voir mon résultat 🏆";
-            nextBtn.classList.remove('hidden');
-        }
-
-        /* --- NIVEAU 3 : Dictée vocale (Spelling Bee) --- */
+        /* --- NIVEAU 3 : Expression orale (Reconnaissance vocale) --- */
         function renderLevel3(item, container) {
-            const firstLetter = item.en.charAt(0);
-            const wordLengthHint = item.en.split(' ').map(w => `${w.length} lettres`).join(' + ');
+            stopRecognition();
+            let resolved = false;
+            let attempts = 0;
 
             const wrapper = document.createElement('div');
             wrapper.className = "flex flex-col items-center space-y-5";
             wrapper.innerHTML = `
-                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800">Écoute et écris le mot en anglais :</h3>
-                <div class="flex flex-col sm:flex-row items-center gap-5">
-                    <div class="w-32 h-32 bg-rose-50/70 p-3 rounded-3xl border-2 border-rose-200 shadow-inner">
-                        ${item.svg}
-                    </div>
-                    <div class="flex flex-col gap-2.5">
-                        <button type="button" onclick="speakWord('${item.en}')" class="pulse-ring inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-extrabold shadow-md">
-                            <span>🔊</span> Écouter le mot
+                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800">Dis le nom de cet objet en anglais :</h3>
+                <div class="w-36 h-36 sm:w-40 sm:h-40 bg-rose-50/70 p-4 rounded-3xl border-2 border-rose-200 shadow-inner">
+                    ${item.svg}
+                </div>
+
+                <!-- Zone reconnaissance vocale -->
+                <div id="voice-controls" class="w-full max-w-md space-y-3">
+                    <div class="flex flex-col items-center gap-3">
+                        <button id="btn-mic" type="button" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-rose-500 hover:bg-rose-600 text-white rounded-full font-extrabold text-xl shadow-lg transition-all transform hover:scale-105">
+                            <span>🎤</span> Appuyer et parler
                         </button>
-                        <button type="button" onclick="speakWord('${item.en}', 0.6)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-full font-bold text-sm">
-                            <span>🐢</span> Écouter lentement
+                        <div id="mic-status" class="text-sm font-bold text-gray-500 min-h-[24px]">
+                            Clique sur le micro puis prononce le mot en anglais.
+                        </div>
+                        <div id="heard-box" class="hidden bg-indigo-50 border border-indigo-200 text-indigo-900 px-4 py-2 rounded-2xl text-sm font-bold"></div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                        <button id="btn-voice-hint" type="button" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-full font-bold text-sm transition-colors">
+                            🔊 Écouter le modèle (aide)
+                        </button>
+                        <button id="btn-voice-skip" type="button" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full font-bold text-sm transition-colors">
+                            👀 Voir la réponse
                         </button>
                     </div>
                 </div>
 
-                <div class="w-full max-w-md space-y-3 pt-2">
-                    <input id="spelling-input" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
-                        placeholder="Écris le mot ici..."
-                        class="w-full text-center text-2xl font-extrabold text-indigo-950 bg-gray-50 border-3 border-2 border-indigo-300 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-3.5 outline-none shadow-inner">
-
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <button id="btn-spell-hint" type="button" class="px-4 py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-full font-bold text-sm">
-                            💡 Indice
-                        </button>
-                        <button id="btn-spell-check" type="button" class="px-8 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-full font-extrabold text-lg shadow-md transition-transform hover:scale-105">
-                            Valider ✔️
-                        </button>
-                    </div>
-                    <div id="spell-hint-text" class="hidden text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
-                        Commence par <strong>« ${firstLetter} »</strong> (${wordLengthHint})
+                <!-- Fallback auto-évaluation orale si micro indisponible ou navigateur non compatible -->
+                <div id="voice-fallback" class="hidden w-full max-w-md bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
+                    <p id="fallback-reason" class="text-sm font-bold text-amber-900"></p>
+                    <p class="text-sm text-gray-700 font-medium">Prononce le mot à voix haute, puis vérifie avec la voix :</p>
+                    <button id="btn-fallback-reveal" type="button" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-extrabold shadow-sm">
+                        🔊 Écouter la bonne réponse
+                    </button>
+                    <div id="fallback-selfcheck" class="hidden space-y-3 pt-2 border-t border-amber-200">
+                        <div class="text-xl font-black text-indigo-950">${item.en} <span class="text-sm font-bold text-gray-500">(${item.fr})</span></div>
+                        <div class="flex justify-center gap-3">
+                            <button id="btn-self-ok" type="button" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full font-extrabold shadow-sm">
+                                ✅ Je l'ai bien dit !
+                            </button>
+                            <button id="btn-self-ko" type="button" class="px-5 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-full font-extrabold shadow-sm">
+                                🔄 À revoir
+                            </button>
+                        </div>
                     </div>
                 </div>
             `;
             container.appendChild(wrapper);
 
-            const inputEl = document.getElementById('spelling-input');
-            const hintBtn = document.getElementById('btn-spell-hint');
-            const checkBtn = document.getElementById('btn-spell-check');
+            const micBtn = document.getElementById('btn-mic');
+            const micStatus = document.getElementById('mic-status');
+            const heardBox = document.getElementById('heard-box');
+            const hintBtn = document.getElementById('btn-voice-hint');
+            const skipBtn = document.getElementById('btn-voice-skip');
+            const voiceControls = document.getElementById('voice-controls');
+            const fallbackBox = document.getElementById('voice-fallback');
+            const fallbackReason = document.getElementById('fallback-reason');
 
-            hintBtn.onclick = () => {
-                document.getElementById('spell-hint-text').classList.remove('hidden');
-                hintBtn.classList.add('hidden');
-                inputEl.focus();
-            };
+            const finishOralStep = (isCorrect, customFeedback = null) => {
+                if (resolved) return;
+                resolved = true;
+                stopRecognition();
 
-            const validateSpelling = () => {
-                const raw = inputEl.value.trim();
-                if (!raw) return;
-
-                inputEl.disabled = true;
-                checkBtn.classList.add('hidden');
-                hintBtn.classList.add('hidden');
-
-                // Comparaison souple sur la casse et les espaces multiples
-                const normalizedUser = raw.toLowerCase().replace(/\s+/g, ' ');
-                const normalizedTarget = item.en.toLowerCase();
-                const isCorrect = normalizedUser === normalizedTarget;
+                voiceControls.classList.add('hidden');
+                fallbackBox.classList.add('hidden');
 
                 const fz = document.getElementById('feedback-zone');
                 fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
 
-                speakWord(item.en);
-
                 if (isCorrect) {
                     score++;
-                    inputEl.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
                     fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
-                    fz.innerHTML = `✅ Perfect! <strong>${item.en}</strong> (${item.fr})`;
+                    fz.innerHTML = customFeedback || `✅ Bravo, superbe prononciation ! <strong>${item.en}</strong> (${item.fr})`;
                 } else {
                     mistakes.push(item);
-                    inputEl.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-800');
                     fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
-                    fz.innerHTML = `❌ Presque ! La bonne orthographe est : <strong class="underline text-xl">${item.en}</strong> (${item.fr})`;
+                    fz.innerHTML = customFeedback || `🔊 C'était <strong>${item.en}</strong> (${item.fr}). Écoute bien pour le retenir !`;
                 }
 
+                speakWord(item.en);
                 currentIdx++;
                 updateHUD();
+
                 const nextBtn = document.getElementById('next-btn');
                 nextBtn.innerText = currentIdx < QUESTIONS_PER_SESSION ? "Suivant ➡️" : "Voir mon résultat 🏆";
                 nextBtn.classList.remove('hidden');
             };
 
-            checkBtn.onclick = validateSpelling;
-            inputEl.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    validateSpelling();
-                }
-            });
+            const activateFallback = (reasonText) => {
+                stopRecognition();
+                voiceControls.classList.add('hidden');
+                fallbackReason.innerText = reasonText;
+                fallbackBox.classList.remove('hidden');
+            };
 
-            setTimeout(() => {
+            // Boutons du mode auto-évaluation orale (fallback)
+            document.getElementById('btn-fallback-reveal').onclick = () => {
                 speakWord(item.en);
-                inputEl.focus();
-            }, 250);
+                document.getElementById('fallback-selfcheck').classList.remove('hidden');
+            };
+            document.getElementById('btn-self-ok').onclick = () => finishOralStep(true);
+            document.getElementById('btn-self-ko').onclick = () => finishOralStep(false);
+
+            // Si le navigateur ne gère pas la reconnaissance vocale
+            if (!SpeechRecognitionAPI) {
+                activateFallback("ℹ️ La reconnaissance vocale n'est pas disponible sur ce navigateur.");
+                return;
+            }
+
+            // Bouton aide : fait écouter le mot pour répéter ensuite
+            hintBtn.onclick = () => {
+                stopRecognition();
+                speakWord(item.en, 0.8);
+                micStatus.innerText = "Écoute bien, puis appuie sur le micro pour répéter !";
+            };
+
+            // Bouton passer / voir la réponse
+            skipBtn.onclick = () => finishOralStep(false);
+
+            // Lancement de l'écoute au clic sur le micro
+            micBtn.onclick = () => {
+                if (resolved) return;
+
+                // Si déjà en écoute, on arrête
+                if (activeRecognition) {
+                    stopRecognition();
+                    micBtn.classList.remove('mic-listening', 'bg-red-600');
+                    micBtn.classList.add('bg-rose-500');
+                    micBtn.innerHTML = `<span>🎤</span> Appuyer et parler`;
+                    micStatus.innerText = "Écoute arrêtée. Appuie pour réessayer.";
+                    return;
+                }
+
+                // Couper la synthèse vocale pour ne pas que le micro s'écoute lui-même
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+                try {
+                    const recognition = new SpeechRecognitionAPI();
+                    activeRecognition = recognition;
+                    recognition.lang = 'en-GB';
+                    recognition.interimResults = false;
+                    recognition.maxAlternatives = 5;
+                    recognition.continuous = false;
+
+                    micBtn.classList.add('mic-listening', 'bg-red-600');
+                    micBtn.classList.remove('bg-rose-500');
+                    micBtn.innerHTML = `<span>🔴</span> J'écoute...`;
+                    micStatus.innerText = "Prononce le mot en anglais maintenant !";
+                    heardBox.classList.add('hidden');
+
+                    recognition.onresult = (event) => {
+                        const results = event.results[0];
+                        const transcripts = [];
+                        for (let i = 0; i < results.length; i++) {
+                            transcripts.push(results[i].transcript);
+                        }
+                        const bestHeard = transcripts[0] || "";
+
+                        if (isSpokenMatch(transcripts, item)) {
+                            finishOralStep(true, `✅ Great job! J'ai bien entendu « <strong>${bestHeard}</strong> » ➔ <strong>${item.en}</strong> (${item.fr})`);
+                        } else {
+                            attempts++;
+                            heardBox.innerHTML = `👂 J'ai entendu : « <em>${bestHeard}</em> »`;
+                            heardBox.classList.remove('hidden');
+                            if (attempts < 3) {
+                                micStatus.innerText = "Pas tout à fait ! Réessaie ou clique sur l'aide pour écouter le modèle.";
+                            } else {
+                                micStatus.innerText = "Tu peux réessayer ou cliquer sur « Voir la réponse ».";
+                            }
+                        }
+                    };
+
+                    recognition.onerror = (event) => {
+                        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                            activateFallback("⚠️ L'accès au micro a été refusé. Tu peux t'entraîner en mode oral libre :");
+                        } else if (event.error === 'no-speech') {
+                            micStatus.innerText = "Je n'ai rien entendu. Rapproche-toi du micro et réessaie !";
+                        } else if (event.error !== 'aborted') {
+                            micStatus.innerText = "Petit souci de micro, essaie à nouveau !";
+                        }
+                    };
+
+                    recognition.onend = () => {
+                        activeRecognition = null;
+                        if (!resolved) {
+                            micBtn.classList.remove('mic-listening', 'bg-red-600');
+                            micBtn.classList.add('bg-rose-500');
+                            micBtn.innerHTML = `<span>🎤</span> Appuyer et parler`;
+                        }
+                    };
+
+                    recognition.start();
+                } catch (err) {
+                    activateFallback("⚠️ Impossible de démarrer le micro sur cet appareil.");
+                }
+            };
         }
 
         function nextQuestion() {
+            stopRecognition();
             if (currentIdx < QUESTIONS_PER_SESSION) {
                 renderQuestion();
             } else {
