@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le réchauffement climatique - CE2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pop-in { animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .btn-option {
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        .locked {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <!-- Retour au portail -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-950 font-bold bg-white/90 px-4 py-2 rounded-full shadow-sm transition-colors text-sm sm:text-base">
+                <span>🏠</span> Retour au portail
+            </a>
+        </div>
+
+        <!-- En-tête -->
+        <header class="text-center mb-8">
+            <span class="bg-emerald-100 text-emerald-800 px-4 py-1 rounded-full text-sm font-extrabold tracking-wide uppercase shadow-sm border border-emerald-200">Objectif Évaluation • Questionner le monde</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-emerald-950 mt-4 mb-2 flex items-center justify-center gap-3 flex-wrap">
+                <span>🌱</span> Protéger notre planète <span>🌍</span>
+            </h1>
+            <p class="text-emerald-800 font-medium text-base sm:text-lg">Le réchauffement climatique, les énergies renouvelables et économiser l'eau</p>
+        </header>
+
+        <!-- Navigation principale -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="showTab('lecon')" id="btn-lecon" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-emerald-600 text-white hover:bg-emerald-700 transform hover:-translate-y-0.5">
+                📖 Fiches de révision
+            </button>
+            <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-emerald-700 border-2 border-emerald-200 hover:bg-emerald-50 transform hover:-translate-y-0.5">
+                🎯 S'entraîner au quiz
+            </button>
+        </nav>
+
+        <!-- ==================== SECTION 1 : FICHES DE RÉVISION ==================== -->
+        <div id="lecon" class="fade-in space-y-8">
+
+            <!-- PARTIE 1 : Le réchauffement climatique -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-orange-500">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="bg-orange-100 text-orange-800 font-extrabold px-3 py-1 rounded-xl text-sm">Partie 1</span>
+                    <h2 class="text-2xl font-extrabold text-orange-950">🌡️ Le réchauffement climatique</h2>
+                </div>
+
+                <!-- Schéma SVG explicatif de l'effet de serre -->
+                <div class="bg-orange-50/70 border-2 border-orange-200 rounded-2xl p-4 sm:p-6 mb-6 flex flex-col md:flex-row items-center gap-6">
+                    <svg viewBox="0 0 260 170" class="w-full max-w-[260px] flex-none bg-sky-100 rounded-2xl border border-sky-200 shadow-inner" aria-label="Schéma simple de l'effet de serre">
+                        <!-- Soleil -->
+                        <circle cx="42" cy="36" r="20" fill="#fbbf24" stroke="#f59e0b" stroke-width="3"/>
+                        <!-- Rayons du soleil -->
+                        <line x1="60" y1="52" x2="115" y2="108" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 3"/>
+                        <!-- Couche de gaz à effet de serre (atmosphère) -->
+                        <path d="M 10,80 Q 130,35 250,80" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+                        <text x="158" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Gaz à effet de serre (CO₂)</text>
+                        <!-- Flèche chaleur retenue -->
+                        <path d="M 145,112 Q 160,82 180,108" fill="none" stroke="#dc2626" stroke-width="3"/>
+                        <polygon points="183,112 174,107 182,101" fill="#dc2626"/>
+                        <text x="200" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">Chaleur</text>
+                        <text x="200" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">retenue</text>
+                        <!-- Terre -->
+                        <path d="M 0,135 Q 130,105 260,135 L 260,170 L 0,170 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                        <!-- Usine / Voiture symbolisées -->
+                        <text x="65" y="148" font-size="22">🚗</text>
+                        <text x="118" y="146" font-size="22">🏠</text>
+                        <text x="172" y="146" font-size="22">🏭</text>
+                    </svg>
+
+                    <div class="space-y-3 text-base sm:text-lg text-gray-700">
+                        <p><strong>1. Pourquoi ça arrive ?</strong><br>
+                        Quand nous nous <strong>déplaçons</strong> 🚗, nous <strong>chauffons</strong> 🏠 ou faisons fonctionner des <strong>usines</strong> 🏭, nous rejetons des <strong class="text-orange-700">gaz à effet de serre</strong> (comme le <strong>CO₂</strong>) dans l'atmosphère.</p>
+                        <p><strong>2. Que font ces gaz ?</strong><br>
+                        Ils <strong>retiennent une partie de la chaleur</strong> et font <strong>augmenter la température</strong> de la planète : c'est le <strong class="text-red-600">réchauffement climatique</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Conséquences et solution -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-red-50 p-5 rounded-2xl border border-red-200">
+                        <h3 class="font-extrabold text-red-900 text-lg mb-2">⚠️ Quelles sont les conséquences ?</h3>
+                        <ul class="space-y-1.5 text-gray-700 font-medium">
+                            <li>🌊 Des <strong>phénomènes climatiques violents</strong> : inondations, sécheresses, tempêtes…</li>
+                            <li>🐻‍❄️ Il <strong>menace certains animaux</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-200">
+                        <h3 class="font-extrabold text-emerald-900 text-lg mb-2">✅ Comment le limiter ?</h3>
+                        <p class="text-gray-700 font-medium">
+                            Pour limiter le réchauffement climatique, nous devons <strong>réduire nos rejets de gaz à effet de serre</strong>, utiliser les <strong>énergies renouvelables</strong> et éviter de gaspiller l'énergie.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PARTIE 2 : Les énergies renouvelables -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-emerald-500">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="bg-emerald-100 text-emerald-800 font-extrabold px-3 py-1 rounded-xl text-sm">Partie 2</span>
+                    <h2 class="text-2xl font-extrabold text-emerald-950">⚡ Les énergies renouvelables</h2>
+                </div>
+
+                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 mb-6 space-y-2 text-base sm:text-lg text-gray-700">
+                    <p>💡 <strong>À quoi sert l'énergie ?</strong> Elle permet de faire fonctionner les <strong>voitures</strong>, les <strong>lampes</strong>, le <strong>chauffage</strong> et les <strong>appareils électriques</strong>.</p>
+                    <p>♻️ <strong>Définition :</strong> Une <strong>énergie renouvelable</strong> est une énergie produite grâce à des <strong>ressources naturelles qui se renouvellent</strong>.</p>
+                </div>
+
+                <h3 class="font-extrabold text-gray-800 text-lg mb-4">Les 5 sources d'énergies renouvelables à connaître :</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Soleil -->
+                    <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 text-center">
+                        <div class="text-4xl mb-2">☀️</div>
+                        <div class="font-extrabold text-amber-900 text-lg">Le soleil</div>
+                        <div class="text-amber-700 font-extrabold mt-1">Énergie solaire</div>
+                        <p class="text-sm text-gray-600 mt-1">grâce aux <strong>panneaux solaires</strong></p>
+                    </div>
+
+                    <!-- Vent -->
+                    <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 text-center">
+                        <div class="text-4xl mb-2">🌬️</div>
+                        <div class="font-extrabold text-sky-900 text-lg">Le vent</div>
+                        <div class="text-sky-700 font-extrabold mt-1">Énergie éolienne</div>
+                        <p class="text-sm text-gray-600 mt-1">grâce aux <strong>éoliennes</strong></p>
+                    </div>
+
+                    <!-- Eau -->
+                    <div class="bg-blue-50 p-4 rounded-2xl border-2 border-blue-200 text-center">
+                        <div class="text-4xl mb-2">🌊</div>
+                        <div class="font-extrabold text-blue-900 text-lg">L'eau</div>
+                        <div class="text-blue-700 font-extrabold mt-1">Énergie hydraulique</div>
+                        <p class="text-sm text-gray-600 mt-1">grâce aux <strong>barrages</strong></p>
+                    </div>
+
+                    <!-- Chaleur de la Terre -->
+                    <div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200 text-center">
+                        <div class="text-4xl mb-2">🌋</div>
+                        <div class="font-extrabold text-rose-900 text-lg">La chaleur de la Terre</div>
+                        <div class="text-rose-700 font-extrabold mt-1">Énergie géothermique</div>
+                        <p class="text-sm text-gray-600 mt-1">puisée sous la Terre</p>
+                    </div>
+
+                    <!-- Bois -->
+                    <div class="bg-lime-50 p-4 rounded-2xl border-2 border-lime-200 text-center sm:col-span-2 lg:col-span-2">
+                        <div class="text-4xl mb-2">🪵</div>
+                        <div class="font-extrabold text-lime-900 text-lg">Le bois</div>
+                        <div class="text-lime-700 font-extrabold mt-1">Énergie produite en le brûlant</div>
+                        <p class="text-sm text-gray-600 mt-1">utilisée pour <strong>se chauffer</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PARTIE 3 : Économiser l'eau -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-sky-500">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="bg-sky-100 text-sky-800 font-extrabold px-3 py-1 rounded-xl text-sm">Partie 3</span>
+                    <h2 class="text-2xl font-extrabold text-sky-950">💧 Économiser l'eau</h2>
+                </div>
+
+                <p class="text-base sm:text-lg text-gray-700 bg-sky-50 p-4 rounded-2xl border border-sky-200 mb-6">
+                    L'<strong>eau douce</strong> est indispensable à la vie, mais elle est <strong>précieuse</strong> et n'est <strong>pas disponible en quantité illimitée</strong>. Il faut donc éviter de la gaspiller !
+                </p>
+
+                <h3 class="font-extrabold text-gray-800 text-lg mb-4">Les 3 gestes simples à retenir :</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-cyan-50 p-5 rounded-2xl border border-cyan-200 text-center">
+                        <div class="text-4xl mb-2">🚿</div>
+                        <p class="font-bold text-cyan-950">Prendre une <strong>douche</strong> plutôt qu'un bain.</p>
+                    </div>
+                    <div class="bg-cyan-50 p-5 rounded-2xl border border-cyan-200 text-center">
+                        <div class="text-4xl mb-2">🪥</div>
+                        <p class="font-bold text-cyan-950"><strong>Fermer le robinet</strong> pendant le brossage des dents.</p>
+                    </div>
+                    <div class="bg-cyan-50 p-5 rounded-2xl border border-cyan-200 text-center">
+                        <div class="text-4xl mb-2">🌧️</div>
+                        <p class="font-bold text-cyan-950"><strong>Récupérer l'eau de pluie</strong> pour arroser les plantes.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== SECTION 2 : ENTRAÎNEMENT ==================== -->
+        <div id="entrainement" class="hidden fade-in">
+
+            <!-- Menu des 3 niveaux -->
+            <div id="levels-menu" class="space-y-4 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-extrabold text-center text-emerald-950 mb-5">Choisis ta mission de révision :</h2>
+
+                <!-- Niveau 1 -->
+                <button onclick="startLevel(1)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-orange-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-orange-50 p-3 rounded-2xl">🌡️</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 1 : Le réchauffement climatique</h3>
+                                <span id="badge-1" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Gaz à effet de serre, CO₂, conséquences et solutions.</p>
+                        </div>
+                    </div>
+                    <div class="text-orange-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 2 -->
+                <button onclick="startLevel(2)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-emerald-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-emerald-50 p-3 rounded-2xl">⚡</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 2 : Les énergies renouvelables</h3>
+                                <span id="badge-2" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Solaire, éolienne, hydraulique, géothermique et bois.</p>
+                        </div>
+                    </div>
+                    <div class="text-emerald-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 3 -->
+                <button onclick="startLevel(3)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-sky-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-sky-50 p-3 rounded-2xl">💧</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 3 : Économiser l'eau &amp; Grand Test</h3>
+                                <span id="badge-3" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">🏆 Prête !</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Les gestes pour l'eau + un mélange spécial évaluation !</p>
+                        </div>
+                    </div>
+                    <div class="text-sky-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+            </div>
+
+            <!-- Zone de Jeu -->
+            <div id="game-area" class="hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border-2 border-emerald-100 max-w-3xl mx-auto">
+
+                <!-- En-tête du jeu -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-4 border-b border-gray-100">
+                    <button onclick="backToLevels()" class="text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1.5 rounded-xl">
+                        <span>⬅️</span> Retour
+                    </button>
+                    <span id="game-title" class="text-base sm:text-lg font-extrabold text-gray-800">Niveau</span>
+                    <span id="score-display" class="bg-emerald-100 text-emerald-800 px-4 py-1 rounded-full font-extrabold text-sm sm:text-base">Score : 0 / 6</span>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="w-full bg-gray-100 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="progress-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Contenu de la question -->
+                <div id="question-container" class="text-center space-y-6">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <!-- Zone de feedback -->
+                <div id="feedback-zone" class="hidden mt-6 p-4 sm:p-5 rounded-2xl text-center font-bold text-base sm:text-lg pop-in">
+                </div>
+
+                <!-- Bouton Suivant -->
+                <div class="text-center mt-6">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-9 py-3.5 bg-gray-900 hover:bg-black text-white rounded-full font-extrabold text-lg shadow-lg transition-transform transform hover:scale-105">
+                        Continuer ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Écran de fin -->
+            <div id="end-screen" class="hidden bg-white p-8 sm:p-10 rounded-3xl shadow-xl border-2 border-emerald-100 max-w-2xl mx-auto text-center space-y-6">
+                <div id="end-icon" class="text-6xl">🏆</div>
+                <h2 id="end-title" class="text-3xl font-black text-emerald-950">Bravo !</h2>
+                <p id="end-score" class="text-2xl font-extrabold text-emerald-700"></p>
+                <div id="end-message" class="text-lg font-medium text-gray-700 bg-emerald-50 p-4 rounded-2xl"></div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <button onclick="backToLevels()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-bold transition-colors">
+                        Menu des missions
+                    </button>
+                    <button onclick="startLevel(currentLevelPlaying)" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-extrabold shadow-md transition-transform transform hover:scale-105">
+                        Refaire ce niveau 🔄
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           BANQUE DE QUESTIONS BASÉE SUR LA LEÇON
+           ========================================================= */
+        const LEVEL_1_QUESTIONS = [
+            {
+                q: "Que rejetons-nous dans l'atmosphère lorsque nous nous déplaçons, nous chauffons ou faisons fonctionner des usines ?",
+                a: "Des gaz à effet de serre (comme le CO₂)",
+                options: [
+                    "Des gaz à effet de serre (comme le CO₂)",
+                    "De l'eau douce de pluie",
+                    "De l'énergie solaire"
+                ],
+                explain: "Les transports, le chauffage et les usines rejettent des gaz à effet de serre (comme le CO₂) dans l'atmosphère."
+            },
+            {
+                q: "Quel est l'effet des gaz à effet de serre sur notre planète ?",
+                a: "Ils retiennent une partie de la chaleur et font augmenter la température",
+                options: [
+                    "Ils retiennent une partie de la chaleur et font augmenter la température",
+                    "Ils refroidissent complètement la Terre",
+                    "Ils font disparaître le vent"
+                ],
+                explain: "Les gaz à effet de serre piègent une partie de la chaleur : la température de la planète augmente, c'est le réchauffement climatique."
+            },
+            {
+                q: "Quels phénomènes climatiques violents le réchauffement climatique provoque-t-il ?",
+                a: "Des inondations, des sécheresses et des tempêtes",
+                options: [
+                    "Des inondations, des sécheresses et des tempêtes",
+                    "Uniquement des arcs-en-ciel",
+                    "Des tremblements de terre"
+                ],
+                explain: "Le réchauffement climatique provoque des phénomènes violents comme des inondations, des sécheresses et des tempêtes."
+            },
+            {
+                q: "Vrai ou Faux ?<br><em>« Le réchauffement climatique menace certains animaux. »</em>",
+                a: "Vrai",
+                options: ["Vrai", "Faux"],
+                explain: "C'est VRAI ! Le changement de climat et la disparition de certains milieux menacent de nombreux animaux."
+            },
+            {
+                q: "Que devons-nous faire pour limiter le réchauffement climatique ?",
+                a: "Réduire nos rejets de gaz à effet de serre",
+                options: [
+                    "Réduire nos rejets de gaz à effet de serre",
+                    "Faire fonctionner plus d'usines polluantes",
+                    "Laisser le chauffage allumé fenêtres ouvertes"
+                ],
+                explain: "Pour limiter le réchauffement climatique, il faut réduire nos rejets de gaz à effet de serre."
+            },
+            {
+                q: "Quel est le nom du célèbre gaz à effet de serre cité dans ta leçon ?",
+                a: "Le CO₂",
+                options: ["Le CO₂", "L'eau douce", "Le panneau solaire"],
+                explain: "Le CO₂ est le principal gaz à effet de serre rejeté par nos activités."
+            },
+            {
+                q: "Vrai ou Faux ?<br><em>« Le réchauffement climatique fait baisser la température de la planète. »</em>",
+                a: "Faux",
+                options: ["Vrai", "Faux"],
+                explain: "C'est FAUX ! Au contraire, il fait augmenter la température de la planète."
+            }
+        ];
+
+        const LEVEL_2_QUESTIONS = [
+            {
+                q: "Qu'est-ce qu'une <strong>énergie renouvelable</strong> ?",
+                a: "Une énergie produite grâce à des ressources naturelles qui se renouvellent",
+                options: [
+                    "Une énergie produite grâce à des ressources naturelles qui se renouvellent",
+                    "Une énergie qui pollue beaucoup l'atmosphère",
+                    "Une énergie qui disparaît dès qu'on l'utilise une fois"
+                ],
+                explain: "Une énergie renouvelable vient de ressources naturelles qui se renouvellent (soleil, vent, eau, chaleur de la Terre, bois)."
+            },
+            {
+                q: "Quelle énergie obtient-on grâce au <strong>soleil</strong> et aux <strong>panneaux solaires</strong> ?",
+                a: "L'énergie solaire",
+                options: ["L'énergie solaire", "L'énergie hydraulique", "L'énergie géothermique", "L'énergie éolienne"],
+                explain: "Le soleil produit l'énergie solaire grâce aux panneaux solaires ☀️."
+            },
+            {
+                q: "Quelle énergie obtient-on grâce à la <strong>force de l'eau</strong> et aux <strong>barrages</strong> ?",
+                a: "L'énergie hydraulique",
+                options: ["L'énergie hydraulique", "L'énergie solaire", "L'énergie géothermique", "L'énergie éolienne"],
+                explain: "L'eau permet de produire l'énergie hydraulique grâce aux barrages 🌊."
+            },
+            {
+                q: "Quelle énergie obtient-on grâce à la <strong>force du vent</strong> et aux <strong>éoliennes</strong> ?",
+                a: "L'énergie éolienne",
+                options: ["L'énergie éolienne", "L'énergie hydraulique", "L'énergie solaire", "L'énergie géothermique"],
+                explain: "Le vent fait tourner les pales des éoliennes pour produire l'énergie éolienne 🌬️."
+            },
+            {
+                q: "Comment appelle-t-on l'énergie produite grâce à la <strong>chaleur de la Terre</strong> ?",
+                a: "L'énergie géothermique",
+                options: ["L'énergie géothermique", "L'énergie hydraulique", "L'énergie solaire", "L'énergie éolienne"],
+                explain: "« Géo » veut dire Terre et « thermique » veut dire chaleur : c'est l'énergie géothermique 🌋 !"
+            },
+            {
+                q: "Comment utilise-t-on le <strong>bois</strong> comme source d'énergie ?",
+                a: "En le brûlant pour se chauffer",
+                options: [
+                    "En le brûlant pour se chauffer",
+                    "En le mettant dans un barrage",
+                    "En le posant sur un panneau solaire"
+                ],
+                explain: "On produit de l'énergie avec le bois en le brûlant pour se chauffer 🪵."
+            },
+            {
+                q: "À quoi nous sert l'énergie au quotidien ?",
+                a: "Faire fonctionner les voitures, les lampes, le chauffage et les appareils électriques",
+                options: [
+                    "Faire fonctionner les voitures, les lampes, le chauffage et les appareils électriques",
+                    "Uniquement à arroser les plantes",
+                    "À fabriquer des nuages"
+                ],
+                explain: "Nous avons besoin d'énergie pour les voitures, les lampes, le chauffage et tous les appareils électriques."
+            }
+        ];
+
+        const LEVEL_3_QUESTIONS = [
+            {
+                q: "Vrai ou Faux ?<br><em>« L'eau douce est disponible en quantité illimitée sur Terre. »</em>",
+                a: "Faux",
+                options: ["Vrai", "Faux"],
+                explain: "C'est FAUX ! L'eau douce est indispensable à la vie, précieuse, et n'est PAS disponible en quantité illimitée."
+            },
+            {
+                q: "Pour économiser l'eau en te lavant, quel geste simple dois-tu adopter ?",
+                a: "Prendre une douche plutôt qu'un bain",
+                options: [
+                    "Prendre une douche plutôt qu'un bain",
+                    "Prendre un grand bain tous les jours",
+                    "Laisser couler l'eau très longtemps"
+                ],
+                explain: "Une douche consomme beaucoup moins d'eau qu'un bain 🚿 !"
+            },
+            {
+                q: "Que dois-tu faire avec le robinet pendant que tu te brosses les dents ?",
+                a: "Fermer le robinet",
+                options: [
+                    "Fermer le robinet",
+                    "Laisser le robinet ouvert à fond",
+                    "Allumer l'eau chaude"
+                ],
+                explain: "Fermer le robinet pendant le brossage des dents évite de gaspiller des litres d'eau propre 🪥."
+            },
+            {
+                q: "Comment peut-on économiser l'eau pour arroser les plantes du jardin ?",
+                a: "En récupérant l'eau de pluie",
+                options: [
+                    "En récupérant l'eau de pluie",
+                    "En utilisant de l'eau chaude du robinet",
+                    "En arrosant avec du chauffage"
+                ],
+                explain: "Récupérer l'eau de pluie est un geste simple et malin pour arroser les plantes 🌧️."
+            },
+            {
+                q: "Pour protéger notre planète, quelles énergies devons-nous privilégier ?",
+                a: "Les énergies renouvelables (et éviter de gaspiller l'énergie)",
+                options: [
+                    "Les énergies renouvelables (et éviter de gaspiller l'énergie)",
+                    "Les énergies qui rejettent le plus de CO₂",
+                    "Aucune énergie"
+                ],
+                explain: "Utiliser les énergies renouvelables et éviter le gaspillage protège notre planète 🌍."
+            },
+            {
+                q: "Relie la bonne paire : quelle installation va avec l'<strong>énergie hydraulique</strong> ?",
+                a: "Les barrages (avec l'eau)",
+                options: [
+                    "Les barrages (avec l'eau)",
+                    "Les panneaux solaires (avec le soleil)",
+                    "Les éoliennes (avec le vent)"
+                ],
+                explain: "L'énergie hydraulique est produite par l'eau grâce aux barrages 🌊."
+            },
+            {
+                q: "Lequel de ces éléments est un <strong>gaz à effet de serre</strong> qui réchauffe la planète ?",
+                a: "Le CO₂",
+                options: ["Le CO₂", "La pluie", "Le bois"],
+                explain: "Le CO₂ est un gaz à effet de serre rejeté par les voitures, le chauffage et les usines."
+            },
+            {
+                q: "Parmi ces 3 gestes, lequel permet d'<strong>économiser l'eau</strong> ?",
+                a: "Fermer le robinet en se brossant les dents",
+                options: [
+                    "Fermer le robinet en se brossant les dents",
+                    "Prendre un bain plutôt qu'une douche",
+                    "Laisser l'eau couler en jouant"
+                ],
+                explain: "Fermer le robinet pendant le brossage des dents est l'un des 3 grands gestes simples à retenir !"
+            }
+        ];
+
+        /* =========================================================
+           ÉTAT DU JEU
+           ========================================================= */
+        let currentLevelPlaying = 0;
+        let sessionData = [];
+        let currentIdx = 0;
+        let score = 0;
+        const QUESTIONS_COUNT = 6;
+
+        /* =========================================================
+           NAVIGATION
+           ========================================================= */
+        function showTab(tabId) {
+            document.getElementById('lecon').classList.add('hidden');
+            document.getElementById('entrainement').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.getElementById('btn-lecon').className = tabId === 'lecon'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-emerald-600 text-white hover:bg-emerald-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-emerald-700 border-2 border-emerald-200 hover:bg-emerald-50 transform hover:-translate-y-0.5";
+
+            document.getElementById('btn-entrainement').className = tabId === 'entrainement'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-emerald-600 text-white hover:bg-emerald-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-emerald-700 border-2 border-emerald-200 hover:bg-emerald-50 transform hover:-translate-y-0.5";
+
+            if (tabId === 'entrainement') backToLevels();
+        }
+
+        function backToLevels() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('levels-menu').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           MOTEUR DE QUIZ
+           ========================================================= */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startLevel(level) {
+            currentLevelPlaying = level;
+            currentIdx = 0;
+            score = 0;
+
+            let pool = [];
+            if (level === 1) pool = LEVEL_1_QUESTIONS;
+            else if (level === 2) pool = LEVEL_2_QUESTIONS;
+            else pool = LEVEL_3_QUESTIONS;
+
+            sessionData = shuffleArray(pool).slice(0, QUESTIONS_COUNT);
+
+            document.getElementById('levels-menu').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+
+            const titles = {
+                1: "Niveau 1 : Réchauffement climatique 🌡️",
+                2: "Niveau 2 : Énergies renouvelables ⚡",
+                3: "Niveau 3 : Eau & Grand Test 💧"
+            };
+            document.getElementById('game-title').innerText = titles[level];
+            updateHUD();
+            renderQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+            const pct = (currentIdx / QUESTIONS_COUNT) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderQuestion() {
+            const data = sessionData[currentIdx];
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const qNum = document.createElement('div');
+            qNum.className = "text-xs font-extrabold uppercase tracking-wider text-gray-400";
+            qNum.innerText = `Question ${currentIdx + 1} sur ${QUESTIONS_COUNT}`;
+            container.appendChild(qNum);
+
+            const qTitle = document.createElement('h3');
+            qTitle.className = "text-xl sm:text-2xl font-extrabold text-gray-800 leading-relaxed";
+            qTitle.innerHTML = data.q;
+            container.appendChild(qTitle);
+
+            const optsContainer = document.createElement('div');
+            const isTrueFalse = data.options.length === 2 && data.options.includes("Vrai");
+
+            if (isTrueFalse) {
+                optsContainer.className = "flex justify-center gap-6 pt-2";
+            } else if (data.options.some(o => o.length > 26)) {
+                optsContainer.className = "grid grid-cols-1 gap-3 max-w-xl mx-auto pt-2";
+            } else {
+                optsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto pt-2";
+            }
+
+            const opts = isTrueFalse ? [...data.options] : shuffleArray(data.options);
+
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.innerText = opt;
+                btn.className = "btn-option px-6 py-4 bg-white border-2 border-emerald-200 rounded-2xl text-base sm:text-lg font-bold text-emerald-950 shadow-sm hover:bg-emerald-50";
+                if (isTrueFalse) btn.classList.add("min-w-[130px]", "text-xl");
+                btn.onclick = () => handleAnswer(opt, data.a, btn);
+                optsContainer.appendChild(btn);
+            });
+
+            container.appendChild(optsContainer);
+        }
+
+        function handleAnswer(selected, correct, btnNode) {
+            const buttons = document.getElementById('question-container').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const data = sessionData[currentIdx];
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+            if (selected === correct) {
+                score++;
+                btnNode.classList.replace('border-emerald-200', 'border-emerald-500');
+                btnNode.classList.add('bg-emerald-100', 'text-emerald-900', 'ring-4', 'ring-emerald-200');
+                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">✅ Bravo !</div>
+                    <div class="font-medium text-sm sm:text-base">💡 ${data.explain}</div>
+                `;
+            } else {
+                btnNode.classList.replace('border-emerald-200', 'border-rose-500');
+                btnNode.classList.add('bg-rose-100', 'text-rose-900');
+                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">❌ Oups ! La bonne réponse était : « ${correct} »</div>
+                    <div class="font-medium text-sm sm:text-base">💡 ${data.explain}</div>
+                `;
+
+                buttons.forEach(b => {
+                    if (b.innerText === correct) {
+                        b.classList.replace('border-emerald-200', 'border-emerald-500');
+                        b.classList.add('border-4', 'bg-emerald-50');
+                    }
+                });
+            }
+
+            currentIdx++;
+            updateHUD();
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = currentIdx < QUESTIONS_COUNT ? "Question suivante ➡️" : "Voir mon résultat 🏆";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIdx < QUESTIONS_COUNT) {
+                renderQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        function showEndScreen() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            const isPerfect = score === QUESTIONS_COUNT;
+            const isGood = score >= QUESTIONS_COUNT - 1;
+
+            document.getElementById('end-score').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+
+            if (isGood) {
+                const badge = document.getElementById(`badge-${currentLevelPlaying}`);
+                if (badge) badge.classList.remove('hidden');
+            }
+
+            if (isPerfect) {
+                document.getElementById('end-icon').innerText = "🏆";
+                document.getElementById('end-title').innerText = "Sans faute !";
+                document.getElementById('end-message').innerText = "Super ! Tu connais parfaitement cette partie pour ton évaluation ! 🌍";
+                triggerConfetti();
+            } else if (isGood) {
+                document.getElementById('end-icon').innerText = "🌟";
+                document.getElementById('end-title').innerText = "Très bien joué !";
+                document.getElementById('end-message').innerText = "Presque un sans-faute ! Tu es sur la bonne voie pour l'évaluation.";
+                triggerConfetti();
+            } else {
+                document.getElementById('end-icon').innerText = "💪";
+                document.getElementById('end-title').innerText = "Encore un petit entraînement !";
+                document.getElementById('end-message').innerText = "Relis tranquillement la fiche de révision puis refais le quiz, tu vas vite tout retenir !";
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '12px';
+                conf.style.height = '12px';
+                conf.style.backgroundColor = ['#10b981', '#0ea5e9', '#f59e0b', '#f97316', '#84cc16'][Math.floor(Math.random() * 5)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
