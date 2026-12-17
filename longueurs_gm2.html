@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les longueurs (GM2) - CE2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ecfeff 0%, #e0f2fe 50%, #ede9fe 100%);
+            min-height: 100vh;
+        }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pop-in { animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { from { transform: scale(0.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .btn-option {
+            transition: all 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        .num-btn {
+            transition: transform 0.08s ease, background-color 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .num-btn:active { transform: scale(0.94); }
+
+        /* Tableau de conversion */
+        .conv-table th, .conv-table td {
+            border: 2px solid #cbd5e1;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <!-- Retour au portail -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center gap-2 text-cyan-800 hover:text-cyan-950 font-bold bg-white/90 px-4 py-2 rounded-full shadow-sm transition-colors text-sm sm:text-base">
+                <span>🏠</span> Retour au portail
+            </a>
+        </div>
+
+        <!-- En-tête -->
+        <header class="text-center mb-8">
+            <span class="bg-cyan-100 text-cyan-800 px-4 py-1 rounded-full text-sm font-extrabold tracking-wide uppercase shadow-sm border border-cyan-200">Objectif Évaluation • GM2</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mt-4 mb-2 flex items-center justify-center gap-3 flex-wrap">
+                <span>📏</span> Les longueurs <span>🐭</span>
+            </h1>
+            <p class="text-cyan-900 font-medium text-base sm:text-lg">Ordres de grandeur, tableau de conversion et comparaisons (mm, cm, dm, m, km)</p>
+        </header>
+
+        <!-- Navigation principale -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="showTab('lecon')" id="btn-lecon" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-cyan-600 text-white hover:bg-cyan-700 transform hover:-translate-y-0.5">
+                📖 Mémo &amp; Tableau
+            </button>
+            <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-cyan-700 border-2 border-cyan-200 hover:bg-cyan-50 transform hover:-translate-y-0.5">
+                🎯 S'entraîner
+            </button>
+        </nav>
+
+        <!-- ==================== SECTION 1 : MÉMO & TABLEAU INTERACTIF ==================== -->
+        <div id="lecon" class="fade-in space-y-8">
+
+            <!-- 1. Les 5 repères concrets de la fiche GM2 -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-cyan-500">
+                <h2 class="text-2xl font-extrabold text-cyan-950 mb-5 flex items-center gap-2">
+                    <span>🔍</span> Les repères de la fiche GM2
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                    <!-- 1 mm -->
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center flex flex-col justify-between">
+                        <div class="text-4xl mb-2">🪲</div>
+                        <div class="text-sm font-bold text-gray-600">Le pou mesure environ</div>
+                        <div class="text-2xl font-black text-cyan-700 mt-2 bg-cyan-50 py-1 rounded-xl border border-cyan-200">1 mm</div>
+                        <div class="text-xs text-gray-400 font-bold mt-1">millimètre</div>
+                    </div>
+
+                    <!-- 1 cm -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center flex flex-col justify-between">
+                        <div class="text-4xl mb-2">🐝</div>
+                        <div class="text-sm font-bold text-gray-600">Une abeille mesure environ</div>
+                        <div class="text-2xl font-black text-amber-700 mt-2 bg-white py-1 rounded-xl border border-amber-200">1 cm</div>
+                        <div class="text-xs text-amber-600 font-bold mt-1">centimètre</div>
+                    </div>
+
+                    <!-- 1 dm -->
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center flex flex-col justify-between">
+                        <div class="text-4xl mb-2">✏️</div>
+                        <div class="text-sm font-bold text-gray-600">Un crayon mesure environ</div>
+                        <div class="text-2xl font-black text-emerald-700 mt-2 bg-white py-1 rounded-xl border border-emerald-200">1 dm</div>
+                        <div class="text-xs text-emerald-600 font-bold mt-1">décimètre</div>
+                    </div>
+
+                    <!-- 1 m -->
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 text-center flex flex-col justify-between">
+                        <div class="text-4xl mb-2">🛴</div>
+                        <div class="text-sm font-bold text-gray-600">Une trottinette mesure environ</div>
+                        <div class="text-2xl font-black text-blue-700 mt-2 bg-white py-1 rounded-xl border border-blue-200">1 m</div>
+                        <div class="text-xs text-blue-600 font-bold mt-1">mètre</div>
+                    </div>
+
+                    <!-- 1 km -->
+                    <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-center flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+                        <div class="text-4xl mb-2">🗼</div>
+                        <div class="text-sm font-bold text-gray-600">Un peu plus de 3 tours Eiffel empilées</div>
+                        <div class="text-2xl font-black text-indigo-700 mt-2 bg-white py-1 rounded-xl border border-indigo-200">1 km</div>
+                        <div class="text-xs text-indigo-600 font-bold mt-1">kilomètre</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Les égalités à connaître par cœur -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-indigo-500">
+                <h2 class="text-2xl font-extrabold text-indigo-950 mb-5 flex items-center gap-2">
+                    <span>🧠</span> À connaître par cœur
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-indigo-50 border-2 border-indigo-200 p-5 rounded-2xl text-center">
+                        <div class="text-2xl sm:text-3xl font-black text-indigo-900 font-mono">1 km = 1 000 m</div>
+                        <p class="text-sm font-bold text-indigo-600 mt-1">« kilo » veut dire mille !</p>
+                    </div>
+                    <div class="bg-cyan-50 border-2 border-cyan-200 p-5 rounded-2xl text-center">
+                        <div class="text-xl sm:text-2xl font-black text-cyan-900 font-mono">1 m = 10 dm = 100 cm = 1 000 mm</div>
+                        <p class="text-sm font-bold text-cyan-700 mt-1">Et aussi : <strong>1 cm = 10 mm</strong> &nbsp;•&nbsp; <strong>1 dm = 10 cm</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Tableau de conversion interactif -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-emerald-500">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-2xl font-extrabold text-emerald-950 flex items-center gap-2">
+                        <span>📊</span> Tableau de conversion interactif
+                    </h2>
+                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Essaie tes propres nombres !</span>
+                </div>
+
+                <!-- Contrôles du simulateur -->
+                <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-center gap-3">
+                    <label for="sim-val" class="font-bold text-emerald-900 text-sm sm:text-base">Je convertis :</label>
+                    <input id="sim-val" type="number" min="1" max="999" value="1" oninput="updateSimulator()" class="w-24 text-center font-mono font-black text-xl bg-white border-2 border-emerald-300 rounded-xl py-1.5 px-2 focus:outline-none focus:border-emerald-500">
+                    <select id="sim-from" onchange="updateSimulator()" class="font-extrabold text-lg bg-white border-2 border-emerald-300 rounded-xl py-1.5 px-3 text-emerald-900">
+                        <option value="km">km</option>
+                        <option value="hm">hm</option>
+                        <option value="dam">dam</option>
+                        <option value="m" selected>m</option>
+                        <option value="dm">dm</option>
+                        <option value="cm">cm</option>
+                        <option value="mm">mm</option>
+                    </select>
+                    <span class="font-extrabold text-emerald-700">en</span>
+                    <select id="sim-to" onchange="updateSimulator()" class="font-extrabold text-lg bg-white border-2 border-emerald-300 rounded-xl py-1.5 px-3 text-emerald-900">
+                        <option value="m">m</option>
+                        <option value="dm">dm</option>
+                        <option value="cm" selected>cm</option>
+                        <option value="mm">mm</option>
+                    </select>
+                </div>
+
+                <!-- Raccourcis rapides -->
+                <div class="flex flex-wrap justify-center gap-2 mb-5 text-xs sm:text-sm font-bold">
+                    <button onclick="setSim(1, 'km', 'm')" class="px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200">1 km en m</button>
+                    <button onclick="setSim(1, 'm', 'cm')" class="px-3 py-1.5 rounded-full bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200">1 m en cm</button>
+                    <button onclick="setSim(1, 'm', 'mm')" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">1 m en mm</button>
+                    <button onclick="setSim(3, 'dm', 'cm')" class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">3 dm en cm</button>
+                    <button onclick="setSim(5, 'cm', 'mm')" class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200">5 cm en mm</button>
+                </div>
+
+                <!-- Tableau HTML -->
+                <div class="overflow-x-auto">
+                    <table class="conv-table w-full min-w-[460px] rounded-xl overflow-hidden bg-white">
+                        <thead>
+                            <tr class="bg-slate-100 text-xs text-slate-600">
+                                <th class="py-1.5 px-1">kilomètre</th>
+                                <th class="py-1.5 px-1">hectomètre</th>
+                                <th class="py-1.5 px-1">décamètre</th>
+                                <th class="py-1.5 px-1 bg-cyan-100 text-cyan-900">mètre</th>
+                                <th class="py-1.5 px-1">décimètre</th>
+                                <th class="py-1.5 px-1">centimètre</th>
+                                <th class="py-1.5 px-1">millimètre</th>
+                            </tr>
+                            <tr class="bg-slate-50 text-base sm:text-lg font-black text-slate-800">
+                                <th class="py-2">km</th>
+                                <th class="py-2">hm</th>
+                                <th class="py-2">dam</th>
+                                <th class="py-2 bg-cyan-50 text-cyan-800">m</th>
+                                <th class="py-2">dm</th>
+                                <th class="py-2">cm</th>
+                                <th class="py-2">mm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="sim-row" class="text-2xl sm:text-3xl font-mono font-black h-14">
+                                <!-- Rempli par JS -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Résultat du simulateur -->
+                <div id="sim-result" class="mt-4 text-center text-xl sm:text-2xl font-black text-emerald-800 bg-emerald-50 py-3 px-4 rounded-2xl border border-emerald-200">
+                    1 m = 100 cm
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== SECTION 2 : ENTRAÎNEMENT ==================== -->
+        <div id="entrainement" class="hidden fade-in">
+
+            <!-- Menu des 3 niveaux -->
+            <div id="levels-menu" class="space-y-4 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-extrabold text-center text-slate-900 mb-5">Choisis ton défi pour vendredi :</h2>
+
+                <!-- Niveau 1 -->
+                <button onclick="startLevel(1)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-cyan-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-cyan-50 p-3 rounded-2xl">🐝</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 1 : Choisir la bonne unité</h3>
+                                <span id="badge-1" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">mm, cm, dm, m ou km ? Trouve l'unité qui convient !</p>
+                        </div>
+                    </div>
+                    <div class="text-cyan-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 2 -->
+                <button onclick="startLevel(2)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-emerald-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-emerald-50 p-3 rounded-2xl">📊</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 2 : Convertir des longueurs</h3>
+                                <span id="badge-2" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Transforme les mesures avec l'aide du tableau si besoin.</p>
+                        </div>
+                    </div>
+                    <div class="text-emerald-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 3 -->
+                <button onclick="startLevel(3)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-indigo-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-indigo-50 p-3 rounded-2xl">🏆</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 3 : Comparer &amp; Problèmes</h3>
+                                <span id="badge-3" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">🏆 Prête !</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Compare (&lt;, =, &gt;) et résous des petits problèmes d'évaluation !</p>
+                        </div>
+                    </div>
+                    <div class="text-indigo-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+            </div>
+
+            <!-- Zone de jeu -->
+            <div id="game-area" class="hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border-2 border-cyan-100 max-w-3xl mx-auto">
+
+                <!-- En-tête du jeu -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-4 border-b border-gray-100">
+                    <button onclick="backToLevels()" class="text-cyan-700 hover:text-cyan-900 font-bold flex items-center gap-1 bg-cyan-50 px-3 py-1.5 rounded-xl">
+                        <span>⬅️</span> Retour
+                    </button>
+                    <span id="game-title" class="text-base sm:text-lg font-extrabold text-gray-800">Niveau</span>
+                    <span id="score-display" class="bg-cyan-100 text-cyan-800 px-4 py-1 rounded-full font-extrabold text-sm sm:text-base">Score : 0 / 7</span>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="w-full bg-gray-100 h-2.5 rounded-full mb-5 overflow-hidden">
+                    <div id="progress-bar" class="bg-cyan-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Bouton d'aide : Tableau de conversion (affiché aux niveaux 2 et 3) -->
+                <div id="helper-table-wrapper" class="hidden mb-5">
+                    <div class="text-center">
+                        <button type="button" onclick="toggleHelperTable()" id="btn-toggle-helper" class="text-xs sm:text-sm font-extrabold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-4 py-1.5 rounded-full transition-colors">
+                            📊 Afficher le tableau de conversion (aide)
+                        </button>
+                    </div>
+                    <div id="helper-table-box" class="hidden mt-3 overflow-x-auto bg-emerald-50/70 p-3 rounded-2xl border border-emerald-200 pop-in">
+                        <table class="conv-table w-full min-w-[400px] bg-white text-sm sm:text-base font-bold">
+                            <tr class="bg-slate-100 text-slate-800">
+                                <th class="py-1">km</th><th class="py-1">hm</th><th class="py-1">dam</th><th class="py-1 bg-cyan-100 text-cyan-900">m</th><th class="py-1">dm</th><th class="py-1">cm</th><th class="py-1">mm</th>
+                            </tr>
+                            <tr class="text-indigo-700 font-mono">
+                                <td class="py-1">1</td><td>0</td><td>0</td><td class="bg-cyan-50">0</td><td></td><td></td><td></td>
+                            </tr>
+                            <tr class="text-emerald-700 font-mono">
+                                <td class="py-1"></td><td></td><td></td><td class="bg-cyan-50">1</td><td>0</td><td>0</td><td>0</td>
+                            </tr>
+                        </table>
+                        <p class="text-center text-xs font-bold text-emerald-900 mt-2">
+                            1 km = 1 000 m &nbsp;|&nbsp; 1 m = 10 dm = 100 cm = 1 000 mm &nbsp;|&nbsp; 1 cm = 10 mm
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contenu de la question -->
+                <div id="question-container" class="text-center space-y-6">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <!-- Zone de feedback -->
+                <div id="feedback-zone" class="hidden mt-6 p-4 sm:p-5 rounded-2xl text-center font-bold text-base sm:text-lg pop-in">
+                </div>
+
+                <!-- Bouton Suivant -->
+                <div class="text-center mt-6">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-9 py-3.5 bg-gray-900 hover:bg-black text-white rounded-full font-extrabold text-lg shadow-lg transition-transform transform hover:scale-105">
+                        Continuer ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Écran de fin -->
+            <div id="end-screen" class="hidden bg-white p-8 sm:p-10 rounded-3xl shadow-xl border-2 border-cyan-100 max-w-2xl mx-auto text-center space-y-6">
+                <div id="end-icon" class="text-6xl">🏆</div>
+                <h2 id="end-title" class="text-3xl font-black text-slate-900">Bravo !</h2>
+                <p id="end-score" class="text-2xl font-extrabold text-cyan-700"></p>
+                <div id="end-message" class="text-lg font-medium text-gray-700 bg-cyan-50 p-4 rounded-2xl"></div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <button onclick="backToLevels()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-bold transition-colors">
+                        Menu des défis
+                    </button>
+                    <button onclick="startLevel(currentLevelPlaying)" class="px-8 py-3 bg-cyan-600 hover:bg-cyan-700 text-white rounded-full font-extrabold shadow-md transition-transform transform hover:scale-105">
+                        Nouvelle série 🔄
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           TABLEAU DE CONVERSION INTERACTIF (ONGLET MÉMO)
+           ========================================================= */
+        const UNITS = ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
+
+        function setSim(val, fromUnit, toUnit) {
+            document.getElementById('sim-val').value = val;
+            document.getElementById('sim-from').value = fromUnit;
+            document.getElementById('sim-to').value = toUnit;
+            updateSimulator();
+        }
+
+        function formatFrenchNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function updateSimulator() {
+            let val = parseInt(document.getElementById('sim-val').value, 10);
+            if (isNaN(val) || val < 1) val = 1;
+            if (val > 999) val = 999;
+
+            const fromUnit = document.getElementById('sim-from').value;
+            let toUnit = document.getElementById('sim-to').value;
+
+            const fromIdx = UNITS.indexOf(fromUnit);
+            let toIdx = UNITS.indexOf(toUnit);
+
+            // En CE2, on reste sur des conversions vers une unité plus petite ou égale (nombres entiers)
+            if (toIdx < fromIdx) {
+                toIdx = fromIdx;
+                document.getElementById('sim-to').value = UNITS[toIdx];
+                toUnit = UNITS[toIdx];
+            }
+
+            // Construire les 7 cellules du tableau
+            const cells = new Array(7).fill('');
+            const digits = String(val).split('');
+            // Le chiffre des unités de val va dans la colonne fromIdx
+            for (let i = 0; i < digits.length; i++) {
+                const col = fromIdx - (digits.length - 1 - i);
+                if (col >= 0) {
+                    cells[col] = { text: digits[i], type: 'orig' };
+                } else {
+                    // Débordement à gauche de km : on concatène dans km
+                    const prev = cells[0] ? cells[0].text : '';
+                    cells[0] = { text: prev + digits[i], type: 'orig' };
+                }
+            }
+
+            // Compléter avec des zéros jusqu'à toIdx
+            for (let c = fromIdx + 1; c <= toIdx; c++) {
+                cells[c] = { text: '0', type: 'zero' };
+            }
+
+            const row = document.getElementById('sim-row');
+            row.innerHTML = cells.map((cell, idx) => {
+                const isMeter = idx === 3;
+                const bg = isMeter ? 'bg-cyan-50/70' : '';
+                if (!cell) return `<td class="${bg}"></td>`;
+                const color = cell.type === 'orig' ? 'text-slate-900' : 'text-emerald-600';
+                return `<td class="${bg} ${color}">${cell.text}</td>`;
+            }).join('');
+
+            const factor = Math.pow(10, toIdx - fromIdx);
+            const result = val * factor;
+            document.getElementById('sim-result').innerHTML =
+                `${formatFrenchNumber(val)} ${fromUnit} = <span class="text-emerald-600 underline decoration-4">${formatFrenchNumber(result)} ${toUnit}</span>`;
+        }
+
+        /* =========================================================
+           BANQUE DE QUESTIONS DES 3 NIVEAUX
+           ========================================================= */
+        const LEVEL_1_POOL = [
+            { emoji: "🪲", q: "Un pou mesure environ <strong>1 ...</strong>", a: "mm", explain: "Repère de la fiche GM2 : le pou mesure environ 1 mm." },
+            { emoji: "🐝", q: "Une abeille mesure environ <strong>1 ...</strong>", a: "cm", explain: "Repère de la fiche GM2 : une abeille mesure environ 1 cm." },
+            { emoji: "✏️", q: "Un crayon mesure environ <strong>1 ...</strong>", a: "dm", explain: "Repère de la fiche GM2 : un crayon mesure environ 1 dm (10 cm)." },
+            { emoji: "🛴", q: "Une trottinette mesure environ <strong>1 ...</strong>", a: "m", explain: "Repère de la fiche GM2 : une trottinette mesure environ 1 m." },
+            { emoji: "🗼", q: "Un peu plus de 3 tours Eiffel empilées mesurent environ <strong>1 ...</strong>", a: "km", explain: "Repère de la fiche GM2 : un peu plus de 3 tours Eiffel = environ 1 km." },
+            { emoji: "🚗", q: "La distance entre Paris et Lyon est d'environ <strong>460 ...</strong>", a: "km", explain: "Pour les grandes distances entre deux villes, on utilise le kilomètre (km)." },
+            { emoji: "🚪", q: "La hauteur d'une porte de classe est d'environ <strong>2 ...</strong>", a: "m", explain: "Une porte mesure environ 2 mètres (m)." },
+            { emoji: "🐜", q: "La longueur d'une petite fourmi est d'environ <strong>4 ...</strong>", a: "mm", explain: "Une fourmi est minuscule : on la mesure en millimètres (mm)." },
+            { emoji: "📏", q: "La règle de ta trousse mesure <strong>20 ...</strong>", a: "cm", explain: "Une règle d'écolier mesure 20 cm (ou 2 dm)." },
+            { emoji: "🏊", q: "La longueur d'un bassin de piscine est de <strong>25 ...</strong>", a: "m", explain: "Un bassin de piscine se mesure en mètres (m)." },
+            { emoji: "🪙", q: "L'épaisseur d'une pièce de 1 euro est d'environ <strong>2 ...</strong>", a: "mm", explain: "L'épaisseur d'une pièce est très fine : environ 2 mm." },
+            { emoji: "📚", q: "La hauteur d'un cahier d'école est d'environ <strong>24 ...</strong>", a: "cm", explain: "Un cahier se mesure en centimètres (cm)." }
+        ];
+
+        const LEVEL_3_POOL = [
+            // Comparaisons
+            {
+                type: 'compare',
+                left: "1 km",
+                right: "900 m",
+                a: ">",
+                explain: "1 km = 1 000 m, et 1 000 m est plus grand que 900 m !"
+            },
+            {
+                type: 'compare',
+                left: "2 m",
+                right: "200 cm",
+                a: "=",
+                explain: "1 m = 100 cm, donc 2 m = 200 cm. Ils sont égaux !"
+            },
+            {
+                type: 'compare',
+                left: "3 cm",
+                right: "45 mm",
+                a: "<",
+                explain: "3 cm = 30 mm, et 30 mm est plus petit que 45 mm."
+            },
+            {
+                type: 'compare',
+                left: "1 m 50 cm",
+                right: "120 cm",
+                a: ">",
+                explain: "1 m 50 cm = 150 cm, c'est plus grand que 120 cm."
+            },
+            {
+                type: 'compare',
+                left: "5 dm",
+                right: "50 cm",
+                a: "=",
+                explain: "1 dm = 10 cm, donc 5 dm = 50 cm. Ils sont égaux !"
+            },
+            {
+                type: 'compare',
+                left: "2 km",
+                right: "2 500 m",
+                a: "<",
+                explain: "2 km = 2 000 m, c'est plus petit que 2 500 m."
+            },
+            {
+                type: 'compare',
+                left: "1 m",
+                right: "100 mm",
+                a: ">",
+                explain: "Attention au piège ! 1 m = 1 000 mm, c'est beaucoup plus grand que 100 mm."
+            },
+            // Petits problèmes
+            {
+                type: 'qcm',
+                q: "Léo court <strong>1 km</strong> le matin et <strong>500 m</strong> l'après-midi. Quelle distance a-t-il parcourue en tout ?",
+                a: "1 500 m",
+                options: ["1 500 m", "600 m", "501 m", "150 m"],
+                explain: "1 km = 1 000 m. Donc 1 000 m + 500 m = 1 500 m !"
+            },
+            {
+                type: 'qcm',
+                q: "Un ruban mesure <strong>1 m</strong>. Emma coupe un morceau de <strong>30 cm</strong>. Combien reste-t-il de ruban ?",
+                a: "70 cm",
+                options: ["70 cm", "29 cm", "130 cm", "80 cm"],
+                explain: "1 m = 100 cm. Si on enlève 30 cm : 100 - 30 = 70 cm !"
+            },
+            {
+                type: 'qcm',
+                q: "Une fourmi avance de <strong>4 cm</strong> puis encore de <strong>20 mm</strong>. Quelle distance a-t-elle parcourue ?",
+                a: "6 cm",
+                options: ["6 cm", "24 cm", "24 mm", "60 cm"],
+                explain: "20 mm = 2 cm. Donc 4 cm + 2 cm = 6 cm (ou 60 mm) !"
+            },
+            {
+                type: 'qcm',
+                q: "Un saut en longueur mesure <strong>2 m 40 cm</strong>. Combien cela fait-il en centimètres ?",
+                a: "240 cm",
+                options: ["240 cm", "204 cm", "60 cm", "2 400 cm"],
+                explain: "2 m = 200 cm, et 200 cm + 40 cm = 240 cm !"
+            }
+        ];
+
+        // Générateur de conversions aléatoires pour le Niveau 2
+        function generateLevel2Questions(count) {
+            const templates = [
+                () => {
+                    const n = randInt(1, 9);
+                    return { left: `${n} km = `, unit: "m", answer: n * 1000, explain: `1 km = 1 000 m, donc ${n} km = ${formatFrenchNumber(n * 1000)} m.` };
+                },
+                () => {
+                    const n = randInt(1, 9);
+                    return { left: `${n} m = `, unit: "cm", answer: n * 100, explain: `1 m = 100 cm, donc ${n} m = ${n * 100} cm.` };
+                },
+                () => {
+                    const n = randInt(1, 9);
+                    return { left: `${n} m = `, unit: "dm", answer: n * 10, explain: `1 m = 10 dm, donc ${n} m = ${n * 10} dm.` };
+                },
+                () => {
+                    const n = randInt(1, 5);
+                    return { left: `${n} m = `, unit: "mm", answer: n * 1000, explain: `1 m = 1 000 mm, donc ${n} m = ${formatFrenchNumber(n * 1000)} mm.` };
+                },
+                () => {
+                    const n = randInt(1, 12);
+                    return { left: `${n} cm = `, unit: "mm", answer: n * 10, explain: `1 cm = 10 mm, donc ${n} cm = ${n * 10} mm.` };
+                },
+                () => {
+                    const n = randInt(1, 9);
+                    return { left: `${n} dm = `, unit: "cm", answer: n * 10, explain: `1 dm = 10 cm, donc ${n} dm = ${n * 10} cm.` };
+                },
+                () => {
+                    const n = randInt(2, 9);
+                    return { left: `${n * 100} cm = `, unit: "m", answer: n, explain: `100 cm = 1 m, donc ${n * 100} cm = ${n} m.` };
+                },
+                () => {
+                    const n = randInt(2, 9);
+                    return { left: `${formatFrenchNumber(n * 1000)} m = `, unit: "km", answer: n, explain: `1 000 m = 1 km, donc ${formatFrenchNumber(n * 1000)} m = ${n} km.` };
+                },
+                () => {
+                    const m = randInt(1, 4);
+                    const cm = randInt(1, 9) * 10;
+                    return { left: `${m} m ${cm} cm = `, unit: "cm", answer: m * 100 + cm, explain: `${m} m = ${m * 100} cm, puis ${m * 100} + ${cm} = ${m * 100 + cm} cm.` };
+                },
+                () => {
+                    const n = randInt(2, 9);
+                    return { left: `${n * 10} mm = `, unit: "cm", answer: n, explain: `10 mm = 1 cm, donc ${n * 10} mm = ${n} cm.` };
+                }
+            ];
+
+            const selectedTemplates = shuffleArray(templates).slice(0, count);
+            return selectedTemplates.map(fn => fn());
+        }
+
+        /* =========================================================
+           ÉTAT DU JEU & NAVIGATION
+           ========================================================= */
+        let currentLevelPlaying = 0;
+        let sessionData = [];
+        let currentIdx = 0;
+        let score = 0;
+        const QUESTIONS_COUNT = 7;
+
+        // Pour le pavé numérique du niveau 2
+        let numInput = "";
+        let isWaitingNext = false;
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function showTab(tabId) {
+            document.getElementById('lecon').classList.add('hidden');
+            document.getElementById('entrainement').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.getElementById('btn-lecon').className = tabId === 'lecon'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-cyan-600 text-white hover:bg-cyan-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-cyan-700 border-2 border-cyan-200 hover:bg-cyan-50 transform hover:-translate-y-0.5";
+
+            document.getElementById('btn-entrainement').className = tabId === 'entrainement'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-cyan-600 text-white hover:bg-cyan-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-cyan-700 border-2 border-cyan-200 hover:bg-cyan-50 transform hover:-translate-y-0.5";
+
+            if (tabId === 'entrainement') backToLevels();
+        }
+
+        function backToLevels() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('levels-menu').classList.remove('hidden');
+        }
+
+        function toggleHelperTable() {
+            const box = document.getElementById('helper-table-box');
+            const btn = document.getElementById('btn-toggle-helper');
+            const willShow = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            btn.innerText = willShow ? "🙈 Cacher le tableau de conversion" : "📊 Afficher le tableau de conversion (aide)";
+        }
+
+        /* =========================================================
+           MOTEUR DE JEU
+           ========================================================= */
+        function startLevel(level) {
+            currentLevelPlaying = level;
+            currentIdx = 0;
+            score = 0;
+            isWaitingNext = false;
+
+            if (level === 1) {
+                sessionData = shuffleArray(LEVEL_1_POOL).slice(0, QUESTIONS_COUNT);
+            } else if (level === 2) {
+                sessionData = generateLevel2Questions(QUESTIONS_COUNT);
+            } else {
+                sessionData = shuffleArray(LEVEL_3_POOL).slice(0, QUESTIONS_COUNT);
+            }
+
+            document.getElementById('levels-menu').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+
+            // Afficher le bouton d'aide tableau pour niveaux 2 et 3
+            const helperWrap = document.getElementById('helper-table-wrapper');
+            document.getElementById('helper-table-box').classList.add('hidden');
+            document.getElementById('btn-toggle-helper').innerText = "📊 Afficher le tableau de conversion (aide)";
+            if (level === 2 || level === 3) helperWrap.classList.remove('hidden');
+            else helperWrap.classList.add('hidden');
+
+            const titles = {
+                1: "Niveau 1 : Choisir la bonne unité 🐝",
+                2: "Niveau 2 : Convertir des longueurs 📊",
+                3: "Niveau 3 : Comparer & Problèmes 🏆"
+            };
+            document.getElementById('game-title').innerText = titles[level];
+            updateHUD();
+            renderQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+            const pct = (currentIdx / QUESTIONS_COUNT) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderQuestion() {
+            const data = sessionData[currentIdx];
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            isWaitingNext = false;
+
+            const qNum = document.createElement('div');
+            qNum.className = "text-xs font-extrabold uppercase tracking-wider text-gray-400";
+            qNum.innerText = `Question ${currentIdx + 1} sur ${QUESTIONS_COUNT}`;
+            container.appendChild(qNum);
+
+            if (currentLevelPlaying === 1) {
+                renderLevel1(data, container);
+            } else if (currentLevelPlaying === 2) {
+                renderLevel2(data, container);
+            } else {
+                renderLevel3(data, container);
+            }
+        }
+
+        /* --- NIVEAU 1 : Choisir l'unité (mm, cm, dm, m, km) --- */
+        function renderLevel1(data, container) {
+            const box = document.createElement('div');
+            box.className = "space-y-4";
+            box.innerHTML = `
+                <div class="text-6xl">${data.emoji}</div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-800 bg-cyan-50/70 py-5 px-4 rounded-2xl border-2 border-cyan-100">${data.q}</h3>
+            `;
+            container.appendChild(box);
+
+            const opts = document.createElement('div');
+            opts.className = "flex flex-wrap justify-center gap-3 pt-2";
+            ['mm', 'cm', 'dm', 'm', 'km'].forEach(u => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.innerText = u;
+                btn.className = "btn-option min-w-[74px] sm:min-w-[88px] px-5 py-4 bg-white border-2 border-cyan-200 hover:bg-cyan-50 rounded-2xl text-xl sm:text-2xl font-black text-cyan-950 shadow-sm";
+                btn.onclick = () => handleChoiceAnswer(u, data.a, btn, data.explain, 'border-cyan-200');
+                opts.appendChild(btn);
+            });
+            container.appendChild(opts);
+        }
+
+        /* --- NIVEAU 2 : Conversions avec pavé numérique --- */
+        function renderLevel2(data, container) {
+            numInput = "";
+            const eqWrap = document.createElement('div');
+            eqWrap.className = "space-y-5";
+            eqWrap.innerHTML = `
+                <h3 class="text-lg sm:text-xl font-bold text-gray-600">Complète la conversion :</h3>
+                <div class="text-2xl sm:text-4xl font-black text-slate-900 bg-emerald-50/70 py-5 px-4 rounded-2xl border-2 border-emerald-200 flex items-center justify-center flex-wrap gap-2 sm:gap-3 font-mono">
+                    <span>${data.left}</span>
+                    <span id="l2-input-box" class="inline-flex items-center justify-center min-w-[96px] h-14 px-3 bg-white border-4 border-emerald-500 rounded-2xl text-emerald-700">?</span>
+                    <span class="text-emerald-800">${data.unit}</span>
+                </div>
+                <div id="l2-numpad" class="max-w-xs mx-auto pt-1">
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" onclick="pressDigit('1')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">1</button>
+                        <button type="button" onclick="pressDigit('2')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">2</button>
+                        <button type="button" onclick="pressDigit('3')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">3</button>
+                        <button type="button" onclick="pressDigit('4')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">4</button>
+                        <button type="button" onclick="pressDigit('5')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">5</button>
+                        <button type="button" onclick="pressDigit('6')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">6</button>
+                        <button type="button" onclick="pressDigit('7')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">7</button>
+                        <button type="button" onclick="pressDigit('8')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">8</button>
+                        <button type="button" onclick="pressDigit('9')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">9</button>
+                        <button type="button" onclick="eraseDigit()" class="num-btn bg-red-50 hover:bg-red-100 border-2 border-red-200 text-red-700 text-xl font-extrabold py-3 rounded-2xl shadow-sm" aria-label="Effacer">⌫</button>
+                        <button type="button" onclick="pressDigit('0')" class="num-btn bg-gray-50 hover:bg-emerald-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">0</button>
+                        <button type="button" onclick="validateLevel2()" class="num-btn bg-emerald-600 hover:bg-emerald-700 border-2 border-emerald-700 text-white text-xl font-extrabold py-3 rounded-2xl shadow-md">OK</button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(eqWrap);
+        }
+
+        function pressDigit(d) {
+            if (isWaitingNext || currentLevelPlaying !== 2) return;
+            if (numInput.length >= 5) return;
+            if (numInput === "0") numInput = d;
+            else numInput += d;
+            const box = document.getElementById('l2-input-box');
+            if (box) box.innerText = formatFrenchNumber(numInput);
+        }
+
+        function eraseDigit() {
+            if (isWaitingNext || currentLevelPlaying !== 2) return;
+            numInput = numInput.slice(0, -1);
+            const box = document.getElementById('l2-input-box');
+            if (box) box.innerText = numInput === "" ? "?" : formatFrenchNumber(numInput);
+        }
+
+        function validateLevel2() {
+            if (isWaitingNext || currentLevelPlaying !== 2 || numInput === "") return;
+            isWaitingNext = true;
+
+            const data = sessionData[currentIdx];
+            const val = parseInt(numInput, 10);
+            const isCorrect = val === data.answer;
+
+            const numpad = document.getElementById('l2-numpad');
+            if (numpad) numpad.classList.add('hidden');
+
+            const box = document.getElementById('l2-input-box');
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+            if (isCorrect) {
+                score++;
+                if (box) {
+                    box.className = "inline-flex items-center justify-center min-w-[96px] h-14 px-3 bg-emerald-100 border-4 border-emerald-500 rounded-2xl text-emerald-800";
+                }
+                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                fz.innerHTML = `<div class="text-xl mb-1">✅ Bravo !</div><div class="font-medium text-sm sm:text-base">💡 ${data.explain}</div>`;
+            } else {
+                if (box) {
+                    box.className = "inline-flex items-center justify-center min-w-[96px] h-14 px-3 bg-rose-100 border-4 border-rose-500 rounded-2xl text-rose-700 line-through";
+                }
+                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                fz.innerHTML = `<div class="text-xl mb-1">❌ La bonne réponse était <span class="underline font-black">${formatFrenchNumber(data.answer)} ${data.unit}</span></div><div class="font-medium text-sm sm:text-base">💡 ${data.explain}</div>`;
+            }
+
+            currentIdx++;
+            updateHUD();
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = currentIdx < QUESTIONS_COUNT ? "Question suivante ➡️" : "Voir mon résultat 🏆";
+            nextBtn.classList.remove('hidden');
+        }
+
+        /* --- NIVEAU 3 : Comparaisons (<, =, >) & Problèmes --- */
+        function renderLevel3(data, container) {
+            if (data.type === 'compare') {
+                const box = document.createElement('div');
+                box.className = "space-y-4";
+                box.innerHTML = `
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-600">Compare ces deux longueurs :</h3>
+                    <div class="flex items-center justify-center gap-3 sm:gap-5 text-2xl sm:text-3xl font-black text-indigo-950 bg-indigo-50/70 py-5 px-4 rounded-2xl border-2 border-indigo-200 font-mono">
+                        <span>${data.left}</span>
+                        <span class="bg-white border-2 border-indigo-300 px-4 py-1 rounded-xl text-indigo-500">?</span>
+                        <span>${data.right}</span>
+                    </div>
+                `;
+                container.appendChild(box);
+
+                const opts = document.createElement('div');
+                opts.className = "flex justify-center gap-4 pt-2";
+                [
+                    { sym: "<", label: "plus petit" },
+                    { sym: "=", label: "égal" },
+                    { sym: ">", label: "plus grand" }
+                ].forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.val = item.sym;
+                    btn.className = "btn-option min-w-[92px] px-5 py-3.5 bg-white border-2 border-indigo-200 hover:bg-indigo-50 rounded-2xl shadow-sm flex flex-col items-center";
+                    btn.innerHTML = `<span class="text-3xl font-black text-indigo-900">${item.sym}</span><span class="text-xs font-bold text-gray-500">${item.label}</span>`;
+                    btn.onclick = () => handleChoiceAnswer(item.sym, data.a, btn, data.explain, 'border-indigo-200');
+                    opts.appendChild(btn);
+                });
+                container.appendChild(opts);
+            } else {
+                const title = document.createElement('h3');
+                title.className = "text-lg sm:text-2xl font-extrabold text-gray-800 bg-indigo-50/70 py-5 px-5 rounded-2xl border-2 border-indigo-100 leading-relaxed";
+                title.innerHTML = data.q;
+                container.appendChild(title);
+
+                const opts = document.createElement('div');
+                opts.className = "grid grid-cols-2 gap-3.5 max-w-lg mx-auto pt-2";
+                shuffleArray(data.options).forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.val = opt;
+                    btn.innerText = opt;
+                    btn.className = "btn-option px-5 py-4 bg-white border-2 border-indigo-200 hover:bg-indigo-50 rounded-2xl text-lg sm:text-xl font-black text-indigo-950 shadow-sm";
+                    btn.onclick = () => handleChoiceAnswer(opt, data.a, btn, data.explain, 'border-indigo-200');
+                    opts.appendChild(btn);
+                });
+                container.appendChild(opts);
+            }
+        }
+
+        function handleChoiceAnswer(selected, correct, btnNode, explain, baseBorderClass) {
+            if (isWaitingNext) return;
+            isWaitingNext = true;
+
+            const buttons = document.getElementById('question-container').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+            if (selected === correct) {
+                score++;
+                btnNode.classList.replace(baseBorderClass, 'border-emerald-500');
+                btnNode.classList.add('bg-emerald-100', 'text-emerald-900', 'ring-4', 'ring-emerald-200');
+                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                fz.innerHTML = `<div class="text-xl mb-1">✅ Bravo !</div><div class="font-medium text-sm sm:text-base">💡 ${explain}</div>`;
+            } else {
+                btnNode.classList.replace(baseBorderClass, 'border-rose-500');
+                btnNode.classList.add('bg-rose-100', 'text-rose-900');
+                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                fz.innerHTML = `<div class="text-xl mb-1">❌ Oups ! La bonne réponse était « ${correct} »</div><div class="font-medium text-sm sm:text-base">💡 ${explain}</div>`;
+
+                buttons.forEach(b => {
+                    const val = b.dataset.val || b.innerText;
+                    if (val === correct) {
+                        b.classList.replace(baseBorderClass, 'border-emerald-500');
+                        b.classList.add('border-4', 'bg-emerald-50');
+                    }
+                });
+            }
+
+            currentIdx++;
+            updateHUD();
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = currentIdx < QUESTIONS_COUNT ? "Question suivante ➡️" : "Voir mon résultat 🏆";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIdx < QUESTIONS_COUNT) {
+                renderQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        // Clavier physique pour le niveau 2 + Entrée pour suivant
+        document.addEventListener('keydown', (e) => {
+            const gameVisible = !document.getElementById('game-area').classList.contains('hidden');
+            if (!gameVisible) return;
+
+            if (currentLevelPlaying === 2 && !isWaitingNext) {
+                if (e.key >= '0' && e.key <= '9') pressDigit(e.key);
+                else if (e.key === 'Backspace') eraseDigit();
+                else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    validateLevel2();
+                }
+            } else if (isWaitingNext && e.key === 'Enter') {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+
+        /* =========================================================
+           ÉCRAN DE FIN & CONFETTIS
+           ========================================================= */
+        function showEndScreen() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            const isPerfect = score === QUESTIONS_COUNT;
+            const isGood = score >= QUESTIONS_COUNT - 1;
+
+            document.getElementById('end-score').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+
+            if (isGood) {
+                const badge = document.getElementById(`badge-${currentLevelPlaying}`);
+                if (badge) badge.classList.remove('hidden');
+            }
+
+            if (isPerfect) {
+                document.getElementById('end-icon').innerText = "🏆";
+                document.getElementById('end-title').innerText = "Sans faute !";
+                document.getElementById('end-message').innerText = "Super ! Tu es prête pour ton évaluation de vendredi sur les longueurs ! 📏✨";
+                triggerConfetti();
+            } else if (isGood) {
+                document.getElementById('end-icon').innerText = "🌟";
+                document.getElementById('end-title').innerText = "Très bien joué !";
+                document.getElementById('end-message').innerText = "Tu maîtrises presque tout ! Encore une petite série pour viser le sans-faute.";
+                triggerConfetti();
+            } else {
+                document.getElementById('end-icon').innerText = "💪";
+                document.getElementById('end-title').innerText = "Continue de t'entraîner !";
+                document.getElementById('end-message').innerText = "Pense à utiliser le tableau de conversion dans le mémo : 1 km = 1 000 m et 1 m = 100 cm.";
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '12px';
+                conf.style.height = '12px';
+                conf.style.backgroundColor = ['#06b6d4', '#10b981', '#4f46e5', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 5)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Initialisation au chargement
+        window.onload = () => {
+            updateSimulator();
+        };
+    </script>
+</body>
+</html>
