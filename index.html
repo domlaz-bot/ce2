@@ -49,246 +49,341 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Navigation / Filtres -->
-        <nav class="flex flex-wrap justify-center gap-4 mb-12">
-            <button onclick="filterApps('all', this)" class="tab-btn active px-6 py-3 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
-                🌟 Tout voir
+        <nav class="flex flex-wrap justify-center gap-3 mb-6">
+            <button onclick="filterApps('all', this)" data-filter="all" class="tab-btn active px-5 py-2.5 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
+                🌟 Tout voir <span class="count-badge ml-1 text-xs opacity-80"></span>
             </button>
-            <button onclick="filterApps('francais', this)" class="tab-btn px-6 py-3 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
-                📖 Français
+            <button onclick="filterApps('francais', this)" data-filter="francais" class="tab-btn px-5 py-2.5 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
+                📖 Français <span class="count-badge ml-1 text-xs opacity-80"></span>
             </button>
-            <button onclick="filterApps('maths', this)" class="tab-btn px-6 py-3 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
-                🔢 Mathématiques
+            <button onclick="filterApps('maths', this)" data-filter="maths" class="tab-btn px-5 py-2.5 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
+                🔢 Mathématiques <span class="count-badge ml-1 text-xs opacity-80"></span>
             </button>
-            <button onclick="filterApps('qlm', this)" class="tab-btn px-6 py-3 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
-                🌍 Questionner le monde
+            <button onclick="filterApps('qlm', this)" data-filter="qlm" class="tab-btn px-5 py-2.5 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
+                🌍 Questionner le monde <span class="count-badge ml-1 text-xs opacity-80"></span>
             </button>
-            <button onclick="filterApps('anglais', this)" class="tab-btn px-6 py-3 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
-                🇬🇧 Anglais
+            <button onclick="filterApps('anglais', this)" data-filter="anglais" class="tab-btn px-5 py-2.5 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors">
+                🇬🇧 Anglais <span class="count-badge ml-1 text-xs opacity-80"></span>
             </button>
-            <button onclick="filterApps('enseignant', this, true)" class="tab-btn px-6 py-3 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors ml-0 sm:ml-8 border-dashed">
-                👩‍🏫 Espace Enseignant
+            <button onclick="filterApps('enseignant', this, true)" data-filter="enseignant" class="tab-btn px-5 py-2.5 rounded-full font-bold text-gray-600 bg-white border-2 border-gray-200 hover:bg-gray-50 transition-colors ml-0 sm:ml-4 border-dashed">
+                👩‍🏫 Espace Enseignant <span class="count-badge ml-1 text-xs opacity-80"></span>
             </button>
         </nav>
 
-        <!-- Grille des applications -->
+        <!-- Barre de recherche rapide -->
+        <div class="max-w-md mx-auto mb-10">
+            <input
+                type="search"
+                id="search-input"
+                oninput="renderApps()"
+                placeholder="🔍 Rechercher une leçon (ex : C8, Lune, on/ont...)"
+                class="w-full px-5 py-3 rounded-full bg-white border-2 border-indigo-100 shadow-sm focus:outline-none focus:border-indigo-400 font-semibold text-gray-700"
+            >
+        </div>
+
+        <!-- Grille des applications (générée automatiquement depuis APPS_CATALOG) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="apps-grid">
-            
-            <!-- ================= FRANCAIS ================= -->
-            
-            <!-- Les Noms Féminins -->
-            <a href="noms_feminins.html" data-category="francais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-purple-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-purple-100 text-purple-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Français</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">👸</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Les Noms Féminins</h2>
-                <p class="text-gray-500 mb-4 font-medium">Apprends à transformer les mots du masculin au féminin. (Orth 3)</p>
-                <div class="flex items-center text-purple-500 font-bold group-hover:text-purple-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
+            <!-- Injecté automatiquement par JavaScript -->
+        </div>
 
-            <!-- Le pluriel des noms -->
-            <a href="pluriel_noms.html" data-category="francais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-indigo-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-indigo-100 text-indigo-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Français</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">👯</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Le pluriel des noms</h2>
-                <p class="text-gray-500 mb-4 font-medium">Apprends toutes les règles pour former le pluriel (s, x, aux). (Orth 5)</p>
-                <div class="flex items-center text-indigo-500 font-bold group-hover:text-indigo-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Le son [g] -->
-            <a href="son_g.html" data-category="francais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-teal-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-teal-100 text-teal-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Français</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🎸</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Le son [g]</h2>
-                <p class="text-gray-500 mb-4 font-medium">Écris sans erreur le son [g] avec g, gu ou c ! (Orth 6)</p>
-                <div class="flex items-center text-teal-500 font-bold group-hover:text-teal-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Le son [j] -->
-            <a href="son_j.html" data-category="francais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-rose-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-rose-100 text-rose-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Français</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🦒</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Le son [j]</h2>
-                <p class="text-gray-500 mb-4 font-medium">Écris sans erreur le son [j] avec j, g, ge ou gy ! (Orth 7)</p>
-                <div class="flex items-center text-rose-500 font-bold group-hover:text-rose-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Les homophones on / ont -->
-            <a href="homophones_on_ont.html" data-category="francais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-amber-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-amber-100 text-amber-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Français</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🦉</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Homophones on / ont</h2>
-                <p class="text-gray-500 mb-4 font-medium">Utilise l'astuce « il » ou « avaient » pour ne plus les confondre !</p>
-                <div class="flex items-center text-amber-600 font-bold group-hover:text-amber-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Le Verbe & Les Groupes -->
-            <a href="evaluation_g4_g5.html" data-category="francais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-cyan-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-cyan-100 text-cyan-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Français</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🎬</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Verbes & Groupes</h2>
-                <p class="text-gray-500 mb-4 font-medium">Prépare ton évaluation sur la grammaire. (G4, G5)</p>
-                <div class="flex items-center text-cyan-600 font-bold group-hover:text-cyan-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Poésie -->
-            <a href="poesie.html" data-category="francais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-orange-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-orange-100 text-orange-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Français</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🧙‍♀️</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Les deux sorcières</h2>
-                <p class="text-gray-500 mb-4 font-medium">Entraîne-toi à retenir et réciter ta poésie.</p>
-                <div class="flex items-center text-orange-500 font-bold group-hover:text-orange-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- ================= MATHEMATIQUES ================= -->
-
-            <!-- Doubles et moitiés -->
-            <a href="doubles_moities.html" data-category="maths" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-emerald-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-emerald-100 text-emerald-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Maths</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">⚖️</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Doubles et moitiés</h2>
-                <p class="text-gray-500 mb-4 font-medium">Calcule rapidement jusqu'à 100 ! (C4)</p>
-                <div class="flex items-center text-emerald-500 font-bold group-hover:text-emerald-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Appui sur les doubles -->
-            <a href="calcul_appui_doubles.html" data-category="maths" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-green-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-green-100 text-green-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Maths</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🧠</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Appui sur les doubles</h2>
-                <p class="text-gray-500 mb-4 font-medium">Utilise les doubles connus pour calculer plus vite. (C5)</p>
-                <div class="flex items-center text-green-500 font-bold group-hover:text-green-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Stratégies de calcul réfléchi (2) - C8 -->
-            <a href="strategies_calcul_c8.html" data-category="maths" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-indigo-500 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-indigo-100 text-indigo-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Maths</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">⚡</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Stratégies de calcul (2)</h2>
-                <p class="text-gray-500 mb-4 font-medium">Compléments à la dizaine supérieure, à 100 et appui sur 100. (C8)</p>
-                <div class="flex items-center text-indigo-600 font-bold group-hover:text-indigo-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Multi-Vitesse (Tables de multiplication) -->
-            <a href="multi_vitesse.html" data-category="maths" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-rose-500 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-rose-100 text-rose-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Maths</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🚀</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Multi-Vitesse</h2>
-                <p class="text-gray-500 mb-4 font-medium">Pyramide des tables de multiplication en ligne et fiches A4 à imprimer !</p>
-                <div class="flex items-center text-rose-600 font-bold group-hover:text-rose-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Évaluation C1 C2 C3 -->
-            <a href="evaluation_c1_c2_c3.html" data-category="maths" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-blue-500 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-blue-100 text-blue-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Maths</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">➕</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Évaluation C1-C2-C3</h2>
-                <p class="text-gray-500 mb-4 font-medium">Additions, soustractions posées et calcul réfléchi.</p>
-                <div class="flex items-center text-blue-600 font-bold group-hover:text-blue-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Quadrillage -->
-            <a href="quadrillage.html" data-category="maths" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-yellow-400 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-yellow-100 text-yellow-600 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Maths</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🐨</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Tous en Scène !</h2>
-                <p class="text-gray-500 mb-4 font-medium">Se repérer et se déplacer sur le quadrillage (G1).</p>
-                <div class="flex items-center text-yellow-500 font-bold group-hover:text-yellow-600">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Les longueurs (GM2) -->
-            <a href="longueurs_gm2.html" data-category="maths" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-cyan-500 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-cyan-100 text-cyan-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Maths</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">📏</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Les longueurs</h2>
-                <p class="text-gray-500 mb-4 font-medium">Ordres de grandeur, tableau de conversion et comparaisons (GM2).</p>
-                <div class="flex items-center text-cyan-600 font-bold group-hover:text-cyan-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- ================= QUESTIONNER LE MONDE ================= -->
-
-            <!-- Se situer dans l'espace (Fiches 21 & 22) -->
-            <a href="questionner_le_monde_espace.html" data-category="qlm" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-sky-500 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-sky-100 text-sky-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">QLM</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🌍</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Se situer dans l'espace</h2>
-                <p class="text-gray-500 mb-4 font-medium">Cartes, rose des vents, globe, planisphère et où j'habite (Fiches 21 & 22).</p>
-                <div class="flex items-center text-sky-600 font-bold group-hover:text-sky-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Le réchauffement climatique & les énergies -->
-            <a href="rechauffement_climatique.html" data-category="qlm" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-emerald-500 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-emerald-100 text-emerald-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">QLM</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🌱</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Réchauffement &amp; Énergies</h2>
-                <p class="text-gray-500 mb-4 font-medium">Effet de serre, énergies renouvelables et gestes pour économiser l'eau.</p>
-                <div class="flex items-center text-emerald-600 font-bold group-hover:text-emerald-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- ================= ANGLAIS ================= -->
-
-            <!-- School Supplies -->
-            <a href="anglais_supplies.html" data-category="anglais" class="app-card block relative bg-white rounded-3xl p-6 shadow-md border-b-4 border-pink-500 group overflow-hidden">
-                <div class="absolute top-0 right-0 bg-pink-100 text-pink-700 px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Anglais</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🎒</div>
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">School Supplies</h2>
-                <p class="text-gray-500 mb-4 font-medium">Révise les 12 fournitures scolaires avec la synthèse vocale en anglais !</p>
-                <div class="flex items-center text-pink-600 font-bold group-hover:text-pink-700">Jouer <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- ================= ENSEIGNANT ================= -->
-
-            <!-- Générateur Maths -->
-            <a href="generateur_fiches_maths.html" data-category="enseignant" class="app-card block relative bg-slate-800 rounded-3xl p-6 shadow-md border-b-4 border-slate-900 group overflow-hidden hidden">
-                <div class="absolute top-0 right-0 bg-slate-600 text-white px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Outils</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🖨️</div>
-                <h2 class="text-2xl font-bold text-white mb-2">Fiches Opérations</h2>
-                <p class="text-slate-300 mb-4 font-medium">Générateur de fiches A4 aléatoires (C1, C2, C3).</p>
-                <div class="flex items-center text-slate-300 font-bold group-hover:text-white">Ouvrir <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
-            <!-- Générateur Monnaie -->
-            <a href="generateur_fiches_monnaie.html" data-category="enseignant" class="app-card block relative bg-slate-800 rounded-3xl p-6 shadow-md border-b-4 border-slate-900 group overflow-hidden hidden">
-                <div class="absolute top-0 right-0 bg-slate-600 text-white px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">Outils</div>
-                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">💶</div>
-                <h2 class="text-2xl font-bold text-white mb-2">Fiches Monnaie</h2>
-                <p class="text-slate-300 mb-4 font-medium">Générateur de problèmes avec euros et centimes.</p>
-                <div class="flex items-center text-slate-300 font-bold group-hover:text-white">Ouvrir <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
-            </a>
-
+        <!-- Message si aucun résultat -->
+        <div id="empty-state" class="hidden text-center py-12 text-gray-500 font-bold text-lg">
+            Aucune application ne correspond à ta recherche 🔎
         </div>
     </div>
 
     <script>
+        /* =====================================================================
+           CATALOGUE CENTRALISÉ DES APPLICATIONS CE2
+           👉 Pour ajouter une nouvelle application, ajoute simplement 1 bloc ici !
+           ===================================================================== */
+        const APPS_CATALOG = [
+            // ================= FRANÇAIS =================
+            {
+                file: "grammaire.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "📝",
+                title: "Défi Grammaire",
+                desc: "Ponctuation, types et formes de phrases. (G1, G2, G3)",
+                color: "blue"
+            },
+            {
+                file: "noms_feminins.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "👸",
+                title: "Les Noms Féminins",
+                desc: "Apprends à transformer les mots du masculin au féminin. (Orth 3)",
+                color: "purple"
+            },
+            {
+                file: "pluriel_noms.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "👯",
+                title: "Le pluriel des noms",
+                desc: "Apprends toutes les règles pour former le pluriel (s, x, aux). (Orth 5)",
+                color: "indigo"
+            },
+            {
+                file: "son_g.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "🎸",
+                title: "Le son [g]",
+                desc: "Écris sans erreur le son [g] avec g, gu ou c ! (Orth 6)",
+                color: "teal"
+            },
+            {
+                file: "son_j.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "🦒",
+                title: "Le son [j]",
+                desc: "Écris sans erreur le son [j] avec j, g, ge ou gy ! (Orth 7)",
+                color: "rose"
+            },
+            {
+                file: "homophones_on_ont.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "🦉",
+                title: "Homophones on / ont",
+                desc: "Utilise l'astuce « il » ou « avaient » pour ne plus les confondre !",
+                color: "amber"
+            },
+            {
+                file: "evaluation_g4_g5.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "🎬",
+                title: "Verbes & Groupes",
+                desc: "Prépare ton évaluation sur la grammaire. (G4, G5)",
+                color: "cyan"
+            },
+            {
+                file: "poesie.html",
+                category: "francais",
+                badge: "Français",
+                emoji: "🧙‍♀️",
+                title: "Les deux sorcières",
+                desc: "Entraîne-toi à retenir et réciter ta poésie.",
+                color: "orange"
+            },
+
+            // ================= MATHÉMATIQUES =================
+            {
+                file: "doubles_moities.html",
+                category: "maths",
+                badge: "Maths",
+                emoji: "⚖️",
+                title: "Doubles et moitiés",
+                desc: "Calcule rapidement jusqu'à 100 ! (C4)",
+                color: "emerald"
+            },
+            {
+                file: "calcul_appui_doubles.html",
+                category: "maths",
+                badge: "Maths",
+                emoji: "🧠",
+                title: "Appui sur les doubles",
+                desc: "Utilise les doubles connus pour calculer plus vite. (C5)",
+                color: "green"
+            },
+            {
+                file: "strategies_calcul_c8.html",
+                category: "maths",
+                badge: "Maths",
+                emoji: "⚡",
+                title: "Stratégies de calcul (2)",
+                desc: "Compléments à la dizaine supérieure, à 100 et appui sur 100. (C8)",
+                color: "indigo"
+            },
+            {
+                file: "multi_vitesse.html",
+                category: "maths",
+                badge: "Maths",
+                emoji: "🚀",
+                title: "Multi-Vitesse",
+                desc: "Pyramide des tables de multiplication en ligne et fiches A4 à imprimer !",
+                color: "rose"
+            },
+            {
+                file: "evaluation_c1_c2_c3.html",
+                category: "maths",
+                badge: "Maths",
+                emoji: "➕",
+                title: "Évaluation C1-C2-C3",
+                desc: "Additions, soustractions posées et calcul réfléchi.",
+                color: "blue"
+            },
+            {
+                file: "quadrillage.html",
+                category: "maths",
+                badge: "Maths",
+                emoji: "🐨",
+                title: "Tous en Scène !",
+                desc: "Se repérer et se déplacer sur le quadrillage. (G1)",
+                color: "yellow"
+            },
+            {
+                file: "longueurs_gm2.html",
+                category: "maths",
+                badge: "Maths",
+                emoji: "📏",
+                title: "Les longueurs",
+                desc: "Ordres de grandeur, tableau de conversion et comparaisons. (GM2)",
+                color: "cyan"
+            },
+
+            // ================= QUESTIONNER LE MONDE =================
+            {
+                file: "questionner_le_monde_espace.html",
+                category: "qlm",
+                badge: "QLM",
+                emoji: "🌍",
+                title: "Se situer dans l'espace",
+                desc: "Cartes, rose des vents, globe, planisphère et où j'habite. (Fiches 21 & 22)",
+                color: "sky"
+            },
+            {
+                file: "rechauffement_climatique.html",
+                category: "qlm",
+                badge: "QLM",
+                emoji: "🌱",
+                title: "Réchauffement & Énergies",
+                desc: "Effet de serre, énergies renouvelables et gestes pour économiser l'eau.",
+                color: "emerald"
+            },
+            {
+                file: "systeme_solaire.html",
+                category: "qlm",
+                badge: "QLM",
+                emoji: "🪐",
+                title: "Le Système Solaire 3D",
+                desc: "Modèles 3D, jour/nuit, saisons et phases de la Lune. (Fiche 23)",
+                color: "indigo"
+            },
+
+            // ================= ANGLAIS =================
+            {
+                file: "anglais_supplies.html",
+                category: "anglais",
+                badge: "Anglais",
+                emoji: "🎒",
+                title: "School Supplies",
+                desc: "Révise les 12 fournitures scolaires avec la voix anglaise et le micro !",
+                color: "pink"
+            },
+
+            // ================= ENSEIGNANT =================
+            {
+                file: "generateur_fiches_maths.html",
+                category: "enseignant",
+                badge: "Outils",
+                emoji: "🖨️",
+                title: "Fiches Opérations",
+                desc: "Générateur de fiches A4 aléatoires (C1, C2, C3).",
+                color: "dark"
+            },
+            {
+                file: "generateur_fiches_monnaie.html",
+                category: "enseignant",
+                badge: "Outils",
+                emoji: "💶",
+                title: "Fiches Monnaie",
+                desc: "Générateur de problèmes avec euros et centimes.",
+                color: "dark"
+            }
+        ];
+
+        // Palettes de couleurs statiques (compatibles Tailwind CDN)
+        const COLOR_THEMES = {
+            blue:    { card: "bg-white border-blue-400",    badge: "bg-blue-100 text-blue-700",       cta: "text-blue-600 group-hover:text-blue-700",     title: "text-gray-800", desc: "text-gray-500" },
+            purple:  { card: "bg-white border-purple-400",  badge: "bg-purple-100 text-purple-600",   cta: "text-purple-500 group-hover:text-purple-600", title: "text-gray-800", desc: "text-gray-500" },
+            indigo:  { card: "bg-white border-indigo-500",  badge: "bg-indigo-100 text-indigo-700",   cta: "text-indigo-600 group-hover:text-indigo-700", title: "text-gray-800", desc: "text-gray-500" },
+            teal:    { card: "bg-white border-teal-400",    badge: "bg-teal-100 text-teal-600",       cta: "text-teal-500 group-hover:text-teal-600",     title: "text-gray-800", desc: "text-gray-500" },
+            rose:    { card: "bg-white border-rose-500",    badge: "bg-rose-100 text-rose-700",       cta: "text-rose-600 group-hover:text-rose-700",     title: "text-gray-800", desc: "text-gray-500" },
+            amber:   { card: "bg-white border-amber-400",   badge: "bg-amber-100 text-amber-700",     cta: "text-amber-600 group-hover:text-amber-700",   title: "text-gray-800", desc: "text-gray-500" },
+            cyan:    { card: "bg-white border-cyan-500",    badge: "bg-cyan-100 text-cyan-700",       cta: "text-cyan-600 group-hover:text-cyan-700",     title: "text-gray-800", desc: "text-gray-500" },
+            orange:  { card: "bg-white border-orange-400",  badge: "bg-orange-100 text-orange-600",   cta: "text-orange-500 group-hover:text-orange-600", title: "text-gray-800", desc: "text-gray-500" },
+            emerald: { card: "bg-white border-emerald-500", badge: "bg-emerald-100 text-emerald-700", cta: "text-emerald-600 group-hover:text-emerald-700", title: "text-gray-800", desc: "text-gray-500" },
+            green:   { card: "bg-white border-green-400",   badge: "bg-green-100 text-green-600",     cta: "text-green-500 group-hover:text-green-600",   title: "text-gray-800", desc: "text-gray-500" },
+            yellow:  { card: "bg-white border-yellow-400",  badge: "bg-yellow-100 text-yellow-700",   cta: "text-yellow-600 group-hover:text-yellow-700", title: "text-gray-800", desc: "text-gray-500" },
+            sky:     { card: "bg-white border-sky-500",     badge: "bg-sky-100 text-sky-700",         cta: "text-sky-600 group-hover:text-sky-700",       title: "text-gray-800", desc: "text-gray-500" },
+            pink:    { card: "bg-white border-pink-500",    badge: "bg-pink-100 text-pink-700",       cta: "text-pink-600 group-hover:text-pink-700",     title: "text-gray-800", desc: "text-gray-500" },
+            dark:    { card: "bg-slate-800 border-slate-900", badge: "bg-slate-600 text-white",       cta: "text-slate-300 group-hover:text-white",       title: "text-white",    desc: "text-slate-300" }
+        };
+
+        let activeCategory = 'all';
+
+        function updateCategoryCounts() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const cat = btn.dataset.filter;
+                const count = cat === 'all'
+                    ? APPS_CATALOG.filter(a => a.category !== 'enseignant').length
+                    : APPS_CATALOG.filter(a => a.category === cat).length;
+                const badge = btn.querySelector('.count-badge');
+                if (badge) badge.innerText = `(${count})`;
+            });
+        }
+
+        function renderApps() {
+            const grid = document.getElementById('apps-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+            const filtered = APPS_CATALOG.filter(app => {
+                const matchCat = activeCategory === 'all'
+                    ? app.category !== 'enseignant'
+                    : app.category === activeCategory;
+                const matchQuery = !query ||
+                    app.title.toLowerCase().includes(query) ||
+                    app.desc.toLowerCase().includes(query) ||
+                    app.badge.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(app => {
+                const theme = COLOR_THEMES[app.color] || COLOR_THEMES.indigo;
+                const actionLabel = app.category === 'enseignant' ? 'Ouvrir' : 'Jouer';
+                return `
+                    <a href="${app.file}" class="app-card block relative rounded-3xl p-6 shadow-md border-b-4 ${theme.card} group overflow-hidden">
+                        <div class="absolute top-0 right-0 ${theme.badge} px-3 py-1 rounded-bl-xl rounded-tr-3xl text-sm font-bold">${app.badge}</div>
+                        <div class="text-6xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">${app.emoji}</div>
+                        <h2 class="text-2xl font-bold ${theme.title} mb-2">${app.title}</h2>
+                        <p class="${theme.desc} mb-4 font-medium">${app.desc}</p>
+                        <div class="flex items-center ${theme.cta} font-bold">${actionLabel} <span class="ml-2 group-hover:translate-x-2 transition-transform">➡️</span></div>
+                    </a>
+                `;
+            }).join('');
+        }
+
         function filterApps(category, btnElement, isTeacher = false) {
-            // Mise à jour de l'apparence des boutons
+            activeCategory = category;
+
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('active', 'active-enseignant');
             });
-            
-            if (isTeacher) {
-                btnElement.classList.add('active-enseignant');
-            } else {
-                btnElement.classList.add('active');
-            }
 
-            // Filtrage des cartes
-            const cards = document.querySelectorAll('.app-card');
-            cards.forEach(card => {
-                if (category === 'all') {
-                    // Si on montre tout, on cache l'espace enseignant par défaut
-                    if (card.dataset.category === 'enseignant') {
-                        card.classList.add('hidden');
-                    } else {
-                        card.classList.remove('hidden');
-                    }
-                } else {
-                    if (card.dataset.category === category) {
-                        card.classList.remove('hidden');
-                    } else {
-                        card.classList.add('hidden');
-                    }
-                }
-            });
+            if (isTeacher) btnElement.classList.add('active-enseignant');
+            else btnElement.classList.add('active');
+
+            renderApps();
         }
+
+        window.onload = () => {
+            updateCategoryCounts();
+            renderApps();
+        };
     </script>
 </body>
 </html>
