@@ -92,6 +92,9 @@
             <button onclick="showTab('lecon')" id="btn-lecon" class="px-6 py-3 rounded-full font-extrabold transition-all shadow-md bg-slate-800 text-sky-200 border border-slate-700 hover:bg-slate-700">
                 📖 Fiches de révision
             </button>
+            <button onclick="showTab('videos')" id="btn-videos" class="px-6 py-3 rounded-full font-extrabold transition-all shadow-md bg-slate-800 text-sky-200 border border-slate-700 hover:bg-slate-700">
+                🎬 Vidéos
+            </button>
             <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-6 py-3 rounded-full font-extrabold transition-all shadow-md bg-slate-800 text-sky-200 border border-slate-700 hover:bg-slate-700">
                 🎯 S'entraîner au quiz
             </button>
@@ -451,7 +454,216 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- ONGLET 3 : ENTRAÎNEMENT / QUIZ D'ÉVALUATION                           -->
+        <!-- ONGLET 3 : VIDÉOS & DOCUMENTAIRES ÉDUCATIFS                           -->
+        <!-- ===================================================================== -->
+        <section id="tab-videos" class="hidden fade-in space-y-6">
+
+            <!-- Lecteur vidéo intégré (s'affiche au clic sur une vidéo) -->
+            <div id="video-player-card" class="hidden glass-card rounded-3xl p-4 sm:p-6 border-2 border-sky-400/50 space-y-3 pop-in">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 id="video-player-title" class="text-lg sm:text-xl font-black text-white">🎬 Lecture en cours</h2>
+                    <div class="flex items-center gap-2">
+                        <a id="video-player-ext" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-xs sm:text-sm transition-colors">
+                            ↗️ Ouvrir sur YouTube
+                        </a>
+                        <button type="button" onclick="stopVideoPlayer()" class="px-3.5 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm transition-colors">
+                            ✖️ Fermer
+                        </button>
+                    </div>
+                </div>
+                <div class="relative w-full overflow-hidden rounded-2xl bg-black border border-slate-700" style="padding-top: 56.25%;">
+                    <iframe
+                        id="video-player-iframe"
+                        class="absolute inset-0 w-full h-full"
+                        src=""
+                        title="Lecteur vidéo éducatif"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+                <p class="text-xs text-slate-400 text-center">
+                    Si la vidéo ne se charge pas dans le cadre, clique sur <strong>« ↗️ Ouvrir sur YouTube »</strong> ci-dessus.
+                </p>
+            </div>
+
+            <!-- Catégorie 1 : Paxi (ESA) - Idéal CE2 -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-amber-400 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 px-3 py-1 rounded-full">⭐ Le trio parfait CE2</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-white mt-2">👽 Série « Paxi » – Agence Spatiale Européenne (ESA)</h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Paxi 1 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 mb-1">
+                                <span>🪐 Planètes &amp; astres</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">5 min 19</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Paxi – Le système solaire</h3>
+                            <p class="text-sm text-slate-300 mt-1">Découvre les 8 planètes dans l'ordre, les astéroïdes et les comètes.</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('shQJd3oGYn8', 'Paxi – Le système solaire (ESA)')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=shQJd3oGYn8" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+
+                    <!-- Paxi 2 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-sky-300 mb-1">
+                                <span>🌗 Rotation &amp; Saisons</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">3 min 52</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Le jour, la nuit et les saisons</h3>
+                            <p class="text-sm text-slate-300 mt-1">Comprends visuellement le tour en 24h et le tour autour du Soleil en 1 an.</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('hIqGfq0_iQI', 'Paxi – Le jour, la nuit et les saisons (ESA)')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=hIqGfq0_iQI" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+
+                    <!-- Paxi 3 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-indigo-300 mb-1">
+                                <span>🌙 Phases de la Lune</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">5 min 00</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Paxi et notre Lune</h3>
+                            <p class="text-sm text-slate-300 mt-1">Nouvelle Lune, croissants et Pleine Lune expliqués simplement.</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('HPFXqqe971I', 'Paxi et notre Lune : Phases et Éclipses (ESA)')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=HPFXqqe971I" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catégorie 2 : C'est pas sorcier -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-sky-400 space-y-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-sky-400/20 text-sky-300 px-3 py-1 rounded-full">🚚 Grands documentaires</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-2">🔬 C'est pas sorcier (avec Jamy &amp; Fred)</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- CPS 1 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 mb-1">
+                                <span>🪐 Version à jour (8 planètes)</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">27 min</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Pleins feux sur le système solaire</h3>
+                            <p class="text-sm text-slate-300 mt-1">L'épisode complet avec les maquettes de Jamy pour tout revoir en famille.</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('L029mQsKlxM', 'Pleins feux sur le système solaire – C’est pas sorcier')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=L029mQsKlxM" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+
+                    <!-- CPS 2 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-indigo-300 mb-1">
+                                <span>🌙 Spécial Lune</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">26 min</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Les sorciers décrochent la Lune</h3>
+                            <p class="text-sm text-slate-300 mt-1">Pourquoi voit-on toujours la même face et comment fonctionne son cycle ?</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('K2JuMsP6EV4', 'Les sorciers décrochent la Lune – C’est pas sorcier')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=K2JuMsP6EV4" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+
+                    <!-- CPS 3 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-emerald-300 mb-1">
+                                <span>🌳 Flash Saisons</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">1 min 40</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Pourquoi les saisons changent ?</h3>
+                            <p class="text-sm text-slate-300 mt-1">Un extrait très court et clair pour retenir le rôle de l'inclinaison de la Terre.</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('273fv8bancY', 'Pourquoi les saisons changent ? – C’est pas sorcier')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=273fv8bancY" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catégorie 3 : Maître Lucas & National Geographic -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-emerald-400 space-y-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 px-3 py-1 rounded-full">🎓 Révisions express</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-2">📚 Maître Lucas &amp; National Geographic</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Maître Lucas 1 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-emerald-300 mb-1">
+                                <span>🚀 CE2 • Découverte</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">5 min 31</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Voyage dans l'espace</h3>
+                            <p class="text-sm text-slate-300 mt-1">Vidéo de révision de Maître Lucas adaptée au programme de CE2.</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('5ku3DEL8yBY', 'Voyage dans l’espace – Maître Lucas')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=5ku3DEL8yBY" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+
+                    <!-- Maître Lucas 2 -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-sky-300 mb-1">
+                                <span>🔄 Rotation / Révolution</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">5 min 16</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Les mouvements de la Terre</h3>
+                            <p class="text-sm text-slate-300 mt-1">Idéal pour ne plus jamais confondre rotation (24h) et révolution (365j).</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('f_aEjBo6ndA', 'Les mouvements de la Terre – Maître Lucas')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=f_aEjBo6ndA" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+
+                    <!-- National Geographic -->
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-extrabold text-amber-300 mb-1">
+                                <span>🌌 Images 3D</span>
+                                <span class="bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">3 min 56</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white">Tout comprendre : le système solaire</h3>
+                            <p class="text-sm text-slate-300 mt-1">Un concentré visuel signé National Geographic France.</p>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="playVideo('NIyjtgvRcnQ', 'Tout comprendre sur : le système solaire – Nat Geo France')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition-colors">▶️ Regarder</button>
+                            <a href="https://www.youtube.com/watch?v=NIyjtgvRcnQ" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm" title="Ouvrir sur YouTube">↗️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 4 : ENTRAÎNEMENT / QUIZ D'ÉVALUATION                           -->
         <!-- ===================================================================== -->
         <section id="tab-entrainement" class="hidden fade-in">
 
@@ -1316,8 +1528,32 @@
         /* =====================================================================
            NAVIGATION ENTRE ONGLETS & SIMULATEURS
            ===================================================================== */
+        function playVideo(videoId, title) {
+            const card = document.getElementById('video-player-card');
+            const iframe = document.getElementById('video-player-iframe');
+            const titleEl = document.getElementById('video-player-title');
+            const extLink = document.getElementById('video-player-ext');
+
+            titleEl.innerText = `🎬 ${title}`;
+            extLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+            iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function stopVideoPlayer() {
+            const card = document.getElementById('video-player-card');
+            const iframe = document.getElementById('video-player-iframe');
+            if (iframe) iframe.src = '';
+            if (card) card.classList.add('hidden');
+        }
+
         function showTab(tabName) {
-            ['simulateurs', 'lecon', 'entrainement'].forEach(t => {
+            if (tabName !== 'videos') {
+                stopVideoPlayer();
+            }
+            ['simulateurs', 'lecon', 'videos', 'entrainement'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
                 const btn = document.getElementById(`btn-${t}`);
                 if (t === tabName) {
