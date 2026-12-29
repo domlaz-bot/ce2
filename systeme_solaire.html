@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Système Solaire 3D - CE2 (Fiche 23)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pop-in { animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .btn-option {
+            transition: all 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -4px rgba(56, 189, 248, 0.25);
+        }
+
+        .canvas-box {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+            touch-action: none;
+            cursor: grab;
+        }
+        .canvas-box:active { cursor: grabbing; }
+        @media (min-width: 768px) {
+            .canvas-box { height: 430px; }
+        }
+        .canvas-box canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Curseurs personnalisés */
+        input[type="range"] {
+            accent-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="pb-14">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <!-- Retour au portail -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center gap-2 text-sky-200 hover:text-white font-bold bg-slate-800/80 border border-slate-700 px-4 py-2 rounded-full shadow-sm transition-colors text-sm sm:text-base">
+                <span>🏠</span> Retour au portail
+            </a>
+        </div>
+
+        <!-- En-tête -->
+        <header class="text-center mb-7">
+            <span class="bg-sky-500/20 text-sky-300 border border-sky-400/30 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold tracking-wide uppercase">
+                Objectif Évaluation • Fiche 23 (QLM)
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-black text-white mt-3 mb-2 tracking-tight">
+                🚀 La Terre dans le Système Solaire
+            </h1>
+            <p class="text-slate-300 font-medium text-base sm:text-lg max-w-2xl mx-auto">
+                Explore l'espace en 3D, manipule les simulateurs et entraîne-toi avant l'évaluation !
+            </p>
+        </header>
+
+        <!-- Navigation principale -->
+        <nav class="flex flex-wrap justify-center gap-3 mb-8">
+            <button onclick="showTab('simulateurs')" id="btn-simulateurs" class="px-6 py-3 rounded-full font-extrabold transition-all shadow-lg bg-sky-500 text-slate-950 hover:bg-sky-400">
+                🪐 Labo 3D &amp; Simulateurs
+            </button>
+            <button onclick="showTab('lecon')" id="btn-lecon" class="px-6 py-3 rounded-full font-extrabold transition-all shadow-md bg-slate-800 text-sky-200 border border-slate-700 hover:bg-slate-700">
+                📖 Fiches de révision
+            </button>
+            <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-6 py-3 rounded-full font-extrabold transition-all shadow-md bg-slate-800 text-sky-200 border border-slate-700 hover:bg-slate-700">
+                🎯 S'entraîner au quiz
+            </button>
+        </nav>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 1 : LABO 3D & SIMULATEURS INTERACTIFS                          -->
+        <!-- ===================================================================== -->
+        <section id="tab-simulateurs" class="fade-in space-y-6">
+
+            <!-- Sous-navigation des 4 simulateurs -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <button onclick="switchSim('solar')" id="sim-btn-solar" class="p-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-sky-500 text-slate-950 shadow-md">
+                    🪐 1. Système Solaire 3D
+                </button>
+                <button onclick="switchSim('daynight')" id="sim-btn-daynight" class="p-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700">
+                    🌗 2. Jour &amp; Nuit 3D
+                </button>
+                <button onclick="switchSim('seasons')" id="sim-btn-seasons" class="p-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700">
+                    🌳 3. Saisons &amp; Soleil
+                </button>
+                <button onclick="switchSim('moon')" id="sim-btn-moon" class="p-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700">
+                    🌙 4. Phases de la Lune
+                </button>
+            </div>
+
+            <!-- ==================== SIMULATEUR 1 : SYSTÈME SOLAIRE 3D ==================== -->
+            <div id="sim-solar" class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">🪐 Modèle 3D du Système Solaire</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">Glisse avec le doigt ou la souris pour tourner la caméra. Touche une planète ci-dessous pour la découvrir !</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-solar-play" onclick="toggleSolarPlay()" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow">
+                            ⏸️ Pause
+                        </button>
+                        <button onclick="resetSolarCamera()" class="px-3.5 py-2 rounded-full bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm">
+                            🔄 Vue 3D
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scène 3D Three.js -->
+                <div id="solar-canvas-box" class="canvas-box border border-slate-700">
+                    <div class="absolute top-3 left-3 z-10 bg-slate-900/80 border border-slate-700 px-3 py-1.5 rounded-full text-xs font-bold text-sky-300 pointer-events-none">
+                        👆 Glisser = tourner • Boutons = zoom
+                    </div>
+                    <div class="absolute bottom-3 right-3 z-10 flex gap-2">
+                        <button onclick="zoomSolar(-6)" class="w-10 h-10 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-black text-xl shadow">+</button>
+                        <button onclick="zoomSolar(6)" class="w-10 h-10 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-black text-xl shadow">−</button>
+                    </div>
+                </div>
+
+                <!-- Sélecteur rapide des 8 planètes + Soleil -->
+                <div id="planet-buttons" class="flex flex-wrap justify-center gap-2">
+                    <!-- Généré par JS -->
+                </div>
+
+                <!-- Fiche d'identité de l'astre sélectionné -->
+                <div id="planet-info-card" class="bg-slate-900/80 border border-sky-500/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+                    <div id="pi-badge" class="w-14 h-14 rounded-full flex items-center justify-center text-3xl flex-none bg-sky-500/20 border-2 border-sky-400">🌍</div>
+                    <div class="text-center sm:text-left flex-1">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <h3 id="pi-name" class="text-xl font-black text-white">La Terre</h3>
+                            <span id="pi-rank" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">3e planète</span>
+                            <span id="pi-mnemo" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">« Tout »</span>
+                        </div>
+                        <p id="pi-desc" class="text-slate-300 text-sm sm:text-base mt-1">
+                            C'est notre planète ! C'est la 3e planète en partant du Soleil. Elle effectue une rotation en 24 heures et une révolution en 365 jours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SIMULATEUR 2 : JOUR & NUIT 3D ==================== -->
+            <div id="sim-daynight" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">🌗 Simulateur 3D : La rotation de la Terre (24 heures)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">Comme la modélisation en classe : la lampe = le Soleil, la boule = la Terre, l'aiguille rouge = la France !</p>
+                    </div>
+                    <button id="btn-dn-play" onclick="toggleDayNightPlay()" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow">
+                        ▶️ Faire tourner
+                    </button>
+                </div>
+
+                <!-- Scène 3D Jour/Nuit -->
+                <div id="daynight-canvas-box" class="canvas-box border border-slate-700">
+                    <!-- Indicateur Jour / Nuit en direct -->
+                    <div id="dn-status-badge" class="absolute top-3 left-3 z-10 px-4 py-2 rounded-2xl font-black text-base sm:text-lg shadow-lg border bg-amber-400 text-slate-950 border-amber-200">
+                        ☀️ Il fait JOUR en France !
+                    </div>
+                    <div class="absolute bottom-3 left-3 z-10 bg-slate-900/80 border border-slate-700 px-3 py-1 rounded-full text-xs font-bold text-slate-300 pointer-events-none">
+                        📍 Épingle rouge = France • ☀️ Lumière à gauche = Soleil
+                    </div>
+                </div>
+
+                <!-- Curseur des 24 heures -->
+                <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="dn-hour-slider" class="font-extrabold text-sky-300 text-base sm:text-lg">
+                            🕒 Heure en France : <span id="dn-hour-text" class="text-white font-mono text-2xl ml-1">12h00</span>
+                        </label>
+                        <div class="flex flex-wrap gap-2 text-xs font-bold">
+                            <button onclick="setDayNightHour(7)" class="px-3 py-1.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30 hover:bg-orange-500/30">🌅 Matin (7h)</button>
+                            <button onclick="setDayNightHour(12)" class="px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 hover:bg-amber-500/30">☀️ Midi (12h)</button>
+                            <button onclick="setDayNightHour(19)" class="px-3 py-1.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 hover:bg-rose-500/30">🌇 Soir (19h)</button>
+                            <button onclick="setDayNightHour(0)" class="px-3 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 hover:bg-indigo-500/30">🌙 Minuit (0h)</button>
+                        </div>
+                    </div>
+                    <input id="dn-hour-slider" type="range" min="0" max="24" step="0.25" value="12" oninput="onDayNightSlider(this.value)" class="w-full h-3 cursor-pointer">
+                    <p id="dn-explain" class="text-sm sm:text-base text-slate-300 font-medium">
+                        À midi, la France est face au Soleil : elle reçoit directement sa lumière, il fait <strong>jour</strong> !
+                    </p>
+                </div>
+            </div>
+
+            <!-- ==================== SIMULATEUR 3 : SAISONS & COURSE DU SOLEIL ==================== -->
+            <div id="sim-seasons" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">🌳 Simulateur : Les 4 Saisons &amp; la course du Soleil</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">Choisis une saison pour observer la révolution de la Terre (365 jours), la hauteur du Soleil et l'arbre !</p>
+                </div>
+
+                <!-- Sélecteur des 4 saisons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button onclick="setSeason('printemps')" id="season-btn-printemps" class="p-3 rounded-2xl font-extrabold text-sm sm:text-base bg-emerald-500/20 text-emerald-300 border-2 border-emerald-400 transition-all">🌸 Printemps</button>
+                    <button onclick="setSeason('ete')" id="season-btn-ete" class="p-3 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-800 text-slate-300 border-2 border-slate-700 hover:bg-slate-700 transition-all">☀️ Été</button>
+                    <button onclick="setSeason('automne')" id="season-btn-automne" class="p-3 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-800 text-slate-300 border-2 border-slate-700 hover:bg-slate-700 transition-all">🍂 Automne</button>
+                    <button onclick="setSeason('hiver')" id="season-btn-hiver" class="p-3 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-800 text-slate-300 border-2 border-slate-700 hover:bg-slate-700 transition-all">❄️ Hiver</button>
+                </div>
+
+                <!-- Deux vues côte à côte : Course du Soleil + Révolution de la Terre -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Vue 1 : Course du Soleil dans le ciel -->
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-2 text-center">
+                            Course apparente du Soleil (Est ➔ Sud ➔ Ouest)
+                        </div>
+                        <svg id="season-sky-svg" viewBox="0 0 320 200" class="w-full rounded-xl bg-gradient-to-b from-sky-900 to-sky-700">
+                            <!-- Sol -->
+                            <rect x="0" y="155" width="320" height="45" fill="#15803d"/>
+                            <!-- Repères cardinaux -->
+                            <text x="28" y="180" fill="#fef08a" font-size="12" font-weight="800" text-anchor="middle">EST</text>
+                            <text x="160" y="180" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">SUD</text>
+                            <text x="292" y="180" fill="#fef08a" font-size="12" font-weight="800" text-anchor="middle">OUEST</text>
+                            <!-- Les 3 arcs en pointillés (référence) -->
+                            <path d="M 28,155 Q 160,-20 292,155" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M 52,155 Q 160,30 268,155" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M 80,155 Q 160,80 240,155" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <!-- Arc actif -->
+                            <path id="season-arc-active" d="M 52,155 Q 160,30 268,155" fill="none" stroke="#fbbf24" stroke-width="4"/>
+                            <!-- Soleil au sommet (midi) -->
+                            <circle id="season-sun-dot" cx="160" cy="92" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>
+                            <!-- Heures lever / coucher -->
+                            <text id="season-sunrise" x="52" y="148" fill="#fef08a" font-size="11" font-weight="800" text-anchor="middle">~7h00</text>
+                            <text id="season-sunset" x="268" y="148" fill="#fef08a" font-size="11" font-weight="800" text-anchor="middle">~19h30</text>
+                            <!-- Arbre au centre -->
+                            <rect x="156" y="135" width="8" height="22" fill="#78350f"/>
+                            <circle id="season-tree-crown" cx="160" cy="126" r="16" fill="#4ade80"/>
+                        </svg>
+                    </div>
+
+                    <!-- Vue 2 : Révolution de la Terre autour du Soleil -->
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2 text-center">
+                            Révolution de la Terre autour du Soleil (365 jours = 1 an)
+                        </div>
+                        <svg viewBox="0 0 320 200" class="w-full rounded-xl bg-slate-950">
+                            <!-- Orbite elliptique -->
+                            <ellipse cx="160" cy="100" rx="120" ry="62" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+                            <!-- Soleil au centre -->
+                            <circle cx="160" cy="100" r="22" fill="#facc15" stroke="#f59e0b" stroke-width="4"/>
+                            <text x="160" y="104" text-anchor="middle" font-size="10" font-weight="900" fill="#78350f">SOLEIL</text>
+                            <!-- Labels saisons sur l'orbite -->
+                            <text x="160" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#4ade80">Printemps</text>
+                            <text x="295" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#facc15">Été</text>
+                            <text x="160" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="#fb923c">Automne</text>
+                            <text x="25" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#38bdf8">Hiver</text>
+                            <!-- Terre mobile -->
+                            <g id="season-earth-group" transform="translate(160, 38)">
+                                <line x1="-6" y1="14" x2="6" y2="-14" stroke="#cbd5e1" stroke-width="2"/>
+                                <circle cx="0" cy="0" r="11" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+                                <text x="9" y="-12" font-size="9" font-weight="800" fill="#f8fafc">N</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Explication de la saison sélectionnée -->
+                <div id="season-info-box" class="bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-4 text-sm sm:text-base text-slate-200 font-medium">
+                    🌸 <strong>Au printemps :</strong> les feuilles et les fleurs poussent. Le Soleil monte de plus en plus haut dans le ciel et les journées rallongent.
+                </div>
+            </div>
+
+            <!-- ==================== SIMULATEUR 4 : PHASES DE LA LUNE ==================== -->
+            <div id="sim-moon" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">🌙 Simulateur : Les phases de la Lune (28 jours)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">Déplace le curseur pour faire tourner la Lune autour de la Terre et observer comment le Soleil l'éclaire !</p>
+                    </div>
+                </div>
+
+                <!-- 4 raccourcis vers les 4 phases de la fiche -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button onclick="setMoonDay(0)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-extrabold text-slate-200">1. 🌑 Nouvelle Lune</button>
+                    <button onclick="setMoonDay(5)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-extrabold text-slate-200">2. 🌒 Premier croissant</button>
+                    <button onclick="setMoonDay(14)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-extrabold text-slate-200">3. 🌕 Pleine Lune</button>
+                    <button onclick="setMoonDay(23)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-extrabold text-slate-200">4. 🌘 Dernier croissant</button>
+                </div>
+
+                <!-- Deux vues côte à côte : Vue Espace + Vue depuis la Terre -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <!-- Vue depuis l'espace (7 cols) -->
+                    <div class="md:col-span-7 bg-slate-950 border border-slate-700 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2 text-center">
+                            Vue depuis l'espace (la lumière du Soleil vient de la gauche)
+                        </div>
+                        <svg viewBox="0 0 340 200" class="w-full">
+                            <!-- Soleil à gauche (comme sur la fiche 4) -->
+                            <path d="M 0,25 A 55,75 0 0,1 0,175 Z" fill="#facc15" stroke="#f59e0b" stroke-width="3"/>
+                            <text x="16" y="105" font-size="14" font-weight="900" fill="#78350f">S</text>
+                            <!-- Rayons -->
+                            <line x1="56" y1="60" x2="90" y2="60" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>
+                            <line x1="62" y1="100" x2="96" y2="100" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>
+                            <line x1="56" y1="140" x2="90" y2="140" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>
+
+                            <!-- Orbite de la Lune autour de la Terre -->
+                            <circle cx="215" cy="100" r="68" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+
+                            <!-- Terre (moitié gauche éclairée, moitié droite dans l'ombre) -->
+                            <circle cx="215" cy="100" r="22" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+                            <path d="M 215,78 A 22,22 0 0,0 215,122 Z" fill="#3b82f6"/>
+                            <text x="215" y="104" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">T</text>
+
+                            <!-- Lune mobile (toujours éclairée côté Soleil = gauche) -->
+                            <g id="moon-orbit-group" transform="translate(147, 100)">
+                                <circle cx="0" cy="0" r="13" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>
+                                <path d="M 0,-13 A 13,13 0 0,0 0,13 Z" fill="#fef08a"/>
+                                <text x="0" y="25" text-anchor="middle" font-size="10" font-weight="800" fill="#fef08a">Lune</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Vue depuis la Terre (5 cols) -->
+                    <div class="md:col-span-5 bg-slate-950 border border-slate-700 rounded-2xl p-4 text-center flex flex-col items-center justify-center space-y-3">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                            Ce qu'on voit depuis la Terre :
+                        </div>
+                        <svg id="moon-earth-view" viewBox="0 0 140 140" class="w-32 h-32">
+                            <circle cx="70" cy="70" r="54" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                            <path id="moon-lit-path" d="" fill="#fef08a"/>
+                        </svg>
+                        <div>
+                            <div id="moon-phase-name" class="text-xl font-black text-amber-300">Nouvelle Lune</div>
+                            <div id="moon-day-label" class="text-xs font-bold text-slate-400 mt-0.5">Jour 0 / 28</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curseur des 28 jours -->
+                <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 space-y-2">
+                    <input id="moon-day-slider" type="range" min="0" max="28" step="0.5" value="0" oninput="updateMoonSim(this.value)" class="w-full h-3 cursor-pointer">
+                    <p id="moon-explain" class="text-sm sm:text-base text-slate-300 font-medium text-center">
+                        🌑 <strong>Nouvelle Lune :</strong> la Lune est entre le Soleil et la Terre. Sa face éclairée est tournée vers le Soleil, nous ne voyons que sa face dans l'ombre !
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 2 : FICHES DE RÉVISION                                         -->
+        <!-- ===================================================================== -->
+        <section id="tab-lecon" class="hidden fade-in space-y-6">
+
+            <!-- Fiche 1 : Le Système solaire -->
+            <div class="glass-card rounded-3xl p-6 border-t-4 border-t-amber-400 space-y-5">
+                <h2 class="text-2xl font-black text-amber-300">1. Le Système solaire et ses 8 planètes</h2>
+                <p class="text-slate-200 text-base sm:text-lg">
+                    Notre planète la <strong>Terre</strong> fait partie du <strong>système solaire</strong>. Il y a <strong>8 planètes</strong> qui tournent autour du <strong>Soleil</strong>.
+                </p>
+
+                <!-- Phrase mnémotechnique de l'élève -->
+                <div class="bg-amber-500/15 border border-amber-400/40 rounded-2xl p-4 text-center">
+                    <div class="text-xs uppercase font-extrabold text-amber-300 tracking-wider mb-1">💡 Astuce pour retenir l'ordre des 8 planètes</div>
+                    <p class="text-lg sm:text-xl font-extrabold text-white">
+                        « <span class="text-purple-300">M</span>e <span class="text-orange-300">v</span>oici <span class="text-sky-300">t</span>out <span class="text-red-300">m</span>ouillé, <span class="text-amber-300">j</span>e <span class="text-yellow-200">s</span>uis <span class="text-cyan-200">u</span>n <span class="text-blue-300">n</span>uage »
+                    </p>
+                    <p class="text-sm font-bold text-slate-300 mt-1">
+                        1. Mercure • 2. Vénus • 3. <strong>Terre</strong> • 4. Mars • 5. Jupiter • 6. Saturne • 7. Uranus • 8. Neptune
+                    </p>
+                </div>
+
+                <!-- Les 4 autres astres -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-700">
+                        <div class="font-extrabold text-sky-300 text-lg">🪨 Astéroïde</div>
+                        <p class="text-sm text-slate-300 mt-1">Astre rocheux plus petit qu'une planète qui tourne autour du Soleil.</p>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-700">
+                        <div class="font-extrabold text-orange-300 text-lg">☄️ Météorite</div>
+                        <p class="text-sm text-slate-300 mt-1">Morceau de roche venu de l'espace qui tombe sur la Terre.</p>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-700">
+                        <div class="font-extrabold text-indigo-300 text-lg">🌙 Satellite</div>
+                        <p class="text-sm text-slate-300 mt-1">Astre qui tourne autour d'une planète (ex : la Lune est le satellite de la Terre).</p>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-700">
+                        <div class="font-extrabold text-cyan-300 text-lg">🌠 Comète</div>
+                        <p class="text-sm text-slate-300 mt-1">Boule de glace et de poussières qui brille en s'approchant du Soleil.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fiche 2 & 3 : Rotation (24h) vs Révolution (365 jours) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-3xl p-6 border-t-4 border-t-sky-400 space-y-3">
+                    <h2 class="text-xl font-black text-sky-300">2. Le Jour et la Nuit (Rotation)</h2>
+                    <ul class="space-y-2 text-slate-200 text-sm sm:text-base">
+                        <li>🔄 La Terre tourne <strong>sur elle-même</strong> : c'est la <strong>rotation</strong>.</li>
+                        <li>🕒 Elle fait un tour complet en <strong>24 heures</strong> (1 journée).</li>
+                        <li>🌗 Cela explique l'<strong>alternance du jour et de la nuit</strong> (et le déplacement des ombres).</li>
+                        <li>🧭 Le Soleil semble se lever à l'<strong>Est</strong> (matin), passer au <strong>Sud</strong> (midi) et se coucher à l'<strong>Ouest</strong> (soir).</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 border-t-4 border-t-emerald-400 space-y-3">
+                    <h2 class="text-xl font-black text-emerald-300">3. Les Saisons (Révolution)</h2>
+                    <ul class="space-y-2 text-slate-200 text-sm sm:text-base">
+                        <li>🌍 La Terre tourne <strong>autour du Soleil</strong> : c'est la <strong>révolution</strong>.</li>
+                        <li>📅 Elle fait un tour complet en <strong>365 jours</strong> (1 an).</li>
+                        <li>☀️ Les rayons du Soleil ne nous parviennent pas toujours de la même manière ➔ cela explique <strong>les 4 saisons</strong>.</li>
+                        <li>⏳ En <strong>été</strong>, le Soleil monte très haut et les jours sont longs (5h47 ➔ 21h57). En <strong>hiver</strong>, il reste bas et les jours sont courts (8h41 ➔ 16h56).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Fiche 4 : La Lune -->
+            <div class="glass-card rounded-3xl p-6 border-t-4 border-t-indigo-400 space-y-4">
+                <h2 class="text-2xl font-black text-indigo-300">4. La Lune et ses phases</h2>
+                <ul class="space-y-2 text-slate-200 text-sm sm:text-base">
+                    <li>🌕 La Lune ne produit pas de lumière : on la voit car elle est <strong>éclairée par le Soleil</strong>.</li>
+                    <li>🔄 Elle effectue sa <strong>révolution autour de la Terre</strong> en <strong>28 jours</strong>.</li>
+                    <li>👀 On voit toujours la <strong>même face</strong> de la Lune car elle met autant de temps à tourner sur elle-même qu'à tourner autour de la <strong>Terre</strong>.</li>
+                </ul>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-center text-sm font-extrabold">
+                    <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-700">1. 🌑 Nouvelle Lune</div>
+                    <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-700">2. 🌒 Premier croissant</div>
+                    <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-700">3. 🌕 Pleine Lune</div>
+                    <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-700">4. 🌘 Dernier croissant</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 3 : ENTRAÎNEMENT / QUIZ D'ÉVALUATION                           -->
+        <!-- ===================================================================== -->
+        <section id="tab-entrainement" class="hidden fade-in">
+
+            <!-- Menu des 3 niveaux -->
+            <div id="levels-menu" class="space-y-4 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-extrabold text-center text-white mb-5">Choisis ta mission spatiale :</h2>
+
+                <button onclick="startLevel(1)" class="w-full flex items-center justify-between p-5 sm:p-6 glass-card rounded-3xl border-b-4 border-b-amber-400 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-amber-500/20 p-3 rounded-2xl">🪐</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white">Niveau 1 : Planètes &amp; Astres</h3>
+                                <span id="badge-1" class="hidden text-xs bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-black">⭐ Réussi</span>
+                            </div>
+                            <p class="text-slate-300 text-sm sm:text-base">Les 8 planètes dans l'ordre, astéroïde, météorite, comète, satellite.</p>
+                        </div>
+                    </div>
+                    <div class="text-amber-300 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <button onclick="startLevel(2)" class="w-full flex items-center justify-between p-5 sm:p-6 glass-card rounded-3xl border-b-4 border-b-sky-400 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-sky-500/20 p-3 rounded-2xl">🌗</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white">Niveau 2 : Jour, Nuit &amp; Saisons</h3>
+                                <span id="badge-2" class="hidden text-xs bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-black">⭐ Réussi</span>
+                            </div>
+                            <p class="text-slate-300 text-sm sm:text-base">Rotation (24h), révolution (365 jours), Est/Ouest et modélisation.</p>
+                        </div>
+                    </div>
+                    <div class="text-sky-300 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <button onclick="startLevel(3)" class="w-full flex items-center justify-between p-5 sm:p-6 glass-card rounded-3xl border-b-4 border-b-indigo-400 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-indigo-500/20 p-3 rounded-2xl">🌙</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white">Niveau 3 : La Lune &amp; Grand Test</h3>
+                                <span id="badge-3" class="hidden text-xs bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-black">🏆 Prête !</span>
+                            </div>
+                            <p class="text-slate-300 text-sm sm:text-base">Phases de la Lune (28 jours) + questions complètes d'évaluation.</p>
+                        </div>
+                    </div>
+                    <div class="text-indigo-300 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+            </div>
+
+            <!-- Zone de Quiz -->
+            <div id="game-area" class="hidden glass-card p-5 sm:p-8 rounded-3xl max-w-3xl mx-auto">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-4 border-b border-slate-700">
+                    <button onclick="backToLevels()" class="text-sky-300 hover:text-white font-bold flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-xl">
+                        <span>⬅️</span> Retour
+                    </button>
+                    <span id="game-title" class="text-base sm:text-lg font-extrabold text-white">Niveau</span>
+                    <span id="score-display" class="bg-sky-500/20 text-sky-300 border border-sky-400/30 px-4 py-1 rounded-full font-extrabold text-sm">Score : 0 / 7</span>
+                </div>
+
+                <div class="w-full bg-slate-800 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="progress-bar" class="bg-sky-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div id="question-container" class="text-center space-y-6">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <div id="feedback-zone" class="hidden mt-6 p-4 sm:p-5 rounded-2xl text-center font-bold text-base sm:text-lg pop-in"></div>
+
+                <div class="text-center mt-6">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-9 py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-full font-black text-lg shadow-lg transition-transform hover:scale-105">
+                        Continuer ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Écran de fin -->
+            <div id="end-screen" class="hidden glass-card p-8 sm:p-10 rounded-3xl max-w-2xl mx-auto text-center space-y-6">
+                <div id="end-icon" class="text-6xl">🏆</div>
+                <h2 id="end-title" class="text-3xl font-black text-white">Mission accomplie !</h2>
+                <p id="end-score" class="text-2xl font-extrabold text-sky-300"></p>
+                <div id="end-message" class="text-lg font-medium text-slate-200 bg-slate-900/70 p-4 rounded-2xl border border-slate-700"></div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <button onclick="backToLevels()" class="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-full font-bold transition-colors">
+                        Menu des missions
+                    </button>
+                    <button onclick="startLevel(currentLevelPlaying)" class="px-8 py-3 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-full font-black shadow-md transition-transform hover:scale-105">
+                        Rejouer 🔄
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        /* =====================================================================
+           DONNÉES DES PLANÈTES (fidèles aux couleurs de la fiche 23)
+           ===================================================================== */
+        const PLANETS = [
+            { id: 'soleil',  name: 'Le Soleil', rank: 'Étoile',     mnemo: 'Centre',    color: 0xfacc15, hex: '#facc15', radius: 2.8, dist: 0,    speed: 0,     emoji: '☀️', desc: "Le Soleil est notre étoile ! Il produit sa propre lumière et sa chaleur. Les 8 planètes tournent autour de lui." },
+            { id: 'mercure', name: 'Mercure',   rank: '1re planète', mnemo: '« Me »',    color: 0xa855f7, hex: '#a855f7', radius: 0.45, dist: 4.8,  speed: 0.028, emoji: '🟣', desc: "Mercure est la planète la plus proche du Soleil (coloriée en violet sur ta fiche)." },
+            { id: 'venus',   name: 'Vénus',     rank: '2e planète',  mnemo: '« voici »', color: 0xf97316, hex: '#f97316', radius: 0.72, dist: 6.8,  speed: 0.021, emoji: '🟠', desc: "Vénus est la 2e planète du système solaire (coloriée en orange sur ta fiche)." },
+            { id: 'terre',   name: 'La Terre',  rank: '3e planète',  mnemo: '« tout »',  color: 0x38bdf8, hex: '#38bdf8', radius: 0.80, dist: 9.2,  speed: 0.016, emoji: '🌍', desc: "C'est notre planète ! La 3e en partant du Soleil. Rotation en 24h (jour/nuit) et révolution en 365 jours (saisons)." },
+            { id: 'mars',    name: 'Mars',      rank: '4e planète',  mnemo: '« mouillé »', color: 0xef4444, hex: '#ef4444', radius: 0.60, dist: 11.6, speed: 0.013, emoji: '🔴', desc: "Mars est la planète rouge ! Juste après elle se trouve la ceinture d'astéroïdes." },
+            { id: 'jupiter', name: 'Jupiter',   rank: '5e planète',  mnemo: '« je »',    color: 0x92400e, hex: '#92400e', radius: 1.95, dist: 16.0, speed: 0.0085, emoji: '🟤', desc: "Jupiter est la plus grosse planète du système solaire (coloriée en marron sur ta fiche)." },
+            { id: 'saturne', name: 'Saturne',   rank: '6e planète',  mnemo: '« suis »',  color: 0xf59e0b, hex: '#f59e0b', radius: 1.55, dist: 21.0, speed: 0.0065, emoji: '🪐', rings: true, desc: "Saturne est célèbre pour ses magnifiques anneaux (coloriée en orange et jaune sur ta fiche)." },
+            { id: 'uranus',  name: 'Uranus',    rank: '7e planète',  mnemo: '« un »',    color: 0x64748b, hex: '#94a3b8', radius: 1.10, dist: 25.5, speed: 0.0048, emoji: '⚪', desc: "Uranus est une planète géante glacée très éloignée (coloriée en bleu gris sur ta fiche)." },
+            { id: 'neptune', name: 'Neptune',   rank: '8e planète',  mnemo: '« nuage »', color: 0x1d4ed8, hex: '#2563eb', radius: 1.05, dist: 29.5, speed: 0.0038, emoji: '🔵', desc: "Neptune est la 8e et dernière planète du système solaire (coloriée en bleu foncé sur ta fiche)." }
+        ];
+
+        /* =====================================================================
+           MOTEUR 3D #1 : SYSTÈME SOLAIRE (Three.js)
+           ===================================================================== */
+        let solarScene, solarCamera, solarRenderer;
+        let solarMeshes = [];
+        let solarPlaying = true;
+        let solarCamTheta = 0.55;
+        let solarCamPhi = 0.95;
+        let solarCamRadius = 42;
+        let solarTargetId = 'terre';
+
+        function initSolar3D() {
+            const container = document.getElementById('solar-canvas-box');
+            solarScene = new THREE.Scene();
+
+            const w = container.clientWidth || 600;
+            const h = container.clientHeight || 400;
+            solarCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 300);
+
+            solarRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            solarRenderer.setSize(w, h);
+            solarRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            container.appendChild(solarRenderer.domElement);
+
+            // Lumières
+            solarScene.add(new THREE.AmbientLight(0xffffff, 0.55));
+            const sunLight = new THREE.PointLight(0xfffbeb, 2.2, 160);
+            sunLight.position.set(0, 0, 0);
+            solarScene.add(sunLight);
+
+            // Fond d'étoiles
+            const starsGeo = new THREE.BufferGeometry();
+            const starPos = [];
+            for (let i = 0; i < 650; i++) {
+                starPos.push((Math.random() - 0.5) * 220, (Math.random() - 0.5) * 140, (Math.random() - 0.5) * 220);
+            }
+            starsGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+            solarScene.add(new THREE.Points(starsGeo, new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.45 })));
+
+            // Ceinture d'astéroïdes entre Mars (11.6) et Jupiter (16.0)
+            const astGeo = new THREE.BufferGeometry();
+            const astPos = [];
+            for (let i = 0; i < 320; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const rad = 13.0 + Math.random() * 1.4;
+                astPos.push(Math.cos(ang) * rad, (Math.random() - 0.5) * 0.5, Math.sin(ang) * rad);
+            }
+            astGeo.setAttribute('position', new THREE.Float32BufferAttribute(astPos, 3));
+            solarScene.add(new THREE.Points(astGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.22 })));
+
+            // Création du Soleil et des 8 planètes
+            PLANETS.forEach((p, idx) => {
+                const geo = new THREE.SphereGeometry(p.radius, 28, 28);
+                let mat;
+                if (p.id === 'soleil') {
+                    mat = new THREE.MeshBasicMaterial({ color: p.color });
+                } else if (p.id === 'terre') {
+                    mat = new THREE.MeshStandardMaterial({ map: getWorldMapTexture(), roughness: 0.65, metalness: 0.05 });
+                } else {
+                    mat = new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.55, metalness: 0.1 });
+                }
+
+                const mesh = new THREE.Mesh(geo, mat);
+                const angle = idx * 0.9;
+
+                if (p.dist > 0) {
+                    // Orbite circulaire
+                    const orbitGeo = new THREE.RingGeometry(p.dist - 0.05, p.dist + 0.05, 80);
+                    const orbitMat = new THREE.MeshBasicMaterial({ color: 0x475569, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+                    const orbit = new THREE.Mesh(orbitGeo, orbitMat);
+                    orbit.rotation.x = Math.PI / 2;
+                    solarScene.add(orbit);
+                }
+
+                // Anneaux de Saturne
+                if (p.rings) {
+                    const ringGeo = new THREE.RingGeometry(p.radius * 1.35, p.radius * 2.25, 48);
+                    const ringMat = new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.78 });
+                    const ring = new THREE.Mesh(ringGeo, ringMat);
+                    ring.rotation.x = Math.PI / 2.4;
+                    mesh.add(ring);
+                }
+
+                // Petite Lune autour de la Terre
+                if (p.id === 'terre') {
+                    const moonPivot = new THREE.Object3D();
+                    const moonMesh = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.22, 16, 16),
+                        new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+                    );
+                    moonMesh.position.set(1.45, 0, 0);
+                    moonPivot.add(moonMesh);
+                    mesh.add(moonPivot);
+                    mesh.userData.moonPivot = moonPivot;
+                }
+
+                // Halo de sélection
+                const haloGeo = new THREE.RingGeometry(p.radius * 1.25, p.radius * 1.45, 32);
+                const haloMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, visible: p.id === 'terre' });
+                const halo = new THREE.Mesh(haloGeo, haloMat);
+                halo.rotation.x = Math.PI / 2;
+                mesh.add(halo);
+
+                solarScene.add(mesh);
+                solarMeshes.push({ data: p, mesh, halo, angle });
+            });
+
+            updateSolarCameraPos();
+            attachOrbitDrag(container, (dx, dy) => {
+                solarCamTheta -= dx * 0.008;
+                solarCamPhi = Math.max(0.22, Math.min(1.48, solarCamPhi - dy * 0.008));
+                updateSolarCameraPos();
+            });
+            buildPlanetButtons();
+            selectPlanetInfo('terre');
+        }
+
+        function updateSolarCameraPos() {
+            if (!solarCamera) return;
+            solarCamera.position.x = solarCamRadius * Math.sin(solarCamPhi) * Math.cos(solarCamTheta);
+            solarCamera.position.y = solarCamRadius * Math.cos(solarCamPhi);
+            solarCamera.position.z = solarCamRadius * Math.sin(solarCamPhi) * Math.sin(solarCamTheta);
+            solarCamera.lookAt(0, 0, 0);
+        }
+
+        function zoomSolar(delta) {
+            solarCamRadius = Math.max(16, Math.min(72, solarCamRadius + delta));
+            updateSolarCameraPos();
+        }
+
+        function resetSolarCamera() {
+            solarCamTheta = 0.55;
+            solarCamPhi = 0.95;
+            solarCamRadius = 42;
+            updateSolarCameraPos();
+        }
+
+        function toggleSolarPlay() {
+            solarPlaying = !solarPlaying;
+            document.getElementById('btn-solar-play').innerText = solarPlaying ? '⏸️ Pause' : '▶️ Reprendre';
+        }
+
+        function buildPlanetButtons() {
+            const box = document.getElementById('planet-buttons');
+            box.innerHTML = '';
+            PLANETS.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `pbtn-${p.id}`;
+                btn.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border border-slate-600 bg-slate-800 hover:bg-slate-700 text-slate-100 flex items-center gap-1.5 transition-all";
+                btn.innerHTML = `<span class="w-3 h-3 rounded-full inline-block" style="background:${p.hex}"></span>${p.name.replace('Le ', '').replace('La ', '')}`;
+                btn.onclick = () => selectPlanetInfo(p.id);
+                box.appendChild(btn);
+            });
+        }
+
+        function selectPlanetInfo(id) {
+            solarTargetId = id;
+            const p = PLANETS.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('pi-badge').innerText = p.emoji;
+            document.getElementById('pi-name').innerText = p.name;
+            document.getElementById('pi-rank').innerText = p.rank;
+            document.getElementById('pi-mnemo').innerText = p.mnemo;
+            document.getElementById('pi-desc').innerText = p.desc;
+
+            PLANETS.forEach(item => {
+                const btn = document.getElementById(`pbtn-${item.id}`);
+                if (!btn) return;
+                if (item.id === id) {
+                    btn.classList.add('ring-2', 'ring-sky-400', 'bg-sky-500/20');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-sky-400', 'bg-sky-500/20');
+                }
+            });
+
+            solarMeshes.forEach(item => {
+                item.halo.material.visible = (item.data.id === id);
+            });
+        }
+
+        /* =====================================================================
+           TEXTURE PROCÉDURALE DU GLOBE TERRESTRE (Carte du monde réaliste)
+           ===================================================================== */
+        let cachedWorldTexture = null;
+
+        function getWorldMapTexture() {
+            if (cachedWorldTexture) return cachedWorldTexture;
+
+            const W = 1024;
+            const H = 512;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            const toXY = (lon, lat) => [
+                ((lon + 180) / 360) * W,
+                ((90 - lat) / 180) * H
+            ];
+
+            // 1. Océans avec dégradé réaliste (plus clair près de l'équateur, plus profond vers les pôles)
+            const oceanGrad = ctx.createLinearGradient(0, 0, 0, H);
+            oceanGrad.addColorStop(0.0, '#1e3a8a');
+            oceanGrad.addColorStop(0.22, '#1d4ed8');
+            oceanGrad.addColorStop(0.5, '#0284c7');
+            oceanGrad.addColorStop(0.78, '#1d4ed8');
+            oceanGrad.addColorStop(1.0, '#1e3a8a');
+            ctx.fillStyle = oceanGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Légère grille de méridiens et parallèles
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+            ctx.lineWidth = 1;
+            for (let lon = -150; lon <= 180; lon += 30) {
+                const [x] = toXY(lon, 0);
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, H);
+                ctx.stroke();
+            }
+            for (let lat = -60; lat <= 60; lat += 30) {
+                const [, y] = toXY(0, lat);
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(W, y);
+                ctx.stroke();
+            }
+
+            // Helper pour dessiner un continent ou une île
+            const drawPoly = (coords, fill, stroke = '#166534', lw = 1.6) => {
+                ctx.beginPath();
+                coords.forEach(([lon, lat], i) => {
+                    const [x, y] = toXY(lon, lat);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                if (stroke) {
+                    ctx.strokeStyle = stroke;
+                    ctx.lineWidth = lw;
+                    ctx.stroke();
+                }
+            };
+
+            // 3. Continents et grandes îles
+            // Amérique du Nord & Centrale
+            drawPoly([
+                [-168,66],[-162,70],[-140,70],[-120,70],[-95,70],[-82,63],[-78,52],
+                [-64,58],[-55,52],[-60,45],[-70,42],[-75,35],[-81,25],[-83,30],
+                [-90,29],[-97,26],[-97,19],[-88,21],[-83,10],[-78,8],[-85,10],
+                [-92,15],[-105,20],[-112,24],[-117,32],[-124,40],[-125,49],[-136,58],
+                [-150,60],[-164,55]
+            ], '#22c55e');
+
+            // Groenland
+            drawPoly([
+                [-52,60],[-42,60],[-22,70],[-18,81],[-45,83],[-70,77],[-56,68]
+            ], '#e2e8f0', '#94a3b8');
+
+            // Amérique du Sud
+            drawPoly([
+                [-78,9],[-72,12],[-62,10],[-50,1],[-35,-6],[-38,-14],[-42,-23],
+                [-52,-33],[-58,-38],[-65,-42],[-67,-54],[-72,-54],[-75,-45],
+                [-72,-35],[-71,-18],[-81,-5],[-79,2]
+            ], '#16a34a');
+
+            // Europe
+            drawPoly([
+                [-9,37],[-9,43],[-2,43],[-4,48],[2,51],[9,54],[10,57],[8,58],
+                [5,61],[12,66],[22,70],[31,70],[40,66],[58,68],[60,50],[46,45],
+                [38,45],[30,46],[27,41],[23,37],[19,40],[15,44],[12,45],[16,40],
+                [15,38],[12,42],[8,44],[3,43],[0,39],[-5,36]
+            ], '#4ade80');
+
+            // Royaume-Uni & Irlande
+            drawPoly([[-5,50],[1,51],[0,54],[-2,58],[-5,58],[-5,54],[-3,51]], '#4ade80');
+            drawPoly([[-10,52],[-6,52],[-6,55],[-9,55]], '#4ade80');
+
+            // Afrique
+            drawPoly([
+                [-17,15],[-16,21],[-10,31],[-5,36],[10,37],[12,33],[25,32],[32,31],
+                [38,22],[43,12],[51,11],[45,2],[40,-10],[35,-24],[28,-33],[18,-34],
+                [14,-22],[12,-12],[9,-2],[9,4],[2,6],[-8,5],[-15,11]
+            ], '#22c55e');
+
+            // Sahara (touche désertique réaliste sur l'Afrique du Nord)
+            drawPoly([
+                [-15,18],[-12,28],[8,32],[28,30],[33,22],[28,15],[5,15],[-10,16]
+            ], '#eab308', null);
+
+            // Madagascar
+            drawPoly([[44,-25],[47,-25],[50,-14],[48,-13],[44,-18]], '#22c55e');
+
+            // Asie
+            drawPoly([
+                [27,41],[35,36],[36,31],[43,13],[53,16],[59,22],[56,26],[50,29],
+                [60,25],[68,23],[73,19],[77,8],[81,15],[88,22],[94,18],[100,14],
+                [103,2],[105,10],[109,13],[108,21],[118,24],[122,31],[120,38],
+                [127,36],[130,42],[138,46],[142,54],[155,58],[165,61],[178,66],
+                [160,70],[135,72],[105,76],[80,72],[60,68],[58,50],[46,45],[40,41]
+            ], '#22c55e');
+
+            // Désert d'Arabie & Asie centrale
+            drawPoly([[38,30],[50,28],[56,22],[45,15],[38,22]], '#eab308', null);
+            drawPoly([[58,42],[82,44],[98,42],[92,36],[68,36]], '#ca8a04', null);
+
+            // Japon & Indonésie
+            drawPoly([[130,32],[136,34],[141,38],[145,44],[141,44],[137,37],[131,34]], '#4ade80');
+            drawPoly([[95,5],[100,2],[105,-6],[103,-6],[97,1]], '#16a34a');
+            drawPoly([[109,1],[116,6],[119,2],[116,-4],[110,-3]], '#16a34a');
+            drawPoly([[106,-6],[114,-8],[114,-7],[106,-5]], '#16a34a');
+
+            // Australie & Nouvelle-Zélande
+            drawPoly([
+                [114,-22],[122,-18],[130,-12],[136,-12],[142,-11],[146,-18],
+                [153,-26],[151,-35],[145,-38],[137,-35],[128,-32],[115,-34],[113,-26]
+            ], '#d97706', '#92400e');
+            drawPoly([[167,-46],[173,-41],[178,-37],[174,-35],[172,-41],[168,-45]], '#4ade80');
+
+            // Antarctique (Pôle Sud glacé)
+            drawPoly([
+                [-180,-72],[-140,-74],[-100,-72],[-60,-64],[-40,-72],[0,-70],
+                [50,-68],[100,-67],[145,-68],[180,-72],[180,-90],[-180,-90]
+            ], '#f1f5f9', '#cbd5e1');
+
+            // 4. Ligne de l'Équateur en rouge discret (lien avec la fiche 22)
+            const [, eqY] = toXY(0, 0);
+            ctx.save();
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.moveTo(0, eqY);
+            ctx.lineTo(W, eqY);
+            ctx.stroke();
+            ctx.restore();
+
+            // 5. Repère visuel de la France (petite pastille dorée sous l'épingle rouge)
+            const [frX, frY] = toXY(2.5, 46.5);
+            ctx.beginPath();
+            ctx.arc(frX, frY, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#fef08a';
+            ctx.fill();
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            cachedWorldTexture = new THREE.CanvasTexture(canvas);
+            cachedWorldTexture.needsUpdate = true;
+            return cachedWorldTexture;
+        }
+
+        /* =====================================================================
+           MOTEUR 3D #2 : JOUR & NUIT (Modélisation classe Terre-Soleil)
+           ===================================================================== */
+        let dnScene, dnCamera, dnRenderer, dnEarthGroup;
+        let dnPlaying = false;
+        let dnHour = 12; // 12h = midi en France (face au Soleil situé à gauche)
+        let dnCamTheta = 0.0;
+        let dnCamPhi = 1.25;
+
+        function initDayNight3D() {
+            const container = document.getElementById('daynight-canvas-box');
+            dnScene = new THREE.Scene();
+
+            const w = container.clientWidth || 600;
+            const h = container.clientHeight || 400;
+            dnCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+
+            dnRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            dnRenderer.setSize(w, h);
+            dnRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            container.appendChild(dnRenderer.domElement);
+
+            // Fond étoilé
+            const dnStarsGeo = new THREE.BufferGeometry();
+            const dnStarPos = [];
+            for (let i = 0; i < 320; i++) {
+                dnStarPos.push((Math.random() - 0.5) * 90, (Math.random() - 0.5) * 60, -18 - Math.random() * 40);
+            }
+            dnStarsGeo.setAttribute('position', new THREE.Float32BufferAttribute(dnStarPos, 3));
+            dnScene.add(new THREE.Points(dnStarsGeo, new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.2 })));
+
+            // Lumière directionnelle venant de la GAUCHE (comme sur la fiche 23 ex 4)
+            const sunDirLight = new THREE.DirectionalLight(0xfffbeb, 1.85);
+            sunDirLight.position.set(-14, 1.5, 0.5);
+            dnScene.add(sunDirLight);
+            dnScene.add(new THREE.AmbientLight(0x475569, 0.42));
+
+            // Soleil visible à gauche
+            const sunSphere = new THREE.Mesh(
+                new THREE.SphereGeometry(2.6, 28, 28),
+                new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+            );
+            sunSphere.position.set(-10.5, 0, 0);
+            dnScene.add(sunSphere);
+
+            // Pivot incliné (23.5°) pour la Terre
+            const tiltPivot = new THREE.Object3D();
+            tiltPivot.position.set(1.2, 0, 0);
+            tiltPivot.rotation.z = -0.32;
+            dnScene.add(tiltPivot);
+
+            // Axe Pôle Nord - Pôle Sud
+            const axisMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.05, 0.05, 6.2, 12),
+                new THREE.MeshBasicMaterial({ color: 0xcbd5e1 })
+            );
+            tiltPivot.add(axisMesh);
+
+            // Groupe de rotation de la Terre
+            dnEarthGroup = new THREE.Object3D();
+            tiltPivot.add(dnEarthGroup);
+
+            // Vrai globe terrestre avec texture carte du monde
+            const earthMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(2.3, 48, 48),
+                new THREE.MeshStandardMaterial({
+                    map: getWorldMapTexture(),
+                    roughness: 0.72,
+                    metalness: 0.05
+                })
+            );
+            // Aligne le méridien 0° (Europe / France) vers -X (face au Soleil à midi)
+            earthMesh.rotation.y = Math.PI;
+            dnEarthGroup.add(earthMesh);
+
+            // Léger halo atmosphérique bleu autour du globe
+            const atmoMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(2.38, 36, 36),
+                new THREE.MeshBasicMaterial({
+                    color: 0x38bdf8,
+                    transparent: true,
+                    opacity: 0.14,
+                    side: THREE.BackSide
+                })
+            );
+            dnEarthGroup.add(atmoMesh);
+
+            // Épingle rouge = LA FRANCE (46.5°N, 2.5°E) positionnée exactement sur la carte
+            const pinGroup = new THREE.Object3D();
+            const pinTheta = (90 - 46.5) * Math.PI / 180;
+            const pinLon = 2.5 * Math.PI / 180;
+            const pinR = 2.3;
+            const px = -pinR * Math.sin(pinTheta) * Math.cos(pinLon);
+            const py =  pinR * Math.cos(pinTheta);
+            const pz =  pinR * Math.sin(pinTheta) * Math.sin(pinLon);
+            pinGroup.position.set(px, py, pz);
+            // Oriente l'épingle perpendiculairement à la surface du globe
+            const normalDir = new THREE.Vector3(px, py, pz).normalize();
+            pinGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normalDir);
+
+            const needle = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.045, 0.045, 0.75, 10),
+                new THREE.MeshBasicMaterial({ color: 0xffffff })
+            );
+            needle.position.y = 0.37;
+            pinGroup.add(needle);
+
+            const pinHead = new THREE.Mesh(
+                new THREE.SphereGeometry(0.18, 16, 16),
+                new THREE.MeshBasicMaterial({ color: 0xef4444 })
+            );
+            pinHead.position.y = 0.78;
+            pinGroup.add(pinHead);
+            dnEarthGroup.add(pinGroup);
+
+            updateDayNightCameraPos();
+            attachOrbitDrag(container, (dx, dy) => {
+                dnCamTheta -= dx * 0.008;
+                dnCamPhi = Math.max(0.4, Math.min(2.3, dnCamPhi - dy * 0.008));
+                updateDayNightCameraPos();
+            });
+
+            setDayNightHour(12);
+        }
+
+        function updateDayNightCameraPos() {
+            if (!dnCamera) return;
+            const r = 13.5;
+            dnCamera.position.x = r * Math.sin(dnCamPhi) * Math.sin(dnCamTheta);
+            dnCamera.position.y = r * Math.cos(dnCamPhi);
+            dnCamera.position.z = r * Math.sin(dnCamPhi) * Math.cos(dnCamTheta);
+            dnCamera.lookAt(-1.2, 0, 0);
+        }
+
+        function setDayNightHour(h) {
+            dnHour = ((h % 24) + 24) % 24;
+            document.getElementById('dn-hour-slider').value = dnHour;
+            applyDayNightHour();
+        }
+
+        function onDayNightSlider(val) {
+            dnPlaying = false;
+            document.getElementById('btn-dn-play').innerText = '▶️ Faire tourner';
+            dnHour = parseFloat(val) % 24;
+            applyDayNightHour();
+        }
+
+        function toggleDayNightPlay() {
+            dnPlaying = !dnPlaying;
+            document.getElementById('btn-dn-play').innerText = dnPlaying ? '⏸️ Pause' : '▶️ Faire tourner';
+        }
+
+        function applyDayNightHour() {
+            if (!dnEarthGroup) return;
+            // À 12h, rotation.y = 0 (épingle rouge face au Soleil à -X)
+            dnEarthGroup.rotation.y = ((dnHour - 12) / 24) * Math.PI * 2;
+
+            const hrs = Math.floor(dnHour);
+            const mins = Math.round((dnHour - hrs) * 60) % 60;
+            document.getElementById('dn-hour-text').innerText = `${String(hrs).padStart(2, '0')}h${String(mins).padStart(2, '0')}`;
+
+            const badge = document.getElementById('dn-status-badge');
+            const explain = document.getElementById('dn-explain');
+
+            if (dnHour >= 6.5 && dnHour < 19.5) {
+                badge.className = "absolute top-3 left-3 z-10 px-4 py-2 rounded-2xl font-black text-base sm:text-lg shadow-lg border bg-amber-400 text-slate-950 border-amber-200";
+                badge.innerText = "☀️ Il fait JOUR en France !";
+                if (dnHour < 10) {
+                    explain.innerHTML = "🌅 <strong>Le matin :</strong> la France entre dans la zone éclairée par le Soleil. Le Soleil apparaît à l'<strong>Est</strong>.";
+                } else if (dnHour < 16) {
+                    explain.innerHTML = "☀️ <strong>Vers midi :</strong> la France est face au Soleil : elle reçoit directement sa lumière, il fait <strong>jour</strong> !";
+                } else {
+                    explain.innerHTML = "🌇 <strong>Le soir :</strong> la Terre continue de tourner et la France s'approche de l'ombre. Le Soleil se couche à l'<strong>Ouest</strong>.";
+                }
+            } else {
+                badge.className = "absolute top-3 left-3 z-10 px-4 py-2 rounded-2xl font-black text-base sm:text-lg shadow-lg border bg-indigo-950 text-indigo-100 border-indigo-400";
+                badge.innerText = "🌙 Il fait NUIT en France !";
+                explain.innerHTML = "🌙 <strong>La nuit :</strong> la France tourne le dos au Soleil. Elle est dans la partie à l'ombre de la Terre !";
+            }
+        }
+
+        /* =====================================================================
+           GESTION SOURIS & TACTILE POUR LES SCÈNES 3D
+           ===================================================================== */
+        function attachOrbitDrag(el, onDrag) {
+            let dragging = false;
+            let lastX = 0, lastY = 0;
+
+            el.addEventListener('mousedown', (e) => {
+                dragging = true;
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!dragging) return;
+                onDrag(e.clientX - lastX, e.clientY - lastY);
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+            window.addEventListener('mouseup', () => { dragging = false; });
+
+            el.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                dragging = true;
+                lastX = e.touches[0].clientX;
+                lastY = e.touches[0].clientY;
+            }, { passive: true });
+            el.addEventListener('touchmove', (e) => {
+                if (!dragging || e.touches.length !== 1) return;
+                onDrag(e.touches[0].clientX - lastX, e.touches[0].clientY - lastY);
+                lastX = e.touches[0].clientX;
+                lastY = e.touches[0].clientY;
+            }, { passive: true });
+            el.addEventListener('touchend', () => { dragging = false; });
+        }
+
+        /* =====================================================================
+           BOUCLE D'ANIMATION 3D & REDIMENSIONNEMENT
+           ===================================================================== */
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Mise à jour Système Solaire 3D
+            if (solarRenderer && !document.getElementById('sim-solar').classList.contains('hidden')) {
+                solarMeshes.forEach(item => {
+                    if (solarPlaying && item.data.dist > 0) {
+                        item.angle += item.data.speed;
+                    }
+                    if (item.data.dist > 0) {
+                        item.mesh.position.x = Math.cos(item.angle) * item.data.dist;
+                        item.mesh.position.z = Math.sin(item.angle) * item.data.dist;
+                    }
+                    item.mesh.rotation.y += 0.01;
+                    if (item.mesh.userData.moonPivot && solarPlaying) {
+                        item.mesh.userData.moonPivot.rotation.y += 0.06;
+                    }
+                });
+                solarRenderer.render(solarScene, solarCamera);
+            }
+
+            // Mise à jour Jour/Nuit 3D
+            if (dnRenderer && !document.getElementById('sim-daynight').classList.contains('hidden')) {
+                if (dnPlaying) {
+                    dnHour = (dnHour + 0.06) % 24;
+                    document.getElementById('dn-hour-slider').value = dnHour;
+                    applyDayNightHour();
+                }
+                dnRenderer.render(dnScene, dnCamera);
+            }
+        }
+
+        function resizeAll3D() {
+            const solarBox = document.getElementById('solar-canvas-box');
+            if (solarRenderer && solarBox.clientWidth > 0) {
+                solarCamera.aspect = solarBox.clientWidth / solarBox.clientHeight;
+                solarCamera.updateProjectionMatrix();
+                solarRenderer.setSize(solarBox.clientWidth, solarBox.clientHeight);
+            }
+            const dnBox = document.getElementById('daynight-canvas-box');
+            if (dnRenderer && dnBox.clientWidth > 0) {
+                dnCamera.aspect = dnBox.clientWidth / dnBox.clientHeight;
+                dnCamera.updateProjectionMatrix();
+                dnRenderer.setSize(dnBox.clientWidth, dnBox.clientHeight);
+            }
+        }
+        window.addEventListener('resize', resizeAll3D);
+
+        /* =====================================================================
+           SIMULATEUR 3 : SAISONS
+           ===================================================================== */
+        const SEASONS_CONFIG = {
+            printemps: {
+                arc: "M 52,155 Q 160,30 268,155",
+                sunY: 92,
+                rise: "~7h00",
+                set: "~19h30",
+                riseX: 52, setX: 268,
+                treeColor: "#4ade80",
+                earthPos: "translate(160, 38)",
+                text: "🌸 <strong>Au printemps :</strong> les feuilles et les fleurs poussent. Le Soleil monte à hauteur moyenne et les journées s'allongent."
+            },
+            ete: {
+                arc: "M 28,155 Q 160,-20 292,155",
+                sunY: 67,
+                rise: "5h47",
+                set: "21h57",
+                riseX: 28, setX: 292,
+                treeColor: "#16a34a",
+                earthPos: "translate(280, 100)",
+                text: "☀️ <strong>En été :</strong> les feuilles sont bien vertes. Le Soleil monte <strong>très haut</strong> dans le ciel et les journées sont très longues (de 5h47 à 21h57 sur ta fiche !)."
+            },
+            automne: {
+                arc: "M 52,155 Q 160,30 268,155",
+                sunY: 92,
+                rise: "~7h30",
+                set: "~19h30",
+                riseX: 52, setX: 268,
+                treeColor: "#ea580c",
+                earthPos: "translate(160, 162)",
+                text: "🍂 <strong>En automne :</strong> les arbres perdent leurs feuilles. Les journées raccourcissent peu à peu."
+            },
+            hiver: {
+                arc: "M 80,155 Q 160,80 240,155",
+                sunY: 117,
+                rise: "8h41",
+                set: "16h56",
+                riseX: 80, setX: 240,
+                treeColor: "#64748b",
+                earthPos: "translate(40, 100)",
+                text: "❄️ <strong>En hiver :</strong> les arbres n'ont plus de feuilles. Le Soleil reste <strong>bas</strong> dans le ciel et les journées sont courtes (de 8h41 à 16h56 sur ta fiche !)."
+            }
+        };
+
+        function setSeason(key) {
+            const cfg = SEASONS_CONFIG[key];
+            document.getElementById('season-arc-active').setAttribute('d', cfg.arc);
+            document.getElementById('season-sun-dot').setAttribute('cy', cfg.sunY);
+            const sr = document.getElementById('season-sunrise');
+            sr.textContent = cfg.rise;
+            sr.setAttribute('x', cfg.riseX);
+            const ss = document.getElementById('season-sunset');
+            ss.textContent = cfg.set;
+            ss.setAttribute('x', cfg.setX);
+            document.getElementById('season-tree-crown').setAttribute('fill', cfg.treeColor);
+            document.getElementById('season-earth-group').setAttribute('transform', cfg.earthPos);
+            document.getElementById('season-info-box').innerHTML = cfg.text;
+
+            ['printemps', 'ete', 'automne', 'hiver'].forEach(s => {
+                const btn = document.getElementById(`season-btn-${s}`);
+                if (s === key) {
+                    btn.className = "p-3 rounded-2xl font-extrabold text-sm sm:text-base bg-emerald-500/20 text-emerald-300 border-2 border-emerald-400 transition-all";
+                } else {
+                    btn.className = "p-3 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-800 text-slate-300 border-2 border-slate-700 hover:bg-slate-700 transition-all";
+                }
+            });
+        }
+
+        /* =====================================================================
+           SIMULATEUR 4 : PHASES DE LA LUNE
+           ===================================================================== */
+        function setMoonDay(day) {
+            document.getElementById('moon-day-slider').value = day;
+            updateMoonSim(day);
+        }
+
+        function updateMoonSim(dayVal) {
+            const day = parseFloat(dayVal);
+            // Jour 0 = entre Soleil (gauche) et Terre -> angle PI
+            const frac = (day % 28) / 28;
+            const angle = Math.PI - frac * Math.PI * 2;
+            const mx = 215 + Math.cos(angle) * 68;
+            const my = 100 + Math.sin(angle) * 68;
+            document.getElementById('moon-orbit-group').setAttribute('transform', `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
+
+            document.getElementById('moon-day-label').innerText = `Jour ${day} / 28`;
+
+            // Dessin réaliste de la phase vue de la Terre (cercle r=54 centré en 70,70)
+            const r = 54;
+            const phaseAngle = frac * Math.PI * 2; // 0 = nouvelle, PI = pleine
+            const rx = Math.abs(Math.cos(phaseAngle) * r);
+            let d = "";
+            if (frac < 0.03 || frac > 0.97) {
+                d = ""; // Nouvelle lune
+            } else if (frac <= 0.5) {
+                // Croissante : bord droit éclairé
+                const sweepInner = frac < 0.25 ? 0 : 1;
+                d = `M 70,${70 - r} A ${r},${r} 0 0,1 70,${70 + r} A ${rx.toFixed(1)},${r} 0 0,${sweepInner} 70,${70 - r} Z`;
+            } else {
+                // Décroissante : bord gauche éclairé
+                const sweepInner = frac < 0.75 ? 1 : 0;
+                d = `M 70,${70 - r} A ${r},${r} 0 0,0 70,${70 + r} A ${rx.toFixed(1)},${r} 0 0,${sweepInner} 70,${70 - r} Z`;
+            }
+            document.getElementById('moon-lit-path').setAttribute('d', d);
+
+            let title = "", explain = "";
+            if (day <= 1.5 || day >= 26.5) {
+                title = "1. Nouvelle Lune 🌑";
+                explain = "🌑 <strong>Nouvelle Lune :</strong> la Lune est entre le Soleil et la Terre. Elle nous montre uniquement sa face dans l'ombre.";
+            } else if (day < 11.5) {
+                title = "2. Premier croissant 🌒";
+                explain = "🌒 <strong>Premier croissant :</strong> on commence à voir un croissant éclairé à <strong>droite</strong> (qui forme la boucle d'un « p » comme Premier).";
+            } else if (day <= 16.5) {
+                title = "3. Pleine Lune 🌕";
+                explain = "🌕 <strong>Pleine Lune :</strong> la Terre est entre le Soleil et la Lune. Nous voyons toute la face éclairée par le Soleil !";
+            } else {
+                title = "4. Dernier croissant 🌘";
+                explain = "🌘 <strong>Dernier croissant :</strong> la partie éclairée rétrécit à <strong>gauche</strong> (elle forme la boucle d'un « d » comme Dernier).";
+            }
+            document.getElementById('moon-phase-name').innerText = title;
+            document.getElementById('moon-explain').innerHTML = explain;
+        }
+
+        /* =====================================================================
+           NAVIGATION ENTRE ONGLETS & SIMULATEURS
+           ===================================================================== */
+        function showTab(tabName) {
+            ['simulateurs', 'lecon', 'entrainement'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`btn-${t}`);
+                if (t === tabName) {
+                    btn.className = "px-6 py-3 rounded-full font-extrabold transition-all shadow-lg bg-sky-500 text-slate-950 hover:bg-sky-400";
+                } else {
+                    btn.className = "px-6 py-3 rounded-full font-extrabold transition-all shadow-md bg-slate-800 text-sky-200 border border-slate-700 hover:bg-slate-700";
+                }
+            });
+            if (tabName === 'simulateurs') {
+                setTimeout(resizeAll3D, 50);
+            }
+            if (tabName === 'entrainement') {
+                backToLevels();
+            }
+        }
+
+        function switchSim(simName) {
+            ['solar', 'daynight', 'seasons', 'moon'].forEach(s => {
+                document.getElementById(`sim-${s}`).classList.toggle('hidden', s !== simName);
+                const btn = document.getElementById(`sim-btn-${s}`);
+                if (s === simName) {
+                    btn.className = "p-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-sky-500 text-slate-950 shadow-md";
+                } else {
+                    btn.className = "p-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition-all bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700";
+                }
+            });
+            setTimeout(resizeAll3D, 50);
+        }
+
+        /* =====================================================================
+           QUIZ D'ENTRAÎNEMENT (3 NIVEAUX)
+           ===================================================================== */
+        const QUIZ_LEVEL_1 = [
+            { q: "Combien y a-t-il de planètes dans le système solaire ?", a: "8 planètes", options: ["8 planètes", "6 planètes", "10 planètes", "4 planètes"], explain: "Il y a 8 planètes : Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus et Neptune." },
+            { q: "Quelle est la place de la <strong>Terre</strong> en partant du Soleil ?", a: "3e planète", options: ["1re planète", "2e planète", "3e planète", "4e planète"], explain: "Me (Mercure) voici (Vénus) tout (Terre) : la Terre est la 3e planète !" },
+            { q: "Quelle planète est la plus proche du Soleil ?", a: "Mercure", options: ["Mercure", "Vénus", "Mars", "Neptune"], explain: "Mercure (« Me ») est la 1re planète la plus proche du Soleil." },
+            { q: "Quelle planète est la plus éloignée du Soleil ?", a: "Neptune", options: ["Neptune", "Uranus", "Saturne", "Jupiter"], explain: "Neptune (« nuage ») est la 8e et dernière planète." },
+            { q: "Quelle planète vient juste après <strong>Jupiter</strong> ?", a: "Saturne", options: ["Saturne", "Mars", "Uranus", "Vénus"], explain: "« Je (Jupiter) suis (Saturne) un (Uranus) nuage (Neptune) » : c'est Saturne !" },
+            { q: "Qu'est-ce qu'un <strong>satellite</strong> ?", a: "Un astre qui tourne autour d'une planète", options: ["Un astre qui tourne autour d'une planète", "Une boule de glace qui brille", "Un morceau de roche qui tombe sur Terre"], explain: "Un satellite est un astre qui tourne autour d'une planète, comme la Lune autour de la Terre." },
+            { q: "Qu'est-ce qu'une <strong>comète</strong> ?", a: "Une boule de glace et de poussières qui brille en s'approchant du Soleil", options: ["Une boule de glace et de poussières qui brille en s'approchant du Soleil", "Un astre qui tourne autour d'une planète", "Un morceau de roche qui tombe sur la Terre"], explain: "La comète est une boule de glace et de poussières qui brille près du Soleil 🌠." },
+            { q: "Qu'est-ce qu'une <strong>météorite</strong> ?", a: "Un morceau de roche venu de l'espace qui tombe sur la Terre", options: ["Un morceau de roche venu de l'espace qui tombe sur la Terre", "Un astre rocheux qui tourne autour du Soleil", "Une planète avec des anneaux"], explain: "Une météorite est un morceau de roche venu de l'espace qui tombe sur la Terre ☄️." },
+            { q: "Qu'est-ce qu'un <strong>astéroïde</strong> ?", a: "Un astre rocheux plus petit qu'une planète qui tourne autour du Soleil", options: ["Un astre rocheux plus petit qu'une planète qui tourne autour du Soleil", "Un morceau de roche qui tombe sur la Terre", "Une boule de glace brillante"], explain: "Les astéroïdes sont des astres rocheux plus petits qu'une planète qui tournent autour du Soleil." }
+        ];
+
+        const QUIZ_LEVEL_2 = [
+            { q: "En combien de temps la Terre fait-elle un tour complet sur elle-même (une <strong>rotation</strong>) ?", a: "En 24 heures (1 journée)", options: ["En 24 heures (1 journée)", "En 28 jours", "En 365 jours (1 an)", "En 12 heures"], explain: "La rotation de la Terre sur elle-même dure 24 heures : c'est une journée !" },
+            { q: "Qu'explique la <strong>rotation</strong> de la Terre sur elle-même ?", a: "L'alternance du jour et de la nuit", options: ["L'alternance du jour et de la nuit", "Les 4 saisons", "Les phases de la Lune"], explain: "Comme la Terre tourne sur elle-même en 24h, chaque endroit passe tour à tour au jour puis à la nuit." },
+            { q: "Dans la modélisation réalisée en classe, que représente la <strong>lampe de bureau</strong> ?", a: "Le Soleil", options: ["Le Soleil", "La Terre", "La France (nous)", "La Lune"], explain: "La lampe de bureau éclaire la boule : elle représente le Soleil !" },
+            { q: "Dans la modélisation réalisée en classe, que représente la <strong>boule de polystyrène</strong> ?", a: "La Terre", options: ["La Terre", "Le Soleil", "La Lune", "Une comète"], explain: "La boule de polystyrène représente la Terre, et l'aiguille représente nous (la France)." },
+            { q: "Dans quelle direction apparaît le Soleil au <strong>lever du jour</strong> (le matin) ?", a: "À l'Est", options: ["À l'Est", "À l'Ouest", "Au Nord", "Au Sud"], explain: "Le Soleil se lève à l'Est le matin et se couche à l'Ouest le soir !" },
+            { q: "Dans quelle direction le Soleil se <strong>couche-t-il</strong> le soir ?", a: "À l'Ouest", options: ["À l'Ouest", "À l'Est", "Au Nord", "Au Sud"], explain: "Le Soleil se couche toujours à l'Ouest le soir." },
+            { q: "En combien de temps la Terre effectue-t-elle sa <strong>révolution</strong> autour du Soleil ?", a: "En 365 jours (1 an)", options: ["En 365 jours (1 an)", "En 24 heures", "En 28 jours", "En 100 jours"], explain: "Attention à ne pas confondre ! Rotation = 24h (sur elle-même) ; Révolution = 365 jours / 1 an (autour du Soleil)." },
+            { q: "Les rayons du Soleil ne nous parviennent pas toujours de la même manière au cours de l'année. Qu'est-ce que cela explique ?", a: "Les 4 saisons", options: ["Les 4 saisons", "Le jour et la nuit", "Les météorites"], explain: "La révolution de la Terre inclinée autour du Soleil explique les 4 saisons !" },
+            { q: "À quelle saison le Soleil monte-t-il le plus haut dans le ciel et les journées sont-elles les plus longues ?", a: "En été", options: ["En été", "En hiver", "En automne", "Au printemps"], explain: "En été, le Soleil se lève tôt (5h47), monte très haut et se couche tard (21h57) !" }
+        ];
+
+        const QUIZ_LEVEL_3 = [
+            { q: "En combien de temps la Lune effectue-t-elle sa <strong>révolution autour de la Terre</strong> ?", a: "En 28 jours", options: ["En 28 jours", "En 24 heures", "En 365 jours", "En 7 jours"], explain: "La Lune met environ 28 jours pour faire un tour complet autour de la Terre." },
+            { q: "Pourquoi peut-on voir la Lune alors qu'elle ne produit pas de lumière ?", a: "Car elle est éclairée par le Soleil", options: ["Car elle est éclairée par le Soleil", "Car elle possède des lampes", "Car la Terre l'éclaire"], explain: "La Lune renvoie la lumière du Soleil qui l'éclaire ☀️ ➔ 🌙." },
+            { q: "Pourquoi voit-on toujours la <strong>même face</strong> de la Lune depuis la Terre ?", a: "Car elle met autant de temps à tourner sur elle-même qu'à tourner autour de la Terre", options: ["Car elle met autant de temps à tourner sur elle-même qu'à tourner autour de la Terre", "Car la Lune ne tourne jamais sur elle-même", "Car elle tourne autour de Mars"], explain: "Attention au piège ! Elle tourne sur elle-même en 28 jours et autour de la TERRE en 28 jours." },
+            { q: "Quand la <strong>Lune</strong> est placée entre le <strong>Soleil</strong> et la <strong>Terre</strong>, quelle phase observe-t-on ?", a: "La nouvelle Lune", options: ["La nouvelle Lune", "La pleine Lune", "Le premier croissant", "Le dernier croissant"], explain: "Quand la Lune est entre le Soleil et la Terre, sa face tournée vers nous est dans l'ombre : c'est la nouvelle Lune 🌑 !" },
+            { q: "Quand la <strong>Terre</strong> est placée entre le <strong>Soleil</strong> et la <strong>Lune</strong>, quelle phase observe-t-on ?", a: "La pleine Lune", options: ["La pleine Lune", "La nouvelle Lune", "Le dernier croissant"], explain: "Nous voyons toute la face de la Lune éclairée par le Soleil : c'est la pleine Lune 🌕 !" },
+            { q: "Quel est le bon ordre des 4 phases de la Lune de 1 à 4 ?", a: "Nouvelle Lune ➔ Premier croissant ➔ Pleine Lune ➔ Dernier croissant", options: ["Nouvelle Lune ➔ Premier croissant ➔ Pleine Lune ➔ Dernier croissant", "Pleine Lune ➔ Nouvelle Lune ➔ Premier croissant ➔ Dernier croissant", "Premier croissant ➔ Nouvelle Lune ➔ Dernier croissant ➔ Pleine Lune"], explain: "1. Nouvelle Lune 🌑 ➔ 2. Premier croissant 🌒 ➔ 3. Pleine Lune 🌕 ➔ 4. Dernier croissant 🌘." },
+            { q: "Pourquoi l'ombre d'un arbre se déplace-t-elle entre le matin, midi et le soir ?", a: "Car la Terre tourne sur elle-même", options: ["Car la Terre tourne sur elle-même", "Car le Soleil tourne autour de la Terre en 24h", "Car l'arbre bouge"], explain: "Le Soleil semble se déplacer dans le ciel, mais c'est en fait la Terre qui tourne sur elle-même !" },
+            { q: "Si la France se trouve dans la <strong>partie éclairée</strong> face au Soleil, que peut-on dire ?", a: "Il fait jour en France", options: ["Il fait jour en France", "Il fait nuit en France", "C'est l'hiver en France"], explain: "Quand la France est face au Soleil (côté éclairé), il fait jour !" }
+        ];
+
+        let currentLevelPlaying = 0;
+        let sessionData = [];
+        let currentIdx = 0;
+        let score = 0;
+        const QUESTIONS_COUNT = 7;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function backToLevels() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('levels-menu').classList.remove('hidden');
+        }
+
+        function startLevel(level) {
+            currentLevelPlaying = level;
+            currentIdx = 0;
+            score = 0;
+
+            let pool = level === 1 ? QUIZ_LEVEL_1 : (level === 2 ? QUIZ_LEVEL_2 : QUIZ_LEVEL_3);
+            sessionData = shuffleArray(pool).slice(0, QUESTIONS_COUNT);
+
+            document.getElementById('levels-menu').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+
+            const titles = {
+                1: "Niveau 1 : Planètes & Astres 🪐",
+                2: "Niveau 2 : Jour, Nuit & Saisons 🌗",
+                3: "Niveau 3 : La Lune & Grand Test 🌙"
+            };
+            document.getElementById('game-title').innerText = titles[level];
+            updateHUD();
+            renderQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+            document.getElementById('progress-bar').style.width = `${(currentIdx / QUESTIONS_COUNT) * 100}%`;
+        }
+
+        function renderQuestion() {
+            const data = sessionData[currentIdx];
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const qNum = document.createElement('div');
+            qNum.className = "text-xs font-extrabold uppercase tracking-wider text-slate-400";
+            qNum.innerText = `Question ${currentIdx + 1} sur ${QUESTIONS_COUNT}`;
+            container.appendChild(qNum);
+
+            const qTitle = document.createElement('h3');
+            qTitle.className = "text-xl sm:text-2xl font-extrabold text-white leading-relaxed";
+            qTitle.innerHTML = data.q;
+            container.appendChild(qTitle);
+
+            const optsContainer = document.createElement('div');
+            optsContainer.className = data.options.some(o => o.length > 26)
+                ? "grid grid-cols-1 gap-3 max-w-xl mx-auto pt-2"
+                : "grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto pt-2";
+
+            shuffleArray(data.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.innerText = opt;
+                btn.className = "btn-option px-5 py-4 bg-slate-800/90 hover:bg-slate-700 border-2 border-slate-600 rounded-2xl text-base sm:text-lg font-bold text-slate-100 shadow-sm";
+                btn.onclick = () => handleAnswer(opt, data.a, btn);
+                optsContainer.appendChild(btn);
+            });
+            container.appendChild(optsContainer);
+        }
+
+        function handleAnswer(selected, correct, btnNode) {
+            const buttons = document.getElementById('question-container').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const data = sessionData[currentIdx];
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-200', 'border-2', 'border-emerald-400', 'bg-rose-500/20', 'text-rose-200', 'border-rose-400');
+
+            if (selected === correct) {
+                score++;
+                btnNode.classList.replace('border-slate-600', 'border-emerald-400');
+                btnNode.classList.add('bg-emerald-500/25', 'text-emerald-200');
+                fz.classList.add('bg-emerald-500/20', 'text-emerald-200', 'border-2', 'border-emerald-400');
+                fz.innerHTML = `<div class="text-xl mb-1">✅ Bravo !</div><div class="font-medium text-sm sm:text-base">💡 ${data.explain}</div>`;
+            } else {
+                btnNode.classList.replace('border-slate-600', 'border-rose-400');
+                btnNode.classList.add('bg-rose-500/25', 'text-rose-200');
+                fz.classList.add('bg-rose-500/20', 'text-rose-200', 'border-2', 'border-rose-400');
+                fz.innerHTML = `<div class="text-xl mb-1">❌ Oups ! La bonne réponse était : « ${correct} »</div><div class="font-medium text-sm sm:text-base">💡 ${data.explain}</div>`;
+
+                buttons.forEach(b => {
+                    if (b.innerText === correct) {
+                        b.classList.replace('border-slate-600', 'border-emerald-400');
+                        b.classList.add('bg-emerald-500/15');
+                    }
+                });
+            }
+
+            currentIdx++;
+            updateHUD();
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = currentIdx < QUESTIONS_COUNT ? "Question suivante ➡️" : "Voir mon résultat 🏆";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIdx < QUESTIONS_COUNT) renderQuestion();
+            else showEndScreen();
+        }
+
+        function showEndScreen() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            const isPerfect = score === QUESTIONS_COUNT;
+            const isGood = score >= QUESTIONS_COUNT - 1;
+
+            document.getElementById('end-score').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+
+            if (isGood) {
+                const badge = document.getElementById(`badge-${currentLevelPlaying}`);
+                if (badge) badge.classList.remove('hidden');
+            }
+
+            if (isPerfect) {
+                document.getElementById('end-icon').innerText = "🚀";
+                document.getElementById('end-title').innerText = "Sans faute, astronaute !";
+                document.getElementById('end-message').innerText = "Incroyable ! Tu es fin prête pour ton évaluation sur le système solaire ! 🌟";
+                triggerConfetti();
+            } else if (isGood) {
+                document.getElementById('end-icon').innerText = "🌟";
+                document.getElementById('end-title').innerText = "Très bien joué !";
+                document.getElementById('end-message').innerText = "Presque un sans-faute ! Refais une petite partie pour tout maîtriser à 100%.";
+                triggerConfetti();
+            } else {
+                document.getElementById('end-icon').innerText = "💪";
+                document.getElementById('end-title').innerText = "Continue l'entraînement !";
+                document.getElementById('end-message').innerText = "Retourne faire un tour dans les simulateurs 3D et les fiches de révision, puis réessaie !";
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '12px';
+                conf.style.height = '12px';
+                conf.style.backgroundColor = ['#38bdf8', '#facc15', '#a855f7', '#34d399', '#f43f5e'][Math.floor(Math.random() * 5)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+        }
+
+        /* =====================================================================
+           INITIALISATION AU CHARGEMENT
+           ===================================================================== */
+        window.onload = function () {
+            try {
+                initSolar3D();
+                initDayNight3D();
+                setSeason('printemps');
+                updateMoonSim(0);
+                animate();
+            } catch (err) {
+                console.error("Erreur d'initialisation 3D :", err);
+            }
+        };
+    </script>
+</body>
+</html>
