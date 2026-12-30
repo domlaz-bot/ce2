@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résoudre un problème (P3 & P4) - CE2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 50%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pop-in { animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { from { transform: scale(0.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .btn-option {
+            transition: all 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        .num-btn {
+            transition: transform 0.08s ease, background-color 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .num-btn:active { transform: scale(0.94); }
+
+        .slot-btn {
+            transition: all 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slot-btn.active-target {
+            animation: pulseSlot 1.2s infinite;
+        }
+        @keyframes pulseSlot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
+            50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <!-- Retour au portail -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center gap-2 text-orange-800 hover:text-orange-950 font-bold bg-white/90 px-4 py-2 rounded-full shadow-sm transition-colors text-sm sm:text-base">
+                <span>🏠</span> Retour au portail
+            </a>
+        </div>
+
+        <!-- En-tête -->
+        <header class="text-center mb-8">
+            <span class="bg-orange-100 text-orange-800 px-4 py-1 rounded-full text-sm font-extrabold tracking-wide uppercase shadow-sm border border-orange-200">Méthodo 5 • Fiches P3 &amp; P4</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mt-4 mb-2 flex items-center justify-center gap-3 flex-wrap">
+                <span>🧩</span> Résoudre un problème <span>➕➖</span>
+            </h1>
+            <p class="text-orange-900 font-medium text-base sm:text-lg">Schéma en barres : trouver le tout (addition) ou trouver une partie / un reste (soustraction)</p>
+        </header>
+
+        <!-- Navigation principale -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="showTab('lecon')" id="btn-lecon" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-orange-600 text-white hover:bg-orange-700 transform hover:-translate-y-0.5">
+                📖 Mémos P3 &amp; P4 + Atelier
+            </button>
+            <button onclick="showTab('entrainement')" id="btn-entrainement" class="px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-orange-700 border-2 border-orange-200 hover:bg-orange-50 transform hover:-translate-y-0.5">
+                🎯 S'entraîner
+            </button>
+        </nav>
+
+        <!-- ==================== SECTION 1 : MÉMOS & ATELIER INTERACTIF ==================== -->
+        <div id="lecon" class="fade-in space-y-8">
+
+            <!-- Les deux mémos côte à côte (fidèles aux fiches P4 et P3) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- FICHE P4 : PROBLÈME ADDITIF -->
+                <section class="bg-white p-6 rounded-3xl shadow-md border-t-8 border-emerald-500 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-emerald-100 text-emerald-800 font-black px-3 py-1 rounded-xl text-sm">Fiche P4</span>
+                            <span class="text-2xl">➕</span>
+                        </div>
+                        <h2 class="text-2xl font-black text-emerald-950 text-center">Problème additif</h2>
+                        <div class="mt-3 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center">
+                            <div class="font-extrabold text-emerald-900 text-lg">Trouver le tout</div>
+                            <div class="text-emerald-600 font-black text-xl leading-none my-1">↓</div>
+                            <div class="font-black text-emerald-700 text-xl uppercase tracking-wide">Addition (+)</div>
+                        </div>
+                    </div>
+
+                    <!-- Matériel dizaines / unités de la fiche (24 et 13) -->
+                    <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                        <div class="text-xs font-bold text-slate-400 uppercase text-center mb-1">Avec les dizaines et unités</div>
+                        <div id="memo-p4-blocks" class="flex justify-center"></div>
+                    </div>
+
+                    <!-- Schéma en barres de la fiche (24 + 13 = ?) -->
+                    <div id="memo-p4-bar" class="px-1"></div>
+
+                    <!-- Calcul de la fiche -->
+                    <div class="text-center bg-emerald-50/70 rounded-2xl p-3 border border-emerald-200">
+                        <div class="text-2xl sm:text-3xl font-black font-mono text-slate-900">
+                            <span class="text-emerald-800">24</span> + <span class="text-teal-600">13</span> = <span class="text-emerald-700">37</span>
+                        </div>
+                        <div class="text-sm font-bold text-slate-600 mt-1">24 plus 13 égalent 37</div>
+                    </div>
+                </section>
+
+                <!-- FICHE P3 : PROBLÈME SOUSTRACTIF -->
+                <section class="bg-white p-6 rounded-3xl shadow-md border-t-8 border-rose-500 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-rose-100 text-rose-800 font-black px-3 py-1 rounded-xl text-sm">Fiche P3</span>
+                            <span class="text-2xl">➖</span>
+                        </div>
+                        <h2 class="text-2xl font-black text-rose-950 text-center">Problème soustractif</h2>
+                        <div class="mt-3 bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 text-center">
+                            <div class="font-extrabold text-rose-900 text-lg leading-tight">Trouver une partie<br>Trouver un reste</div>
+                            <div class="text-rose-500 font-black text-xl leading-none my-1">↓</div>
+                            <div class="font-black text-rose-700 text-xl uppercase tracking-wide">Soustraction (−)</div>
+                        </div>
+                    </div>
+
+                    <!-- Matériel dizaines / unités barrées de la fiche (38 - 13) -->
+                    <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                        <div class="text-xs font-bold text-slate-400 uppercase text-center mb-1">On barre ce qu'on enlève</div>
+                        <div id="memo-p3-blocks" class="flex justify-center"></div>
+                    </div>
+
+                    <!-- Schéma en barres de la fiche (38 en haut, 13 et ? en bas) -->
+                    <div id="memo-p3-bar" class="px-1"></div>
+
+                    <!-- Calcul de la fiche -->
+                    <div class="text-center bg-rose-50/70 rounded-2xl p-3 border border-rose-200">
+                        <div class="text-2xl sm:text-3xl font-black font-mono text-slate-900">
+                            <span class="text-slate-900">38</span> − <span class="text-rose-500">13</span> = <span class="text-rose-700">25</span>
+                        </div>
+                        <div class="text-sm font-bold text-slate-600 mt-1">38 moins 13 égalent 25</div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ATELIER INTERACTIF : MANIPULER LE SCHÉMA EN BARRES -->
+            <section class="bg-white p-6 md:p-8 rounded-3xl shadow-md border-t-8 border-amber-500 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-2xl font-black text-amber-950 flex items-center gap-2">
+                        <span>🧪</span> Atelier : Manipule le schéma en barres !
+                    </h2>
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Essaie tes propres nombres</span>
+                </div>
+
+                <!-- Choix du mode + ou - -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="sim-btn-add" type="button" onclick="setSimMode('add')" class="px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base bg-emerald-600 text-white shadow-sm transition-all">
+                        ➕ Trouver le tout (Addition)
+                    </button>
+                    <button id="sim-btn-sub" type="button" onclick="setSimMode('sub')" class="px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-100 text-slate-700 border-2 border-slate-200 hover:bg-rose-50 transition-all">
+                        ➖ Trouver une partie / un reste (Soustraction)
+                    </button>
+                </div>
+
+                <!-- Curseurs / entrées -->
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="sim-a" id="sim-label-a" class="block text-sm font-extrabold text-amber-950 mb-1">Partie 1 : <span id="sim-val-a" class="font-mono text-lg text-emerald-700">24</span></label>
+                        <input id="sim-a" type="range" min="10" max="55" value="24" oninput="updateAtelier()" class="w-full accent-emerald-600 cursor-pointer">
+                    </div>
+                    <div>
+                        <label for="sim-b" id="sim-label-b" class="block text-sm font-extrabold text-amber-950 mb-1">Partie 2 : <span id="sim-val-b" class="font-mono text-lg text-teal-700">13</span></label>
+                        <input id="sim-b" type="range" min="5" max="44" value="13" oninput="updateAtelier()" class="w-full accent-teal-600 cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Visualisation en direct : Schéma en barres + Dizaines/Unités -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+                    <div id="atelier-bar"></div>
+                    <div id="atelier-blocks" class="flex justify-center"></div>
+                </div>
+
+                <!-- Égalité générée -->
+                <div id="atelier-eq" class="text-center text-2xl sm:text-3xl font-black font-mono text-slate-900 bg-white border-2 border-amber-200 rounded-2xl py-3 px-4">
+                    24 + 13 = 37
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== SECTION 2 : ENTRAÎNEMENT ==================== -->
+        <div id="entrainement" class="hidden fade-in">
+
+            <!-- Menu des 3 niveaux -->
+            <div id="levels-menu" class="space-y-4 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-extrabold text-center text-slate-900 mb-5">Choisis ta mission de résolution de problèmes :</h2>
+
+                <!-- Niveau 1 -->
+                <button onclick="startLevel(1)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-emerald-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-emerald-50 p-3 rounded-2xl">🔎</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 1 : Addition ou Soustraction ?</h3>
+                                <span id="badge-1" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Observe le schéma en barres et choisis la bonne opération (+ ou −).</p>
+                        </div>
+                    </div>
+                    <div class="text-emerald-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 2 -->
+                <button onclick="startLevel(2)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-orange-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-orange-50 p-3 rounded-2xl">🧱</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 2 : Construire le schéma en barres</h3>
+                                <span id="badge-2" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">⭐ Maîtrisé</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Place les nombres et le « ? » au bon endroit dans le schéma, puis choisis + ou −.</p>
+                        </div>
+                    </div>
+                    <div class="text-orange-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+
+                <!-- Niveau 3 -->
+                <button onclick="startLevel(3)" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white rounded-3xl shadow-md border-b-4 border-indigo-500 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl bg-indigo-50 p-3 rounded-2xl">🏆</div>
+                        <div class="text-left">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-gray-800">Niveau 3 : Résoudre le problème complet</h3>
+                                <span id="badge-3" class="hidden text-xs bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full font-bold">🏆 Championne !</span>
+                            </div>
+                            <p class="text-gray-500 text-sm sm:text-base">Trouve le résultat exact (avec un schéma d'aide si tu veux !).</p>
+                        </div>
+                    </div>
+                    <div class="text-indigo-600 font-extrabold text-lg">Jouer ▶</div>
+                </button>
+            </div>
+
+            <!-- Zone de Jeu -->
+            <div id="game-area" class="hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border-2 border-orange-100 max-w-3xl mx-auto">
+
+                <!-- En-tête du jeu -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-4 border-b border-gray-100">
+                    <button onclick="backToLevels()" class="text-orange-700 hover:text-orange-900 font-bold flex items-center gap-1 bg-orange-50 px-3 py-1.5 rounded-xl">
+                        <span>⬅️</span> Retour
+                    </button>
+                    <span id="game-title" class="text-base sm:text-lg font-extrabold text-gray-800">Niveau</span>
+                    <span id="score-display" class="bg-orange-100 text-orange-800 px-4 py-1 rounded-full font-extrabold text-sm sm:text-base">Score : 0 / 6</span>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="w-full bg-gray-100 h-2.5 rounded-full mb-5 overflow-hidden">
+                    <div id="progress-bar" class="bg-orange-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Contenu de la question -->
+                <div id="question-container" class="space-y-5">
+                    <!-- Injecté par JS -->
+                </div>
+
+                <!-- Notification douce (remplace alert) -->
+                <div id="inline-notice" class="hidden mt-4 p-3 rounded-2xl bg-amber-100 border border-amber-300 text-amber-900 font-bold text-center text-sm"></div>
+
+                <!-- Zone de feedback -->
+                <div id="feedback-zone" class="hidden mt-6 p-4 sm:p-5 rounded-2xl text-center font-bold text-base sm:text-lg pop-in"></div>
+
+                <!-- Bouton Suivant -->
+                <div class="text-center mt-6">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-9 py-3.5 bg-gray-900 hover:bg-black text-white rounded-full font-extrabold text-lg shadow-lg transition-transform transform hover:scale-105">
+                        Problème suivant ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Écran de fin -->
+            <div id="end-screen" class="hidden bg-white p-8 sm:p-10 rounded-3xl shadow-xl border-2 border-orange-100 max-w-2xl mx-auto text-center space-y-6">
+                <div id="end-icon" class="text-6xl">🏆</div>
+                <h2 id="end-title" class="text-3xl font-black text-slate-900">Bravo !</h2>
+                <p id="end-score" class="text-2xl font-extrabold text-orange-700"></p>
+                <div id="end-message" class="text-lg font-medium text-gray-700 bg-orange-50 p-4 rounded-2xl"></div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <button onclick="backToLevels()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-bold transition-colors">
+                        Menu des missions
+                    </button>
+                    <button onclick="startLevel(currentLevelPlaying)" class="px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-full font-extrabold shadow-md transition-transform transform hover:scale-105">
+                        Nouvelle série 🔄
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           GÉNÉRATEURS SVG : SCHÉMA EN BARRES & MATÉRIEL DIZAINES / UNITÉS
+           ===================================================================== */
+
+        /**
+         * Dessine un schéma en barres propre et proportionnel façon Méthodo 5 (P3 / P4)
+         * @param {Object} cfg - { mode: 'add'|'sub', topLabel, leftLabel, rightLabel, leftRatio }
+         */
+        function buildBarModelSVG({ mode, topLabel, leftLabel, rightLabel, leftRatio = 0.55 }) {
+            const totalW = 280;
+            const x0 = 20;
+            const clampedRatio = Math.max(0.24, Math.min(0.76, leftRatio));
+            const leftW = Math.round(totalW * clampedRatio);
+            const rightW = totalW - leftW;
+
+            const leftColor = mode === 'add' ? '#059669' : '#fb7185';
+            const rightColor = mode === 'add' ? '#14b8a6' : '#e11d48';
+            const topIsQ = String(topLabel) === '?';
+            const leftIsQ = String(leftLabel) === '?';
+            const rightIsQ = String(rightLabel) === '?';
+
+            // Accolades élégantes en SVG
+            const braceTop = (xStart, w, y) => {
+                const mid = xStart + w / 2;
+                return `M ${xStart},${y} Q ${xStart},${y - 8} ${xStart + 10},${y - 8} L ${mid - 8},${y - 8} Q ${mid},${y - 8} ${mid},${y - 16} Q ${mid},${y - 8} ${mid + 8},${y - 8} L ${xStart + w - 10},${y - 8} Q ${xStart + w},${y - 8} ${xStart + w},${y}`;
+            };
+            const braceBottom = (xStart, w, y) => {
+                const mid = xStart + w / 2;
+                return `M ${xStart},${y} Q ${xStart},${y + 8} ${xStart + 10},${y + 8} L ${mid - 8},${y + 8} Q ${mid},${y + 8} ${mid},${y + 16} Q ${mid},${y + 8} ${mid + 8},${y + 8} L ${xStart + w - 10},${y + 8} Q ${xStart + w},${y + 8} ${xStart + w},${y}`;
+            };
+
+            // Pour l'addition (P4), on suit exactement la fiche : les 2 parties en haut, le tout (?) en bas.
+            // Pour la soustraction (P3), on suit exactement la fiche : le tout en haut, les 2 parties en bas.
+            if (mode === 'add') {
+                return `
+                    <svg viewBox="0 0 320 124" class="w-full max-w-[340px] mx-auto" aria-label="Schéma en barres additif">
+                        <!-- Accolades des 2 parties en haut -->
+                        <path d="${braceTop(x0, leftW, 44)}" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                        <text x="${x0 + leftW / 2}" y="22" text-anchor="middle" font-size="18" font-weight="900" fill="${leftIsQ ? '#ea580c' : '#065f46'}">${leftLabel}</text>
+
+                        <path d="${braceTop(x0 + leftW, rightW, 44)}" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                        <text x="${x0 + leftW + rightW / 2}" y="22" text-anchor="middle" font-size="18" font-weight="900" fill="${rightIsQ ? '#ea580c' : '#0f766e'}">${rightLabel}</text>
+
+                        <!-- Barres -->
+                        <rect x="${x0}" y="48" width="${leftW}" height="30" rx="4" fill="${leftColor}" stroke="#1e293b" stroke-width="2"/>
+                        <rect x="${x0 + leftW}" y="48" width="${rightW}" height="30" rx="4" fill="${rightColor}" stroke="#1e293b" stroke-width="2"/>
+
+                        <!-- Accolade du TOUT en bas -->
+                        <path d="${braceBottom(x0, totalW, 82)}" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                        <text x="${x0 + totalW / 2}" y="116" text-anchor="middle" font-size="20" font-weight="900" fill="${topIsQ ? '#ea580c' : '#0f172a'}">${topLabel}</text>
+                    </svg>
+                `;
+            } else {
+                return `
+                    <svg viewBox="0 0 320 124" class="w-full max-w-[340px] mx-auto" aria-label="Schéma en barres soustractif">
+                        <!-- Accolade du TOUT en haut -->
+                        <path d="${braceTop(x0, totalW, 44)}" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                        <text x="${x0 + totalW / 2}" y="22" text-anchor="middle" font-size="19" font-weight="900" fill="${topIsQ ? '#ea580c' : '#0f172a'}">${topLabel}</text>
+
+                        <!-- Barres -->
+                        <rect x="${x0}" y="48" width="${leftW}" height="30" rx="4" fill="${leftColor}" stroke="#1e293b" stroke-width="2"/>
+                        <rect x="${x0 + leftW}" y="48" width="${rightW}" height="30" rx="4" fill="${rightColor}" stroke="#1e293b" stroke-width="2"/>
+
+                        <!-- Accolades des 2 parties en bas -->
+                        <path d="${braceBottom(x0, leftW, 82)}" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                        <text x="${x0 + leftW / 2}" y="116" text-anchor="middle" font-size="18" font-weight="900" fill="${leftIsQ ? '#ea580c' : '#be123c'}">${leftLabel}</text>
+
+                        <path d="${braceBottom(x0 + leftW, rightW, 82)}" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                        <text x="${x0 + leftW + rightW / 2}" y="116" text-anchor="middle" font-size="18" font-weight="900" fill="${rightIsQ ? '#ea580c' : '#881337'}">${rightLabel}</text>
+                    </svg>
+                `;
+            }
+        }
+
+        /**
+         * Dessine des barres de dizaines et cubes d'unités (style fiche P4 / P3)
+         */
+        function buildBase10SVG(mode, a, b) {
+            if (mode === 'add') {
+                const t1 = Math.floor(a / 10), u1 = a % 10;
+                const t2 = Math.floor(b / 10), u2 = b % 10;
+
+                const drawGroup = (xStart, tens, units, fillTen, fillUnit) => {
+                    let s = '';
+                    for (let i = 0; i < tens; i++) {
+                        s += `<rect x="${xStart + i * 13}" y="12" width="9" height="58" rx="2" fill="${fillTen}" stroke="#1e293b" stroke-width="1.3"/>`;
+                    }
+                    const ux = xStart + tens * 13 + 6;
+                    for (let i = 0; i < units; i++) {
+                        const col = i % 3;
+                        const row = Math.floor(i / 3);
+                        s += `<rect x="${ux + col * 12}" y="${22 + row * 12}" width="9" height="9" rx="1.5" fill="${fillUnit}" stroke="#1e293b" stroke-width="1.2"/>`;
+                    }
+                    return s;
+                };
+
+                const w1 = t1 * 13 + (u1 > 0 ? Math.min(u1, 3) * 12 + 8 : 0);
+                const w2 = t2 * 13 + (u2 > 0 ? Math.min(u2, 3) * 12 + 8 : 0);
+                const gap = 36;
+                const totalW = Math.max(220, w1 + w2 + gap + 24);
+                const startX = Math.round((totalW - (w1 + w2 + gap)) / 2);
+
+                return `
+                    <svg viewBox="0 0 ${totalW} 84" class="w-full max-w-[300px] h-20" aria-label="Matériel de numération additif">
+                        ${drawGroup(startX, t1, u1, '#059669', '#34d399')}
+                        <text x="${startX + w1 + gap / 2}" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#ea580c">+</text>
+                        ${drawGroup(startX + w1 + gap, t2, u2, '#0d9488', '#5eead4')}
+                    </svg>
+                `;
+            } else {
+                // Soustraction : on dessine le tout (a) et on barre b (si possible sans retenue, sinon on barre les dizaines et unités visuellement)
+                const tTot = Math.floor(a / 10), uTot = a % 10;
+                const tRem = Math.floor(b / 10), uRem = b % 10;
+                const simpleCross = (tRem <= tTot && uRem <= uTot);
+
+                let s = '';
+                const startX = 16;
+                for (let i = 0; i < tTot; i++) {
+                    const x = startX + i * 14;
+                    const crossed = simpleCross && i >= (tTot - tRem);
+                    s += `<rect x="${x}" y="12" width="10" height="58" rx="2" fill="${crossed ? '#fda4af' : '#e11d48'}" stroke="#1e293b" stroke-width="1.3"/>`;
+                    if (crossed) {
+                        s += `<line x1="${x - 2}" y1="72" x2="${x + 12}" y2="10" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>`;
+                    }
+                }
+                const ux = startX + tTot * 14 + 14;
+                for (let i = 0; i < uTot; i++) {
+                    const col = i % 3;
+                    const row = Math.floor(i / 3);
+                    const x = ux + col * 13;
+                    const y = 22 + row * 13;
+                    const crossed = simpleCross && i >= (uTot - uRem);
+                    s += `<rect x="${x}" y="${y}" width="9" height="9" rx="1.5" fill="${crossed ? '#fecdd3' : '#fb7185'}" stroke="#1e293b" stroke-width="1.2"/>`;
+                    if (crossed) {
+                        s += `<line x1="${x - 2}" y1="${y + 11}" x2="${x + 11}" y2="${y - 2}" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>`;
+                    }
+                }
+                const totalW = Math.max(210, ux + 55);
+                const note = simpleCross ? '' : `<text x="${totalW / 2}" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">On enlève ${b} sur ${a}</text>`;
+
+                return `
+                    <svg viewBox="0 0 ${totalW} 88" class="w-full max-w-[300px] h-20" aria-label="Matériel de numération soustractif">
+                        ${s}
+                        ${note}
+                    </svg>
+                `;
+            }
+        }
+
+        /* =====================================================================
+           ATELIER INTERACTIF (ONGLET MÉMO)
+           ===================================================================== */
+        let simMode = 'add';
+
+        function initMemos() {
+            // Fiche P4 : 24 + 13 = 37
+            document.getElementById('memo-p4-blocks').innerHTML = buildBase10SVG('add', 24, 13);
+            document.getElementById('memo-p4-bar').innerHTML = buildBarModelSVG({
+                mode: 'add',
+                topLabel: '?',
+                leftLabel: '24',
+                rightLabel: '13',
+                leftRatio: 24 / 37
+            });
+
+            // Fiche P3 : 38 - 13 = 25
+            document.getElementById('memo-p3-blocks').innerHTML = buildBase10SVG('sub', 38, 13);
+            document.getElementById('memo-p3-bar').innerHTML = buildBarModelSVG({
+                mode: 'sub',
+                topLabel: '38',
+                leftLabel: '13',
+                rightLabel: '?',
+                leftRatio: 13 / 38
+            });
+
+            updateAtelier();
+        }
+
+        function setSimMode(mode) {
+            simMode = mode;
+            const btnAdd = document.getElementById('sim-btn-add');
+            const btnSub = document.getElementById('sim-btn-sub');
+            const sliderA = document.getElementById('sim-a');
+            const sliderB = document.getElementById('sim-b');
+
+            if (mode === 'add') {
+                btnAdd.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base bg-emerald-600 text-white shadow-sm transition-all";
+                btnSub.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-100 text-slate-700 border-2 border-slate-200 hover:bg-rose-50 transition-all";
+                sliderA.min = 10; sliderA.max = 55; sliderA.value = 24;
+                sliderB.min = 5; sliderB.max = 44; sliderB.value = 13;
+            } else {
+                btnSub.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base bg-rose-600 text-white shadow-sm transition-all";
+                btnAdd.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base bg-slate-100 text-slate-700 border-2 border-slate-200 hover:bg-emerald-50 transition-all";
+                sliderA.min = 20; sliderA.max = 79; sliderA.value = 38;
+                sliderB.min = 5; sliderB.max = 35; sliderB.value = 13;
+            }
+            updateAtelier();
+        }
+
+        function updateAtelier() {
+            const sliderA = document.getElementById('sim-a');
+            const sliderB = document.getElementById('sim-b');
+            let a = parseInt(sliderA.value, 10);
+            let b = parseInt(sliderB.value, 10);
+
+            if (simMode === 'sub' && b >= a) {
+                b = Math.max(5, a - 5);
+                sliderB.value = b;
+            }
+
+            if (simMode === 'add') {
+                const res = a + b;
+                document.getElementById('sim-label-a').innerHTML = `Partie 1 : <span class="font-mono text-lg text-emerald-700">${a}</span>`;
+                document.getElementById('sim-label-b').innerHTML = `Partie 2 : <span class="font-mono text-lg text-teal-700">${b}</span>`;
+                document.getElementById('atelier-bar').innerHTML = buildBarModelSVG({
+                    mode: 'add',
+                    topLabel: '?',
+                    leftLabel: a,
+                    rightLabel: b,
+                    leftRatio: a / res
+                });
+                document.getElementById('atelier-blocks').innerHTML = buildBase10SVG('add', a, b);
+                document.getElementById('atelier-eq').innerHTML = `
+                    <span class="text-emerald-700">${a}</span> + <span class="text-teal-600">${b}</span> = <span class="text-orange-600">${res}</span>
+                    <div class="text-xs sm:text-sm font-sans font-bold text-slate-500 mt-1">On connaît les deux parties ➔ on fait une addition pour trouver le tout !</div>
+                `;
+            } else {
+                const res = a - b;
+                document.getElementById('sim-label-a').innerHTML = `Le tout : <span class="font-mono text-lg text-slate-900">${a}</span>`;
+                document.getElementById('sim-label-b').innerHTML = `La partie connue (ou enlevée) : <span class="font-mono text-lg text-rose-600">${b}</span>`;
+                document.getElementById('atelier-bar').innerHTML = buildBarModelSVG({
+                    mode: 'sub',
+                    topLabel: a,
+                    leftLabel: b,
+                    rightLabel: '?',
+                    leftRatio: b / a
+                });
+                document.getElementById('atelier-blocks').innerHTML = buildBase10SVG('sub', a, b);
+                document.getElementById('atelier-eq').innerHTML = `
+                    <span class="text-slate-900">${a}</span> − <span class="text-rose-500">${b}</span> = <span class="text-orange-600">${res}</span>
+                    <div class="text-xs sm:text-sm font-sans font-bold text-slate-500 mt-1">On connaît le tout et une partie ➔ on fait une soustraction pour trouver le reste !</div>
+                `;
+            }
+        }
+
+        /* =====================================================================
+           BANQUE DE PROBLÈMES CE2 (ADDITIFS & SOUSTRACTIFS)
+           Tous les calculs sont vérifiés et adaptés au CE2.
+           ===================================================================== */
+        const PROBLEMS_BANK = [
+            // --- PROBLÈMES ADDITIFS (Trouver le tout) ---
+            {
+                id: 1,
+                type: 'add',
+                emoji: '🔮',
+                text: "Léo a <strong>24</strong> billes dans sa trousse et <strong>13</strong> billes dans sa poche. Combien de billes a-t-il en tout ?",
+                num1: 24, num2: 13, total: 37, answer: 37,
+                unit: "billes",
+                goal: "On cherche le tout (toutes les billes réunies).",
+                explain: "On réunit les 24 billes et les 13 billes : <strong>24 + 13 = 37 billes</strong>."
+            },
+            {
+                id: 2,
+                type: 'add',
+                emoji: '📚',
+                text: "Dans la bibliothèque de la classe, il y a <strong>32</strong> albums et <strong>25</strong> bandes dessinées. Combien y a-t-il de livres au total ?",
+                num1: 32, num2: 25, total: 57, answer: 57,
+                unit: "livres",
+                goal: "On cherche le tout (albums + bandes dessinées).",
+                explain: "Pour trouver le total de livres, on additionne : <strong>32 + 25 = 57 livres</strong>."
+            },
+            {
+                id: 3,
+                type: 'add',
+                emoji: '🌸',
+                text: "Dans un bouquet, il y a <strong>18</strong> tulipes rouges et <strong>21</strong> tulipes jaunes. Combien y a-t-il de tulipes dans ce bouquet ?",
+                num1: 18, num2: 21, total: 39, answer: 39,
+                unit: "tulipes",
+                goal: "On cherche le tout (toutes les tulipes du bouquet).",
+                explain: "On additionne les deux parties : <strong>18 + 21 = 39 tulipes</strong>."
+            },
+            {
+                id: 4,
+                type: 'add',
+                emoji: '🚌',
+                text: "Pour la sortie au musée, <strong>26</strong> élèves de CE2 et <strong>23</strong> élèves de CM1 montent dans le car. Combien d'élèves partent en sortie ?",
+                num1: 26, num2: 23, total: 49, answer: 49,
+                unit: "élèves",
+                goal: "On cherche le tout (tous les élèves du car).",
+                explain: "On rassemble les deux classes : <strong>26 + 23 = 49 élèves</strong>."
+            },
+            {
+                id: 5,
+                type: 'add',
+                emoji: '🍰',
+                text: "Ce matin, le boulanger a vendu <strong>42</strong> croissants. L'après-midi, il en vend encore <strong>16</strong>. Combien de croissants a-t-il vendus dans la journée ?",
+                num1: 42, num2: 16, total: 58, answer: 58,
+                unit: "croissants",
+                goal: "On cherche le tout (matin + après-midi).",
+                explain: "On additionne les ventes du matin et de l'après-midi : <strong>42 + 16 = 58 croissants</strong>."
+            },
+            {
+                id: 6,
+                type: 'add',
+                emoji: '⚽',
+                text: "Emma avait <strong>35</strong> images de sport. Pour son anniversaire, on lui en offre <strong>24</strong> de plus. Combien d'images a-t-elle maintenant ?",
+                num1: 35, num2: 24, total: 59, answer: 59,
+                unit: "images",
+                goal: "On cherche le tout (ses anciennes images + les nouvelles).",
+                explain: "On ajoute les nouvelles images : <strong>35 + 24 = 59 images</strong>."
+            },
+            {
+                id: 7,
+                type: 'add',
+                emoji: '🪙',
+                text: "Dans sa tirelire, Tom a <strong>45</strong> euros. Sa grand-mère lui donne <strong>30</strong> euros. Combien d'euros Tom a-t-il maintenant ?",
+                num1: 45, num2: 30, total: 75, answer: 75,
+                unit: "euros",
+                goal: "On cherche le tout (l'argent d'avant + l'argent donné).",
+                explain: "On additionne les deux sommes : <strong>45 + 30 = 75 euros</strong>."
+            },
+            {
+                id: 8,
+                type: 'add',
+                emoji: '🍎',
+                text: "Dans un panier, il y a <strong>27</strong> pommes vertes et <strong>12</strong> pommes rouges. Combien de pommes y a-t-il en tout ?",
+                num1: 27, num2: 12, total: 39, answer: 39,
+                unit: "pommes",
+                goal: "On cherche le tout (pommes vertes + pommes rouges).",
+                explain: "On réunit les deux sortes de pommes : <strong>27 + 12 = 39 pommes</strong>."
+            },
+
+            // --- PROBLÈMES SOUSTRACTIFS (Trouver une partie / un reste) ---
+            {
+                id: 9,
+                type: 'sub',
+                emoji: '🍬',
+                text: "Inès a un paquet de <strong>38</strong> bonbons. Elle en distribue <strong>13</strong> à ses amis. Combien de bonbons lui reste-t-il ?",
+                num1: 38, num2: 13, total: 38, answer: 25,
+                unit: "bonbons",
+                goal: "On connaît le tout (38) et ce qu'elle donne (13) : on cherche le reste.",
+                explain: "On enlève les bonbons distribués au total : <strong>38 − 13 = 25 bonbons</strong>."
+            },
+            {
+                id: 10,
+                type: 'sub',
+                emoji: '🎨',
+                text: "Dans une boîte de <strong>48</strong> feutres, <strong>15</strong> feutres ne fonctionnent plus. Combien de feutres fonctionnent encore ?",
+                num1: 48, num2: 15, total: 48, answer: 33,
+                unit: "feutres",
+                goal: "On connaît le tout (48) et une partie (15) : on cherche l'autre partie.",
+                explain: "On soustrait les feutres abîmés du total : <strong>48 − 15 = 33 feutres</strong>."
+            },
+            {
+                id: 11,
+                type: 'sub',
+                emoji: '📖',
+                text: "Un roman compte <strong>67</strong> pages. Mia a déjà lu <strong>24</strong> pages. Combien de pages lui reste-t-il à lire ?",
+                num1: 67, num2: 24, total: 67, answer: 43,
+                unit: "pages",
+                goal: "On connaît le tout (67 pages) et la partie déjà lue (24) : on cherche le reste.",
+                explain: "On enlève les pages déjà lues : <strong>67 − 24 = 43 pages</strong>."
+            },
+            {
+                id: 12,
+                type: 'sub',
+                emoji: '🐦',
+                text: "Sur un grand arbre, il y a <strong>56</strong> oiseaux. Soudain, <strong>22</strong> oiseaux s'envolent. Combien d'oiseaux reste-t-il dans l'arbre ?",
+                num1: 56, num2: 22, total: 56, answer: 34,
+                unit: "oiseaux",
+                goal: "On connaît le tout (56) et ceux qui partent (22) : on cherche le reste.",
+                explain: "On soustrait les oiseaux envolés : <strong>56 − 22 = 34 oiseaux</strong>."
+            },
+            {
+                id: 13,
+                type: 'sub',
+                emoji: '🧒',
+                text: "Dans un club de sport, il y a <strong>59</strong> enfants inscrits en tout. <strong>31</strong> sont des filles. Combien y a-t-il de garçons ?",
+                num1: 59, num2: 31, total: 59, answer: 28,
+                unit: "garçons",
+                goal: "On connaît le tout (59 enfants) et une partie (31 filles) : on cherche l'autre partie.",
+                explain: "Pour trouver l'autre partie, on fait une soustraction : <strong>59 − 31 = 28 garçons</strong>."
+            },
+            {
+                id: 14,
+                type: 'sub',
+                emoji: '💶',
+                text: "Lucas part au magasin avec <strong>45</strong> euros. Il achète un jeu à <strong>21</strong> euros. Combien d'euros lui reste-t-il ?",
+                num1: 45, num2: 21, total: 45, answer: 24,
+                unit: "euros",
+                goal: "On connaît le tout (45 €) et ce qu'il dépense (21 €) : on cherche le reste.",
+                explain: "On enlève le prix du jeu : <strong>45 − 21 = 24 euros</strong>."
+            },
+            {
+                id: 15,
+                type: 'sub',
+                emoji: '🚗',
+                text: "Un parking contient <strong>78</strong> places en tout. <strong>45</strong> voitures sont déjà garées. Combien de places restent libres ?",
+                num1: 78, num2: 45, total: 78, answer: 33,
+                unit: "places",
+                goal: "On connaît le tout (78 places) et une partie (45 occupées) : on cherche le reste.",
+                explain: "On soustrait les places occupées : <strong>78 − 45 = 33 places</strong>."
+            },
+            {
+                id: 16,
+                type: 'sub',
+                emoji: '🍪',
+                text: "Maman a préparé <strong>36</strong> biscuits. Les enfants en mangent <strong>14</strong> au goûter. Combien de biscuits reste-t-il ?",
+                num1: 36, num2: 14, total: 36, answer: 22,
+                unit: "biscuits",
+                goal: "On connaît le tout (36) et la partie mangée (14) : on cherche le reste.",
+                explain: "On retire les biscuits mangés : <strong>36 − 14 = 22 biscuits</strong>."
+            }
+        ];
+
+        /* =====================================================================
+           ÉTAT DU JEU & NAVIGATION
+           ===================================================================== */
+        let currentLevelPlaying = 0;
+        let sessionProblems = [];
+        let currentIdx = 0;
+        let score = 0;
+        const QUESTIONS_COUNT = 6;
+        let isWaitingNext = false;
+
+        // État spécifique Niveau 2 (construction du schéma)
+        let n2Slots = { top: null, left: null, right: null };
+        let n2SelectedTile = null;
+        let n2SelectedOp = null;
+
+        // État spécifique Niveau 3 (pavé numérique)
+        let n3Input = "";
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function showTab(tabId) {
+            document.getElementById('lecon').classList.add('hidden');
+            document.getElementById('entrainement').classList.add('hidden');
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.getElementById('btn-lecon').className = tabId === 'lecon'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-orange-600 text-white hover:bg-orange-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-orange-700 border-2 border-orange-200 hover:bg-orange-50 transform hover:-translate-y-0.5";
+
+            document.getElementById('btn-entrainement').className = tabId === 'entrainement'
+                ? "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-orange-600 text-white hover:bg-orange-700 transform hover:-translate-y-0.5"
+                : "px-7 py-3 rounded-full font-extrabold transition-all shadow-md bg-white text-orange-700 border-2 border-orange-200 hover:bg-orange-50 transform hover:-translate-y-0.5";
+
+            if (tabId === 'entrainement') backToLevels();
+        }
+
+        function backToLevels() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('levels-menu').classList.remove('hidden');
+        }
+
+        function showNotice(msg) {
+            const el = document.getElementById('inline-notice');
+            el.innerText = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        /* =====================================================================
+           LANCEMENT D'UN NIVEAU (3 additifs + 3 soustractifs équilibrés)
+           ===================================================================== */
+        function startLevel(level) {
+            currentLevelPlaying = level;
+            currentIdx = 0;
+            score = 0;
+            isWaitingNext = false;
+
+            const addPool = shuffleArray(PROBLEMS_BANK.filter(p => p.type === 'add')).slice(0, 3);
+            const subPool = shuffleArray(PROBLEMS_BANK.filter(p => p.type === 'sub')).slice(0, 3);
+            sessionProblems = shuffleArray([...addPool, ...subPool]);
+
+            document.getElementById('levels-menu').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+
+            const titles = {
+                1: "Niveau 1 : Addition ou Soustraction ? 🔎",
+                2: "Niveau 2 : Construire le schéma 🧱",
+                3: "Niveau 3 : Résoudre le problème 🏆"
+            };
+            document.getElementById('game-title').innerText = titles[level];
+            updateHUD();
+            renderQuestion();
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+            document.getElementById('progress-bar').style.width = `${(currentIdx / QUESTIONS_COUNT) * 100}%`;
+        }
+
+        function renderQuestion() {
+            const prob = sessionProblems[currentIdx];
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            document.getElementById('feedback-zone').classList.add('hidden');
+            document.getElementById('inline-notice').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            isWaitingNext = false;
+
+            // Carte de l'énoncé
+            const headerHtml = `
+                <div class="text-center text-xs font-extrabold uppercase tracking-wider text-gray-400">
+                    Problème ${currentIdx + 1} sur ${QUESTIONS_COUNT}
+                </div>
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 sm:gap-4 text-left">
+                    <span class="text-3xl sm:text-4xl flex-none">${prob.emoji}</span>
+                    <p class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed">${prob.text}</p>
+                </div>
+            `;
+            container.innerHTML = headerHtml;
+
+            if (currentLevelPlaying === 1) {
+                renderLevel1(prob, container);
+            } else if (currentLevelPlaying === 2) {
+                renderLevel2(prob, container);
+            } else {
+                renderLevel3(prob, container);
+            }
+        }
+
+        /* =====================================================================
+           NIVEAU 1 : LIRE LE SCHÉMA EN BARRES & CHOISIR + OU -
+           ===================================================================== */
+        function renderLevel1(prob, container) {
+            const barSvg = prob.type === 'add'
+                ? buildBarModelSVG({ mode: 'add', topLabel: '?', leftLabel: prob.num1, rightLabel: prob.num2, leftRatio: prob.num1 / prob.total })
+                : buildBarModelSVG({ mode: 'sub', topLabel: prob.num1, leftLabel: prob.num2, rightLabel: '?', leftRatio: prob.num2 / prob.num1 });
+
+            const body = document.createElement('div');
+            body.className = "space-y-5 text-center";
+            body.innerHTML = `
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Observe le schéma en barres :</div>
+                    ${barSvg}
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">Quelle opération permet de résoudre ce problème ?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                    <button type="button" onclick="checkLevel1('add', this)" class="btn-option p-5 bg-white border-2 border-emerald-300 hover:bg-emerald-50 rounded-2xl shadow-sm flex flex-col items-center gap-1">
+                        <span class="text-3xl font-black text-emerald-600">➕ Addition</span>
+                        <span class="text-sm font-bold text-emerald-800">Je cherche le tout</span>
+                        <span class="font-mono text-lg font-black text-slate-700 bg-emerald-50 px-3 py-0.5 rounded-lg mt-1">${prob.num1} + ${prob.num2}</span>
+                    </button>
+                    <button type="button" onclick="checkLevel1('sub', this)" class="btn-option p-5 bg-white border-2 border-rose-300 hover:bg-rose-50 rounded-2xl shadow-sm flex flex-col items-center gap-1">
+                        <span class="text-3xl font-black text-rose-600">➖ Soustraction</span>
+                        <span class="text-sm font-bold text-rose-800">Je cherche une partie / un reste</span>
+                        <span class="font-mono text-lg font-black text-slate-700 bg-rose-50 px-3 py-0.5 rounded-lg mt-1">${prob.num1} − ${prob.num2}</span>
+                    </button>
+                </div>
+            `;
+            container.appendChild(body);
+        }
+
+        function checkLevel1(choice, btnNode) {
+            if (isWaitingNext) return;
+            isWaitingNext = true;
+
+            const prob = sessionProblems[currentIdx];
+            const buttons = document.getElementById('question-container').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = (choice === prob.type);
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+            if (isCorrect) {
+                score++;
+                btnNode.classList.add('ring-4', 'ring-emerald-300', 'bg-emerald-100');
+                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                fz.innerHTML = `<div class="text-xl mb-1">✅ Bravo !</div><div class="font-medium text-sm sm:text-base">${prob.goal}<br>💡 ${prob.explain}</div>`;
+            } else {
+                btnNode.classList.add('ring-4', 'ring-rose-300', 'bg-rose-100');
+                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                const goodLabel = prob.type === 'add' ? 'une addition (+)' : 'une soustraction (−)';
+                fz.innerHTML = `<div class="text-xl mb-1">❌ Oups ! Il fallait choisir ${goodLabel}.</div><div class="font-medium text-sm sm:text-base">${prob.goal}<br>💡 ${prob.explain}</div>`;
+            }
+
+            currentIdx++;
+            updateHUD();
+            showNextButton();
+        }
+
+        /* =====================================================================
+           NIVEAU 2 : CONSTRUIRE LE SCHÉMA EN BARRES + CHOISIR + OU -
+           ===================================================================== */
+        function renderLevel2(prob, container) {
+            n2Slots = { top: null, left: null, right: null };
+            n2SelectedTile = null;
+            n2SelectedOp = null;
+
+            const tiles = shuffleArray([String(prob.num1), String(prob.num2), '?']);
+
+            const body = document.createElement('div');
+            body.className = "space-y-5 text-center";
+            body.innerHTML = `
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <p class="text-sm sm:text-base font-extrabold text-slate-700">
+                        1️⃣ Touche une étiquette, puis touche sa place dans le schéma en barres :
+                    </p>
+
+                    <!-- Banque d'étiquettes -->
+                    <div id="n2-tiles-bank" class="flex justify-center gap-3 flex-wrap">
+                        ${tiles.map(t => `
+                            <button type="button" data-tile="${t}" onclick="selectN2Tile('${t}')" class="n2-tile px-5 py-2.5 rounded-2xl bg-white border-2 border-orange-300 hover:bg-orange-50 font-mono font-black text-2xl text-slate-900 shadow-sm transition-all">
+                                ${t}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Schéma en barres interactif (Haut = Le Tout, Bas = Partie 1 + Partie 2) -->
+                    <div class="max-w-md mx-auto pt-2 space-y-2">
+                        <!-- Slot Haut : LE TOUT -->
+                        <div class="flex flex-col items-center">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Le tout (le total)</span>
+                            <button type="button" id="slot-top" onclick="clickN2Slot('top')" class="slot-btn w-full py-3 rounded-2xl border-2 border-dashed border-slate-400 bg-white font-mono font-black text-2xl text-slate-400 hover:border-orange-500">
+                                Cliquer ici
+                            </button>
+                        </div>
+
+                        <!-- Barre visuelle -->
+                        <div class="grid grid-cols-12 h-6 rounded-lg overflow-hidden border-2 border-slate-700">
+                            <div class="col-span-6 bg-orange-400 border-r-2 border-slate-700"></div>
+                            <div class="col-span-6 bg-amber-300"></div>
+                        </div>
+
+                        <!-- Slots Bas : PARTIE 1 et PARTIE 2 -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="flex flex-col items-center">
+                                <button type="button" id="slot-left" onclick="clickN2Slot('left')" class="slot-btn w-full py-3 rounded-2xl border-2 border-dashed border-slate-400 bg-white font-mono font-black text-2xl text-slate-400 hover:border-orange-500">
+                                    Cliquer ici
+                                </button>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mt-1">Partie 1</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <button type="button" id="slot-right" onclick="clickN2Slot('right')" class="slot-btn w-full py-3 rounded-2xl border-2 border-dashed border-slate-400 bg-white font-mono font-black text-2xl text-slate-400 hover:border-orange-500">
+                                    Cliquer ici
+                                </button>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mt-1">Partie 2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 2 : Choisir l'opération -->
+                <div class="space-y-2.5">
+                    <p class="text-sm sm:text-base font-extrabold text-slate-700">2️⃣ Choisis ensuite l'opération :</p>
+                    <div class="flex justify-center gap-4">
+                        <button type="button" id="n2-op-add" onclick="selectN2Op('add')" class="px-6 py-3 rounded-2xl bg-white border-2 border-emerald-300 font-extrabold text-lg text-emerald-800 hover:bg-emerald-50 transition-all">
+                            ➕ Addition
+                        </button>
+                        <button type="button" id="n2-op-sub" onclick="selectN2Op('sub')" class="px-6 py-3 rounded-2xl bg-white border-2 border-rose-300 font-extrabold text-lg text-rose-800 hover:bg-rose-50 transition-all">
+                            ➖ Soustraction
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" id="n2-validate-btn" onclick="validateLevel2()" class="px-8 py-3.5 bg-orange-600 hover:bg-orange-700 text-white rounded-full font-extrabold text-lg shadow-md transition-transform hover:scale-105">
+                    Valider mon schéma ✔️
+                </button>
+            `;
+            container.appendChild(body);
+            refreshN2UI();
+        }
+
+        function selectN2Tile(val) {
+            if (isWaitingNext) return;
+            n2SelectedTile = (n2SelectedTile === val) ? null : val;
+            refreshN2UI();
+        }
+
+        function clickN2Slot(slotKey) {
+            if (isWaitingNext) return;
+
+            if (n2SelectedTile !== null) {
+                // Si cette étiquette était déjà dans un autre slot, on l'enlève d'abord
+                Object.keys(n2Slots).forEach(k => {
+                    if (n2Slots[k] === n2SelectedTile) n2Slots[k] = null;
+                });
+                n2Slots[slotKey] = n2SelectedTile;
+                n2SelectedTile = null;
+            } else if (n2Slots[slotKey] !== null) {
+                // Clic sur une case déjà remplie sans étiquette sélectionnée -> on la vide
+                n2Slots[slotKey] = null;
+            }
+            refreshN2UI();
+        }
+
+        function selectN2Op(op) {
+            if (isWaitingNext) return;
+            n2SelectedOp = op;
+            const bAdd = document.getElementById('n2-op-add');
+            const bSub = document.getElementById('n2-op-sub');
+            bAdd.className = op === 'add'
+                ? "px-6 py-3 rounded-2xl bg-emerald-600 border-2 border-emerald-700 font-extrabold text-lg text-white shadow-md scale-105 transition-all"
+                : "px-6 py-3 rounded-2xl bg-white border-2 border-emerald-300 font-extrabold text-lg text-emerald-800 hover:bg-emerald-50 transition-all";
+            bSub.className = op === 'sub'
+                ? "px-6 py-3 rounded-2xl bg-rose-600 border-2 border-rose-700 font-extrabold text-lg text-white shadow-md scale-105 transition-all"
+                : "px-6 py-3 rounded-2xl bg-white border-2 border-rose-300 font-extrabold text-lg text-rose-800 hover:bg-rose-50 transition-all";
+        }
+
+        function refreshN2UI() {
+            const placed = new Set(Object.values(n2Slots).filter(Boolean));
+            document.querySelectorAll('.n2-tile').forEach(btn => {
+                const val = btn.dataset.tile;
+                if (placed.has(val)) {
+                    btn.className = "n2-tile px-5 py-2.5 rounded-2xl bg-slate-100 border-2 border-slate-200 font-mono font-black text-2xl text-slate-300 cursor-pointer";
+                } else if (n2SelectedTile === val) {
+                    btn.className = "n2-tile px-5 py-2.5 rounded-2xl bg-orange-500 border-2 border-orange-600 font-mono font-black text-2xl text-white shadow-md scale-105 transition-all";
+                } else {
+                    btn.className = "n2-tile px-5 py-2.5 rounded-2xl bg-white border-2 border-orange-300 hover:bg-orange-50 font-mono font-black text-2xl text-slate-900 shadow-sm transition-all";
+                }
+            });
+
+            ['top', 'left', 'right'].forEach(k => {
+                const el = document.getElementById(`slot-${k}`);
+                if (!el) return;
+                const v = n2Slots[k];
+                if (v !== null) {
+                    const isQ = v === '?';
+                    el.innerText = v;
+                    el.className = `slot-btn w-full py-3 rounded-2xl border-2 font-mono font-black text-2xl shadow-sm ${isQ ? 'bg-orange-100 border-orange-500 text-orange-700' : 'bg-sky-50 border-sky-400 text-slate-900'}`;
+                } else {
+                    el.innerText = n2SelectedTile ? "Poser ici 👇" : "Cliquer ici";
+                    el.className = `slot-btn w-full py-3 rounded-2xl border-2 border-dashed font-bold text-base sm:text-lg ${n2SelectedTile ? 'border-orange-500 bg-orange-50 text-orange-700 active-target' : 'border-slate-400 bg-white text-slate-400'}`;
+                }
+            });
+        }
+
+        function validateLevel2() {
+            if (isWaitingNext) return;
+            if (!n2Slots.top || !n2Slots.left || !n2Slots.right) {
+                showNotice("Place d'abord les 3 étiquettes dans le schéma en barres !");
+                return;
+            }
+            if (!n2SelectedOp) {
+                showNotice("Choisis aussi si c'est une Addition (+) ou une Soustraction (−) !");
+                return;
+            }
+
+            isWaitingNext = true;
+            document.getElementById('n2-validate-btn').classList.add('hidden');
+            const prob = sessionProblems[currentIdx];
+
+            // Validation souple sur l'ordre gauche/droite des 2 parties en bas
+            let schemaCorrect = false;
+            if (prob.type === 'add') {
+                // Pour une addition : '?' doit être en haut (Le tout), et num1/num2 en bas
+                schemaCorrect = (n2Slots.top === '?') &&
+                    ((n2Slots.left === String(prob.num1) && n2Slots.right === String(prob.num2)) ||
+                     (n2Slots.left === String(prob.num2) && n2Slots.right === String(prob.num1)));
+            } else {
+                // Pour une soustraction : total (num1) doit être en haut, et num2/'?' en bas
+                schemaCorrect = (n2Slots.top === String(prob.num1)) &&
+                    ((n2Slots.left === String(prob.num2) && n2Slots.right === '?') ||
+                     (n2Slots.left === '?' && n2Slots.right === String(prob.num2)));
+            }
+
+            const opCorrect = (n2SelectedOp === prob.type);
+            const allGood = schemaCorrect && opCorrect;
+
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+            const correctBar = prob.type === 'add'
+                ? buildBarModelSVG({ mode: 'add', topLabel: '?', leftLabel: prob.num1, rightLabel: prob.num2, leftRatio: prob.num1 / prob.total })
+                : buildBarModelSVG({ mode: 'sub', topLabel: prob.num1, leftLabel: prob.num2, rightLabel: '?', leftRatio: prob.num2 / prob.num1 });
+
+            if (allGood) {
+                score++;
+                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                fz.innerHTML = `<div class="text-xl mb-1">✅ Parfait ! Ton schéma et ton opération sont justes !</div><div class="font-medium text-sm sm:text-base">💡 ${prob.explain}</div>`;
+            } else {
+                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                const errDetail = !schemaCorrect && !opCorrect
+                    ? "Vérifie bien où se place le tout (en haut) et quelle opération choisir."
+                    : (!schemaCorrect ? "Ton opération était bonne, mais le « tout » n'était pas au bon endroit !" : "Ton schéma était bon, mais ce n'était pas la bonne opération !");
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">❌ Pas tout à fait !</div>
+                    <div class="font-medium text-sm sm:text-base mb-3">${errDetail}<br>💡 ${prob.explain}</div>
+                    <div class="bg-white rounded-2xl p-2 border border-rose-200 max-w-sm mx-auto">${correctBar}</div>
+                `;
+            }
+
+            currentIdx++;
+            updateHUD();
+            showNextButton();
+        }
+
+        /* =====================================================================
+           NIVEAU 3 : RÉSOUDRE LE PROBLÈME COMPLET (PAVÉ NUMÉRIQUE + AIDE SCHÉMA)
+           ===================================================================== */
+        function renderLevel3(prob, container) {
+            n3Input = "";
+            const hintBar = prob.type === 'add'
+                ? buildBarModelSVG({ mode: 'add', topLabel: '?', leftLabel: prob.num1, rightLabel: prob.num2, leftRatio: prob.num1 / prob.total })
+                : buildBarModelSVG({ mode: 'sub', topLabel: prob.num1, leftLabel: prob.num2, rightLabel: '?', leftRatio: prob.num2 / prob.num1 });
+
+            const body = document.createElement('div');
+            body.className = "space-y-4 text-center";
+            body.innerHTML = `
+                <!-- Bouton d'aide : déplier le schéma en barres -->
+                <div>
+                    <button type="button" id="btn-n3-hint" onclick="toggleN3Hint()" class="text-xs sm:text-sm font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-full border border-indigo-200 transition-colors">
+                        🧩 M'aider avec le schéma en barres
+                    </button>
+                    <div id="n3-hint-box" class="hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 pop-in">
+                        ${hintBar}
+                        <p class="text-xs font-bold text-slate-600 mt-1">${prob.goal}</p>
+                    </div>
+                </div>
+
+                <!-- Zone de réponse -->
+                <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl py-4 px-4 flex items-center justify-center flex-wrap gap-3">
+                    <span class="text-lg sm:text-xl font-extrabold text-indigo-950">Réponse :</span>
+                    <span id="n3-input-box" class="inline-flex items-center justify-center min-w-[92px] h-14 px-3 bg-white border-4 border-indigo-500 rounded-2xl font-mono font-black text-3xl text-indigo-700">?</span>
+                    <span class="text-lg sm:text-xl font-extrabold text-indigo-900">${prob.unit}</span>
+                </div>
+
+                <!-- Pavé numérique -->
+                <div id="n3-numpad" class="max-w-xs mx-auto">
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" onclick="pressN3('1')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">1</button>
+                        <button type="button" onclick="pressN3('2')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">2</button>
+                        <button type="button" onclick="pressN3('3')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">3</button>
+                        <button type="button" onclick="pressN3('4')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">4</button>
+                        <button type="button" onclick="pressN3('5')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">5</button>
+                        <button type="button" onclick="pressN3('6')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">6</button>
+                        <button type="button" onclick="pressN3('7')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">7</button>
+                        <button type="button" onclick="pressN3('8')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">8</button>
+                        <button type="button" onclick="pressN3('9')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">9</button>
+                        <button type="button" onclick="eraseN3()" class="num-btn bg-red-50 hover:bg-red-100 border-2 border-red-200 text-red-700 text-xl font-extrabold py-3 rounded-2xl shadow-sm" aria-label="Effacer">⌫</button>
+                        <button type="button" onclick="pressN3('0')" class="num-btn bg-gray-50 hover:bg-indigo-50 border-2 border-gray-200 text-2xl font-extrabold py-3 rounded-2xl shadow-sm">0</button>
+                        <button type="button" onclick="validateLevel3()" class="num-btn bg-indigo-600 hover:bg-indigo-700 border-2 border-indigo-700 text-white text-xl font-extrabold py-3 rounded-2xl shadow-md">OK</button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(body);
+        }
+
+        function toggleN3Hint() {
+            const box = document.getElementById('n3-hint-box');
+            const btn = document.getElementById('btn-n3-hint');
+            const willShow = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            btn.innerText = willShow ? "🙈 Cacher le schéma d'aide" : "🧩 M'aider avec le schéma en barres";
+        }
+
+        function pressN3(d) {
+            if (isWaitingNext || currentLevelPlaying !== 3) return;
+            if (n3Input.length >= 3) return;
+            if (n3Input === '0') n3Input = d;
+            else n3Input += d;
+            const box = document.getElementById('n3-input-box');
+            if (box) box.innerText = n3Input;
+        }
+
+        function eraseN3() {
+            if (isWaitingNext || currentLevelPlaying !== 3) return;
+            n3Input = n3Input.slice(0, -1);
+            const box = document.getElementById('n3-input-box');
+            if (box) box.innerText = n3Input === "" ? "?" : n3Input;
+        }
+
+        function validateLevel3() {
+            if (isWaitingNext || currentLevelPlaying !== 3) return;
+            if (n3Input === "") {
+                showNotice("Tape d'abord ta réponse avec les chiffres !");
+                return;
+            }
+
+            isWaitingNext = true;
+            const prob = sessionProblems[currentIdx];
+            const val = parseInt(n3Input, 10);
+            const isCorrect = (val === prob.answer);
+
+            const numpad = document.getElementById('n3-numpad');
+            if (numpad) numpad.classList.add('hidden');
+
+            const box = document.getElementById('n3-input-box');
+            const fz = document.getElementById('feedback-zone');
+            fz.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+
+            const blocksSvg = buildBase10SVG(prob.type, prob.num1, prob.num2);
+
+            if (isCorrect) {
+                score++;
+                if (box) box.className = "inline-flex items-center justify-center min-w-[92px] h-14 px-3 bg-emerald-100 border-4 border-emerald-500 rounded-2xl font-mono font-black text-3xl text-emerald-800";
+                fz.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-300');
+                fz.innerHTML = `<div class="text-xl mb-1">✅ Bravo ! C'est exactement ça !</div><div class="font-medium text-sm sm:text-base">💡 ${prob.explain}</div>`;
+            } else {
+                if (box) box.className = "inline-flex items-center justify-center min-w-[92px] h-14 px-3 bg-rose-100 border-4 border-rose-500 rounded-2xl font-mono font-black text-3xl text-rose-700 line-through";
+                fz.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-300');
+                fz.innerHTML = `
+                    <div class="text-xl mb-1">❌ La bonne réponse était <span class="underline font-black">${prob.answer} ${prob.unit}</span></div>
+                    <div class="font-medium text-sm sm:text-base mb-2">💡 ${prob.explain}</div>
+                    <div class="bg-white rounded-2xl p-2 border border-rose-200 inline-block">${blocksSvg}</div>
+                `;
+            }
+
+            currentIdx++;
+            updateHUD();
+            showNextButton();
+        }
+
+        function showNextButton() {
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = currentIdx < QUESTIONS_COUNT ? "Problème suivant ➡️" : "Voir mon résultat 🏆";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIdx < QUESTIONS_COUNT) renderQuestion();
+            else showEndScreen();
+        }
+
+        // Clavier physique pour Niveau 3 + Entrée pour suivant
+        document.addEventListener('keydown', (e) => {
+            const gameVisible = !document.getElementById('game-area').classList.contains('hidden');
+            if (!gameVisible) return;
+
+            if (currentLevelPlaying === 3 && !isWaitingNext) {
+                if (e.key >= '0' && e.key <= '9') pressN3(e.key);
+                else if (e.key === 'Backspace') eraseN3();
+                else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    validateLevel3();
+                }
+            } else if (isWaitingNext && e.key === 'Enter') {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+
+        /* =====================================================================
+           ÉCRAN DE FIN & CONFETTIS
+           ===================================================================== */
+        function showEndScreen() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            const isPerfect = score === QUESTIONS_COUNT;
+            const isGood = score >= QUESTIONS_COUNT - 1;
+
+            document.getElementById('end-score').innerText = `Score : ${score} / ${QUESTIONS_COUNT}`;
+
+            if (isGood) {
+                const badge = document.getElementById(`badge-${currentLevelPlaying}`);
+                if (badge) badge.classList.remove('hidden');
+            }
+
+            if (isPerfect) {
+                document.getElementById('end-icon').innerText = "🏆";
+                document.getElementById('end-title').innerText = "Sans faute !";
+                document.getElementById('end-message').innerText = "Super ! Tu sais parfaitement utiliser le schéma en barres pour choisir entre addition et soustraction ! 🧩✨";
+                triggerConfetti();
+            } else if (isGood) {
+                document.getElementById('end-icon').innerText = "🌟";
+                document.getElementById('end-title').innerText = "Très bien joué !";
+                document.getElementById('end-message').innerText = "Tu y es presque ! Refais une série pour décrocher le sans-faute.";
+                triggerConfetti();
+            } else {
+                document.getElementById('end-icon').innerText = "💪";
+                document.getElementById('end-title').innerText = "Continue de t'entraîner !";
+                document.getElementById('end-message').innerText = "Astuce : demande-toi toujours si on cherche le TOUT (➕) ou si on connaît déjà le tout et qu'on cherche une PARTIE ou un RESTE (➖).";
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '12px';
+                conf.style.height = '12px';
+                conf.style.backgroundColor = ['#f97316', '#10b981', '#f43f5e', '#f59e0b', '#6366f1'][Math.floor(Math.random() * 5)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+        }
+
+        window.onload = () => {
+            initMemos();
+        };
+    </script>
+</body>
+</html>
